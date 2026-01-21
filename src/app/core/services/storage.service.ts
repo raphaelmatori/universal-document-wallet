@@ -2,8 +2,9 @@ import { Injectable } from '@angular/core';
 import { CapacitorSQLite, SQLiteConnection, SQLiteDBConnection } from '@capacitor-community/sqlite';
 import { Capacitor } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
-import { Document, DocumentFilter, DocumentCategory, ChatSession } from '../models';
+import { Document, DocumentFilter, DocumentCategory, ChatSession, DocumentType } from '../models';
 import { ChatMessage } from '../models';
+import { FileService } from './file.service';
 
 @Injectable({
     providedIn: 'root'
@@ -13,7 +14,7 @@ export class StorageService {
     private db: SQLiteDBConnection | null = null;
     private readonly DB_NAME = 'document_vault';
 
-    constructor() {
+    constructor(private fileService: FileService) {
         this.sqlite = new SQLiteConnection(CapacitorSQLite);
     }
 
@@ -123,6 +124,27 @@ export class StorageService {
         await this.db.execute(`
       CREATE INDEX IF NOT EXISTS idx_chat_sessions_updated_at ON chat_sessions(updated_at DESC);
     `);
+
+        // Run migrations for existing databases
+        await this.runMigrations();
+    }
+
+    private async runMigrations(): Promise<void> {
+        if (!this.db) return;
+
+        try {
+            // Check if 'type' column exists in 'documents' table
+            const tableInfo = await this.db.query("PRAGMA table_info(documents)");
+            const columns = tableInfo.values || [];
+            const hasTypeColumn = columns.some((col: any) => col.name === 'type');
+
+            if (!hasTypeColumn) {
+                console.log("Migrating database: Adding 'type' column to 'documents' table");
+                await this.db.execute("ALTER TABLE documents ADD COLUMN type TEXT NOT NULL DEFAULT 'document'");
+            }
+        } catch (error) {
+            console.warn('Migration error (might be expected if table doesn\'t exist yet):', error);
+        }
     }
 
 
@@ -194,14 +216,14 @@ export class StorageService {
         query += ' ORDER BY created_at DESC';
 
         const result = await this.db.query(query, values);
-        return this.mapToDocuments(result.values || []);
+        return await this.mapToDocuments(result.values || []);
     }
 
     async getDocumentById(id: string): Promise<Document | null> {
         if (!this.db) throw new Error('Database not initialized');
 
         const result = await this.db.query('SELECT * FROM documents WHERE id = ?', [id]);
-        const docs = this.mapToDocuments(result.values || []);
+        const docs = await this.mapToDocuments(result.values || []);
         return docs.length > 0 ? docs[0] : null;
     }
 
@@ -397,22 +419,40 @@ export class StorageService {
     }
 
     // Helper methods
-    private mapToDocuments(rows: any[]): Document[] {
-        return rows.map(row => ({
-            id: row.id,
-            title: row.title,
-            issuer: row.issuer,
-            date: row.date ? new Date(row.date) : undefined,
-            type: row.type || 'document',
-            category: row.category,
-            tags: row.tags ? JSON.parse(row.tags) : [],
-            filePath: row.file_path,
-            fileSize: row.file_size,
-            thumbnailPath: row.thumbnail_path,
-            isFavorite: row.is_favorite === 1,
-            createdAt: new Date(row.created_at),
-            updatedAt: new Date(row.updated_at)
-        }));
+    private async mapToDocuments(rows: any[]): Promise<Document[]> {
+        const documents: Document[] = [];
+        for (const row of rows) {
+            const thumbnailPath = row.thumbnail_path;
+            let thumbnailUrl: string | undefined;
+            if (thumbnailPath) {
+                thumbnailUrl = await this.fileService.getDisplayUrl(thumbnailPath);
+            }
+
+            const filePath = row.file_path;
+            let fileUrl: string | undefined;
+            if (filePath) {
+                fileUrl = await this.fileService.getDisplayUrl(filePath);
+            }
+
+            documents.push({
+                id: row.id,
+                title: row.title,
+                issuer: row.issuer,
+                date: row.date ? new Date(row.date) : undefined,
+                type: (row.type as DocumentType) || DocumentType.DOCUMENT,
+                category: row.category,
+                tags: row.tags ? JSON.parse(row.tags) : [],
+                filePath: filePath,
+                fileSize: row.file_size,
+                thumbnailPath: thumbnailPath,
+                fileUrl: fileUrl,
+                thumbnailUrl: thumbnailUrl,
+                isFavorite: row.is_favorite === 1,
+                createdAt: new Date(row.created_at),
+                updatedAt: new Date(row.updated_at)
+            });
+        }
+        return documents;
     }
 
     private mapToChatMessages(rows: any[]): ChatMessage[] {

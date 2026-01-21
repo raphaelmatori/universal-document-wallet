@@ -27,6 +27,16 @@
 
     <!-- Messages -->
     <div class="messages-list" #messagesList>
+      <!-- Empty State / Welcome Message -->
+      <div *ngIf="messages.length === 0" class="welcome-container">
+        <div class="welcome-icon">
+          <ion-icon name="sparkles"></ion-icon>
+        </div>
+        <h2>AI Assistant</h2>
+        <p>Hello! I'm your AI assistant. I can help you understand and analyze your documents. Ask me anything about
+          them!</p>
+      </div>
+
       <div *ngFor="let message of messages"
         [class]="'message-bubble ' + (message.role === 'user' ? 'user-message' : 'ai-message')">
         <div class="message-icon" *ngIf="message.role === 'assistant'">

@@ -66,20 +66,29 @@ export class DocumentUploadPage implements OnInit {
 
   async onFileSelected(event: any) {
     const file = event.target.files[0];
-    if (file && file.type === 'application/pdf') {
+    if (!file) return;
+
+    const isPdf = file.type === 'application/pdf';
+    const isImage = file.type.startsWith('image/');
+
+    if ((this.documentType === DocumentType.DOCUMENT && isPdf) ||
+      (this.documentType === DocumentType.CARD && isImage)) {
       this.selectedFile = file;
 
-      // Auto-extract metadata from PDF
-      try {
-        const metadata = await this.documentService.extractMetadataFromPDF(file);
-        if (metadata.title) this.documentData.title = metadata.title;
-        if (metadata.issuer) this.documentData.issuer = metadata.issuer;
-        if (metadata.date) this.documentData.date = metadata.date.toISOString();
-      } catch (error) {
-        console.warn('Metadata extraction failed, falling back to basic info');
-        if (!this.documentData.title) {
-          this.documentData.title = file.name.replace('.pdf', '');
+      // Auto-extract metadata if PDF
+      if (isPdf) {
+        try {
+          const metadata = await this.documentService.extractMetadataFromPDF(file);
+          if (metadata.title) this.documentData.title = metadata.title;
+          if (metadata.issuer) this.documentData.issuer = metadata.issuer;
+          if (metadata.date) this.documentData.date = metadata.date.toISOString();
+        } catch (error) {
+          console.warn('Metadata extraction failed');
         }
+      }
+
+      if (!this.documentData.title) {
+        this.documentData.title = file.name.replace(/\.[^/.]+$/, "");
       }
     }
   }

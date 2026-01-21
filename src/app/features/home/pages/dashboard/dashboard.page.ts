@@ -14,6 +14,7 @@ export class DashboardPage {
   documentCount = 0;
   chatCount = 0;
   recentDocuments: Document[] = [];
+  favoriteDocuments: Document[] = [];
   loading = true;
 
   constructor(
@@ -36,6 +37,9 @@ export class DashboardPage {
 
       // Load recent documents
       this.recentDocuments = await this.documentService.getRecentDocuments(5, DocumentType.DOCUMENT);
+
+      // Load favorite documents
+      this.favoriteDocuments = await this.documentService.getFavoriteDocuments(DocumentType.DOCUMENT);
 
       this.loading = false;
     } catch (error) {

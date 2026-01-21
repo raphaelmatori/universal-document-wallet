@@ -235,3 +235,100 @@
         align-self: center;
     }
 }
+
+// Grid view styles
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.grid-card {
+    background: var(--surface-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--transition-fast), box-shadow var(--transition-short);
+    cursor: pointer;
+
+    &:active {
+        transform: scale(0.97);
+        box-shadow: none;
+    }
+
+    .grid-card-aspect {
+        width: 100%;
+        padding-top: 140%; // 1:1.4 aspect ratio for documents
+        position: relative;
+        background: var(--border-color-light);
+
+        .grid-card-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .grid-card-image {
+                width: 100%;
+                height: 100%;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .grid-card-placeholder {
+                ion-icon {
+                    font-size: 48px;
+                    color: var(--text-tertiary);
+                }
+            }
+
+            .grid-card-favorite {
+                position: absolute;
+                top: var(--spacing-xs);
+                right: var(--spacing-xs);
+                background: rgba(255, 255, 255, 0.8);
+                border-radius: var(--radius-full);
+                padding: 4px;
+                display: flex;
+                box-shadow: var(--shadow-sm);
+
+                ion-icon {
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+
+    .grid-card-info {
+        padding: var(--spacing-sm);
+
+        h4 {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            margin: 0 0 2px 0;
+            color: var(--text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        p {
+            font-size: var(--font-size-xs);
+            color: var(--text-tertiary);
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}

@@ -5,56 +5,53 @@
     flex-direction: column;
 }
 
-.categories-bar {
+// Search container
+.search-container {
     display: flex;
-    overflow-x: auto;
-    padding-bottom: var(--spacing-md);
+    align-items: center;
     gap: var(--spacing-sm);
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    margin-bottom: var(--spacing-md);
+
+    .custom-searchbar {
+        flex: 1;
+        padding: 0;
+
+        --background: white;
+        --border-radius: var(--radius-md);
+        --box-shadow: var(--shadow-sm);
+        --placeholder-color: var(--text-tertiary);
+        --icon-color: var(--text-secondary);
+    }
+}
+
+// Category chips
+.category-chips {
+    display: flex;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-xs);
 
     &::-webkit-scrollbar {
         display: none;
     }
 
-    .category-chip {
-        display: flex;
-        align-items: center;
-        padding: 6px 14px;
-        background: var(--surface-color);
-        border: 1px solid var(--border-color);
-        border-radius: var(--border-radius-full);
-        white-space: nowrap;
-        cursor: pointer;
-        transition: all 0.2s ease;
-
-        .label {
-            font-size: var(--font-size-sm);
-            color: var(--text-secondary);
-        }
-
-        .count {
-            margin-left: 6px;
-            font-size: var(--font-size-xs);
-            color: var(--text-tertiary);
-            background: var(--border-color-light);
-            padding: 2px 6px;
-            border-radius: 10px;
-        }
+    ion-chip {
+        flex-shrink: 0;
+        --background: var(--border-color-light);
+        --color: var(--text-secondary);
+        border-radius: var(--radius-xl);
+        font-weight: var(--font-weight-medium);
 
         &.active {
-            background: var(--ion-color-primary);
-            border-color: var(--ion-color-primary);
+            --background: var(--ion-color-primary);
+            --color: white;
+        }
 
-            .label {
-                color: white;
-                font-weight: var(--font-weight-semibold);
-            }
-
-            .count {
-                background: rgba(255, 255, 255, 0.2);
-                color: white;
-            }
+        ion-badge {
+            margin-left: var(--spacing-xs);
+            background: rgba(0, 0, 0, 0.1);
+            color: inherit;
         }
     }
 }
@@ -100,19 +97,53 @@
     right: 0;
     bottom: 0;
     background: rgba(0, 0, 0, 0.95);
-    z-index: 2000;
+    z-index: 10001;
     display: flex;
     flex-direction: column;
     animation: fadeIn 0.2s ease-out;
 
     .overlay-header {
-        padding: env(safe-area-inset-top) var(--spacing-md) var(--spacing-md);
+        padding: 0;
         display: flex;
-        justify-content: flex-end;
+        justify-content: flex-start;
+
+        ion-button {
+            --color: white;
+            font-size: 18px;
+            font-weight: 500;
+            margin: 0;
+
+            ion-icon {
+                font-size: 28px;
+                margin-right: 4px;
+            }
+        }
+    }
+
+    .carousel-container {
+        flex: 1;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        swiper-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        swiper-slide {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
     }
 
     .fullscreen-image-container {
-        flex: 1;
+        width: 100%;
+        height: 100%;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -122,26 +153,8 @@
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
             border-radius: var(--border-radius-md);
-        }
-    }
-
-    .overlay-footer {
-        padding: var(--spacing-xl) var(--spacing-xl) calc(env(safe-area-inset-bottom) + var(--spacing-xl));
-        text-align: center;
-        color: white;
-
-        h3 {
-            margin: 0;
-            font-size: var(--font-size-lg);
-            font-weight: var(--font-weight-bold);
-        }
-
-        p {
-            margin: var(--spacing-xs) 0 0 0;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: var(--font-size-md);
         }
     }
 }

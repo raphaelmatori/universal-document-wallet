@@ -9,6 +9,8 @@ export interface Document {
   filePath: string;
   fileSize: number;
   thumbnailPath?: string;
+  fileUrl?: string;
+  thumbnailUrl?: string;
   isFavorite: boolean;
   createdAt: Date;
   updatedAt: Date;

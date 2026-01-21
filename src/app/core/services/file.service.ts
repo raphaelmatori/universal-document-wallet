@@ -29,7 +29,8 @@ export class FileService {
             });
         } catch (error: any) {
             // Directory might already exist, ignore error
-            if (error.message && !error.message.includes('exists')) {
+            const msg = error.message?.toLowerCase() || '';
+            if (!msg.includes('exists') && !msg.includes('already exist')) {
                 console.error('Error creating directories:', error);
             }
         }
@@ -38,7 +39,8 @@ export class FileService {
     async saveFile(file: File, documentId: string): Promise<string> {
         try {
             const base64Data = await this.fileToBase64(file);
-            const fileName = `${documentId}.pdf`;
+            const extension = file.name.split('.').pop();
+            const fileName = `${documentId}.${extension}`;
             const filePath = `${this.DOCUMENTS_DIR}/${fileName}`;
 
             console.log(`Writing file to: ${filePath} (Dir: Data)`);
@@ -63,7 +65,12 @@ export class FileService {
                 directory: Directory.Data
             });
 
-            return this.base64ToBlob(result.data as string, 'application/pdf');
+            const extension = filePath.split('.').pop()?.toLowerCase();
+            let mimeType = 'application/pdf';
+            if (extension === 'png') mimeType = 'image/png';
+            if (extension === 'jpg' || extension === 'jpeg') mimeType = 'image/jpeg';
+
+            return this.base64ToBlob(result.data as string, mimeType);
         } catch (error) {
             console.error(`Error reading file at ${filePath}:`, error);
             throw error;
@@ -125,6 +132,25 @@ export class FileService {
         } catch (error) {
             console.error('Error getting file URI:', error);
             throw error;
+        }
+    }
+
+    async getDisplayUrl(filePath: string): Promise<string> {
+        try {
+            // On web, we need to read the file and create a Blob URL because
+            // convertFileSrc doesn't work for virtual "DATA" paths in a dev server
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                const blob = await this.getFile(filePath);
+                return URL.createObjectURL(blob);
+            }
+
+            // On native, convertFileSrc works correctly
+            const uri = await this.getFileUri(filePath);
+            const { Capacitor } = await import('@capacitor/core');
+            return Capacitor.convertFileSrc(uri);
+        } catch (error) {
+            console.error('Error getting display URL:', error);
+            return '';
         }
     }
 

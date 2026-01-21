@@ -1,9 +1,9 @@
 <ion-header [translucent]="true">
     <ion-toolbar>
         <ion-buttons slot="start">
-            <ion-back-button defaultHref="/document-list"></ion-back-button>
+            <ion-back-button [defaultHref]="document?.type === 'card' ? '/cards' : '/document-list'"></ion-back-button>
         </ion-buttons>
-        <ion-title>Document</ion-title>
+        <ion-title>{{ document?.type === 'card' ? 'Card' : 'Document' }}</ion-title>
         <ion-buttons slot="end">
             <ion-button (click)="toggleFavorite()">
                 <ion-icon slot="icon-only" [name]="document?.isFavorite ? 'star' : 'star-outline'"
@@ -27,24 +27,27 @@
             {{document.category}}
         </div>
 
-        <!-- Document Icon -->
-        <div class="document-icon">
+        <!-- Document Icon / Card Preview -->
+        <div class="document-icon" *ngIf="document.type !== 'card'">
             <ion-icon name="document-text"></ion-icon>
+        </div>
+        <div class="card-preview" *ngIf="document.type === 'card' && document.fileUrl">
+            <img [src]="document.fileUrl" [alt]="document.title">
         </div>
 
         <!-- Title & Size -->
         <h1>{{document.title}}</h1>
         <p class="file-size">{{formatFileSize(document.fileSize)}}</p>
 
-        <!-- View PDF Button -->
-        <ion-button expand="block" fill="outline" class="view-pdf-btn" (click)="viewPDF()">
-            <ion-icon slot="start" name="download-outline"></ion-icon>
-            View Full PDF
+        <!-- View Button -->
+        <ion-button expand="block" fill="outline" class="view-pdf-btn" (click)="viewFile()">
+            <ion-icon slot="start" [name]="document.type === 'card' ? 'image-outline' : 'download-outline'"></ion-icon>
+            {{ document.type === 'card' ? 'View Full Image' : 'View Full PDF' }}
         </ion-button>
 
         <!-- Action Buttons -->
-        <div class="action-buttons">
-            <ion-button class="action-btn-primary" (click)="chatAboutDocument()">
+        <div class="action-buttons" [class.card-actions]="document.type === 'card'">
+            <ion-button *ngIf="document.type !== 'card'" class="action-btn-primary" (click)="chatAboutDocument()">
                 <ion-icon slot="start" name="chatbubbles"></ion-icon>
                 Chat
             </ion-button>
@@ -66,11 +69,10 @@
         </div>
 
         <!-- Document Details Section -->
+        <div class="section-header">
+            <span>Document Details</span>
+        </div>
         <div class="details-section">
-            <div class="section-header">
-                <span>Document Details</span>
-            </div>
-
             <div class="detail-item">
                 <div class="detail-label">
                     <ion-icon name="document-text-outline"></ion-icon>
@@ -123,7 +125,7 @@
         </div>
 
         <!-- Ask AI Section -->
-        <div class="ask-ai-section" (click)="chatAboutDocument()">
+        <div *ngIf="document.type !== 'card'" class="ask-ai-section" (click)="chatAboutDocument()">
             <div class="ai-icon">
                 <ion-icon name="sparkles"></ion-icon>
             </div>
@@ -134,3 +136,15 @@
         </div>
     </div>
 </ion-content>
+
+<!-- Fullscreen Image Overlay -->
+<div class="fullscreen-overlay" *ngIf="showFullscreen" (click)="closeFullscreen()">
+    <div class="overlay-header">
+        <ion-button fill="clear" color="light" (click)="closeFullscreen()">
+            <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+        </ion-button>
+    </div>
+    <div class="fullscreen-image-container">
+        <img *ngIf="document?.fileUrl" [src]="document?.fileUrl" [alt]="document?.title">
+    </div>
+</div>

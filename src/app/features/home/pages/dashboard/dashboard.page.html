@@ -6,11 +6,6 @@
         <span>UDW</span>
       </div>
     </ion-title>
-    <ion-buttons slot="end">
-      <ion-button>
-        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -68,20 +63,15 @@
       <ion-spinner color="primary"></ion-spinner>
     </div>
 
-    <!-- Empty State -->
+    <!-- Empty State for Recent -->
     <div *ngIf="!loading && recentDocuments.length === 0" class="empty-state">
       <div class="empty-icon">
         <ion-icon name="folder-open-outline"></ion-icon>
       </div>
-      <h3>No documents yet</h3>
-      <p>Upload your first document to get started</p>
-      <ion-button (click)="navigateToUpload()" color="primary">
-        <ion-icon slot="start" name="cloud-upload"></ion-icon>
-        Upload Document
-      </ion-button>
+      <h3>No recent documents</h3>
     </div>
 
-    <!-- Document Cards -->
+    <!-- Document Cards for Recent -->
     <div *ngIf="!loading && recentDocuments.length > 0" class="documents-list">
       <div *ngFor="let doc of recentDocuments" class="document-card" (click)="navigateToDocument(doc)">
         <div class="doc-icon-container">
@@ -99,6 +89,30 @@
           <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
             <span class="tag" *ngFor="let tag of doc.tags.slice(0, 3)">{{tag}}</span>
           </div>
+        </div>
+        <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Favorites Section -->
+    <div class="section-header extra-margin" *ngIf="!loading && favoriteDocuments.length > 0">
+      <h3><ion-icon name="star" color="warning"></ion-icon>&nbsp;Favorites</h3>
+    </div>
+
+    <!-- Favorite Documents -->
+    <div *ngIf="!loading && favoriteDocuments.length > 0" class="documents-list">
+      <div *ngFor="let doc of favoriteDocuments" class="document-card favorite-card" (click)="navigateToDocument(doc)">
+        <div class="doc-icon-container favorite">
+          <ion-icon name="document-text"></ion-icon>
+        </div>
+        <div class="doc-content">
+          <div class="doc-header">
+            <h4>{{doc.title}}</h4>
+          </div>
+          <p class="doc-issuer" *ngIf="doc.issuer">{{doc.issuer}}</p>
+          <p class="doc-meta">
+            {{doc.category}} • {{formatFileSize(doc.fileSize)}}
+          </p>
         </div>
         <ion-icon name="chevron-forward" class="chevron"></ion-icon>
       </div>

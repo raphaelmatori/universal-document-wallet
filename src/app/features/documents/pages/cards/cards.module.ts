@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -7,6 +7,7 @@ import { IonicModule } from '@ionic/angular';
 import { CardsPageRoutingModule } from './cards-routing.module';
 
 import { CardsPage } from './cards.page';
+import { LongPressDirective } from '../../../../core/directives/long-press.directive';
 
 @NgModule({
     imports: [
@@ -15,6 +16,7 @@ import { CardsPage } from './cards.page';
         IonicModule,
         CardsPageRoutingModule
     ],
-    declarations: [CardsPage]
+    declarations: [CardsPage, LongPressDirective],
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class CardsPageModule { }

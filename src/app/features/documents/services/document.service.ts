@@ -30,11 +30,23 @@ export class DocumentService {
 
             // Generate thumbnail
             let thumbnailPath: string | undefined;
-            try {
-                const thumbnail = await this.pdfService.generateThumbnail(file);
-                thumbnailPath = await this.fileService.saveThumbnail(thumbnail, documentId);
-            } catch (error) {
-                console.warn('Failed to generate thumbnail:', error);
+            const isPdf = file.type === 'application/pdf';
+
+            if (isPdf) {
+                try {
+                    const thumbnail = await this.pdfService.generateThumbnail(file);
+                    thumbnailPath = await this.fileService.saveThumbnail(thumbnail, documentId);
+                } catch (error) {
+                    console.warn('Failed to generate thumbnail:', error);
+                }
+            } else if (file.type.startsWith('image/')) {
+                // For images, the file itself is the thumbnail (or we could resize it)
+                // To keep it simple, we save it as a thumbnail too or just reuse the path
+                try {
+                    thumbnailPath = await this.fileService.saveThumbnail(file, documentId);
+                } catch (error) {
+                    console.warn('Failed to save image as thumbnail:', error);
+                }
             }
 
             // Create document object
@@ -177,6 +189,10 @@ export class DocumentService {
                 throw new Error('Document not found');
             }
 
+            if (!document.filePath.toLowerCase().endsWith('.pdf')) {
+                return ''; // Return empty for images for now
+            }
+
             const fileBlob = await this.fileService.getFile(document.filePath);
             const file = new File([fileBlob], 'document.pdf', { type: 'application/pdf' });
 
@@ -209,6 +225,16 @@ export class DocumentService {
             return allDocuments.slice(0, limit);
         } catch (error) {
             console.error('Error getting recent documents:', error);
+            throw error;
+        }
+    }
+
+    async getFavoriteDocuments(type?: DocumentType): Promise<Document[]> {
+        try {
+            const allDocuments = await this.getDocuments({ type });
+            return allDocuments.filter(doc => doc.isFavorite);
+        } catch (error) {
+            console.error('Error getting favorite documents:', error);
             throw error;
         }
     }

@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
-import { Document } from '../../../../core/models';
+import { Document, DocumentType } from '../../../../core/models';
 import { DocumentService } from '../../services/document.service';
+import { Share } from '@capacitor/share';
 
 @Component({
     selector: 'app-document-details',
@@ -13,6 +14,7 @@ import { DocumentService } from '../../services/document.service';
 export class DocumentDetailsPage implements OnInit {
     document: Document | null = null;
     loading = true;
+    showFullscreen = false;
 
     constructor(
         private route: ActivatedRoute,
@@ -53,9 +55,18 @@ export class DocumentDetailsPage implements OnInit {
         }
     }
 
-    viewPDF() {
-        // TODO: Open PDF viewer
-        console.log('View PDF:', this.document?.filePath);
+    viewFile() {
+        if (!this.document) return;
+        if (this.document.type === DocumentType.CARD) {
+            this.showFullscreen = true;
+        } else {
+            // For PDFs, we might want to open a viewer or download
+            console.log('View PDF:', this.document?.filePath);
+        }
+    }
+
+    closeFullscreen() {
+        this.showFullscreen = false;
     }
 
     chatAboutDocument() {
@@ -64,13 +75,27 @@ export class DocumentDetailsPage implements OnInit {
     }
 
     editDocument() {
-        // TODO: Navigate to edit page
-        console.log('Edit document:', this.document?.id);
+        if (!this.document) return;
+        this.router.navigate(['/document-upload'], {
+            queryParams: {
+                type: this.document.type.toLowerCase(),
+                id: this.document.id
+            }
+        });
     }
 
-    shareDocument() {
-        // TODO: Implement sharing
-        console.log('Share document:', this.document?.id);
+    async shareDocument() {
+        if (!this.document) return;
+        try {
+            await Share.share({
+                title: this.document.title,
+                text: `Check out this ${this.document.type}: ${this.document.title}`,
+                url: this.document.fileUrl,
+                dialogTitle: 'Share Document'
+            });
+        } catch (error) {
+            console.error('Error sharing document:', error);
+        }
     }
 
     async deleteDocument() {
@@ -90,7 +115,8 @@ export class DocumentDetailsPage implements OnInit {
                     handler: async () => {
                         try {
                             await this.documentService.deleteDocument(this.document!.id);
-                            this.router.navigate(['/document-list']);
+                            const returnUrl = this.document!.type === DocumentType.CARD ? '/cards' : '/document-list';
+                            this.router.navigate([returnUrl]);
                         } catch (error) {
                             console.error('Error deleting document:', error);
                             const errorAlert = await this.alertController.create({

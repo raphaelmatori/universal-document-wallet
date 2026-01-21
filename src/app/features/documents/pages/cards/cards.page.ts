@@ -2,6 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Document, CardCategory, DocumentType, DocumentFilter } from '../../../../core/models';
 import { DocumentService } from '../../services/document.service';
+import { register } from 'swiper/element/bundle';
+
+// Register Swiper custom elements
+register();
 
 @Component({
     selector: 'app-cards',
@@ -16,6 +20,7 @@ export class CardsPage implements OnInit {
     showFullscreen = false;
     selectedCard: Document | null = null;
     selectedCategory = 'all';
+    searchQuery = '';
 
     categories = [
         { label: 'All', value: 'all', count: 0 },
@@ -65,11 +70,28 @@ export class CardsPage implements OnInit {
     }
 
     filterCards() {
-        if (this.selectedCategory === 'all') {
-            this.filteredCards = [...this.cards];
-        } else {
-            this.filteredCards = this.cards.filter(card => card.category === this.selectedCategory);
+        let filtered = [...this.cards];
+
+        // Filter by category
+        if (this.selectedCategory !== 'all') {
+            filtered = filtered.filter(card => card.category === this.selectedCategory);
         }
+
+        // Filter by search query
+        if (this.searchQuery) {
+            const query = this.searchQuery.toLowerCase();
+            filtered = filtered.filter(card =>
+                card.title.toLowerCase().includes(query) ||
+                card.issuer?.toLowerCase().includes(query) ||
+                card.tags?.some(tag => tag.toLowerCase().includes(query))
+            );
+        }
+
+        this.filteredCards = filtered;
+    }
+
+    onSearch() {
+        this.filterCards();
     }
 
     selectCategory(category: string) {
@@ -84,12 +106,21 @@ export class CardsPage implements OnInit {
         console.log('Showing card in fullscreen. Requesting full brightness...');
     }
 
+    viewCardDetails(card: Document) {
+        this.router.navigate(['/document-details', card.id]);
+    }
+
     closeFullscreen(event?: Event) {
         if (event) {
             event.stopPropagation();
         }
         this.showFullscreen = false;
         this.selectedCard = null;
+    }
+
+    get currentIndex(): number {
+        if (!this.selectedCard) return 0;
+        return this.filteredCards.findIndex(c => c.id === this.selectedCard!.id);
     }
 
     navigateToUpload() {

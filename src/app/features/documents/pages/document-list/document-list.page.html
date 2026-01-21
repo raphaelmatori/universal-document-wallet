@@ -16,9 +16,6 @@
       <ion-searchbar [(ngModel)]="searchQuery" (ionInput)="onSearch()" placeholder="Search documents..."
         class="custom-searchbar">
       </ion-searchbar>
-      <ion-button fill="clear" class="filter-btn">
-        <ion-icon slot="icon-only" name="options-outline"></ion-icon>
-      </ion-button>
     </div>
 
     <!-- Category Chips -->
@@ -62,26 +59,52 @@
       </ion-button>
     </div>
 
-    <!-- Document Cards -->
-    <div *ngIf="!loading && filteredDocuments.length > 0" class="documents-list">
-      <div *ngFor="let doc of filteredDocuments" class="document-card" (click)="viewDocument(doc)">
-        <div class="doc-icon-container">
-          <ion-icon name="document-text"></ion-icon>
+    <!-- Document Items -->
+    <div *ngIf="!loading && filteredDocuments.length > 0">
+      <!-- List View -->
+      <div *ngIf="viewMode === 'list'" class="documents-list">
+        <div *ngFor="let doc of filteredDocuments" class="document-card" (click)="viewDocument(doc)">
+          <div class="doc-icon-container">
+            <ion-icon name="document-text"></ion-icon>
+          </div>
+          <div class="doc-content">
+            <div class="doc-header">
+              <h4>{{doc.title}}</h4>
+              <ion-icon *ngIf="doc.isFavorite" name="star" color="warning"></ion-icon>
+            </div>
+            <p class="doc-issuer" *ngIf="doc.issuer">{{doc.issuer}}</p>
+            <p class="doc-meta">
+              {{doc.createdAt | date:'MMM d, y'}} • {{formatFileSize(doc.fileSize)}}
+            </p>
+            <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
+              <span class="tag" *ngFor="let tag of doc.tags.slice(0, 3)">{{tag}}</span>
+            </div>
+          </div>
+          <ion-icon name="chevron-forward" class="chevron"></ion-icon>
         </div>
-        <div class="doc-content">
-          <div class="doc-header">
+      </div>
+
+      <!-- Grid View -->
+      <div *ngIf="viewMode === 'grid'" class="documents-grid">
+        <div *ngFor="let doc of filteredDocuments" class="grid-card" (click)="viewDocument(doc)">
+          <div class="grid-card-aspect">
+            <div class="grid-card-content">
+              <div class="grid-card-image" *ngIf="doc.thumbnailUrl">
+                <img [src]="doc.thumbnailUrl" [alt]="doc.title">
+              </div>
+              <div class="grid-card-placeholder" *ngIf="!doc.thumbnailUrl">
+                <ion-icon name="document-text"></ion-icon>
+              </div>
+              <div class="grid-card-favorite" *ngIf="doc.isFavorite">
+                <ion-icon name="star" color="warning"></ion-icon>
+              </div>
+            </div>
+          </div>
+          <div class="grid-card-info">
             <h4>{{doc.title}}</h4>
-            <ion-icon *ngIf="doc.isFavorite" name="star" color="warning"></ion-icon>
-          </div>
-          <p class="doc-issuer" *ngIf="doc.issuer">{{doc.issuer}}</p>
-          <p class="doc-meta">
-            {{doc.createdAt | date:'MMM d, y'}} • {{formatFileSize(doc.fileSize)}}
-          </p>
-          <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
-            <span class="tag" *ngFor="let tag of doc.tags.slice(0, 3)">{{tag}}</span>
+            <p>{{doc.issuer || (doc.createdAt | date:'MMM d, y')}}</p>
           </div>
         </div>
-        <ion-icon name="chevron-forward" class="chevron"></ion-icon>
       </div>
     </div>
   </div>
