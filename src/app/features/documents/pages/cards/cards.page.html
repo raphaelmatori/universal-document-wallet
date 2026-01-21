@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+        <ion-title class="ion-text-center">Cards</ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="navigateToUpload()">
+                <ion-icon slot="icon-only" name="add-circle" color="primary"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <div class="cards-container">
+        <!-- Categories Bar -->
+        <div class="categories-bar">
+            <div class="category-chip" *ngFor="let cat of categories" [class.active]="selectedCategory === cat.value"
+                (click)="selectCategory(cat.value)">
+                <span class="label">{{cat.label}}</span>
+                <span class="count">{{cat.count}}</span>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div *ngIf="loading" class="loading-container">
+            <ion-spinner color="primary"></ion-spinner>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loading && cards.length === 0" class="empty-state">
+            <div class="empty-icon">
+                <ion-icon name="journal-outline"></ion-icon>
+            </div>
+            <h3>No cards found</h3>
+            <p>Documents categorized as 'Card' will appear here</p>
+            <ion-button (click)="navigateToUpload()" color="primary">
+                <ion-icon slot="start" name="add"></ion-icon>
+                Add Card
+            </ion-button>
+        </div>
+
+        <!-- Cards Grid -->
+        <div *ngIf="!loading && filteredCards.length > 0" class="cards-grid">
+            <div *ngFor="let card of filteredCards" class="card-item" (click)="viewCard(card)">
+                <div class="card-image-content">
+                    <img *ngIf="card.thumbnailPath" [src]="card.thumbnailPath" [alt]="card.title">
+                    <div *ngIf="!card.thumbnailPath" class="placeholder-card">
+                        <ion-icon name="image-outline"></ion-icon>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h4>{{card.title}}</h4>
+                    <p *ngIf="card.issuer">{{card.issuer}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen Modal Overlay -->
+    <div class="fullscreen-overlay" *ngIf="showFullscreen" (click)="closeFullscreen()">
+        <div class="overlay-header">
+            <ion-button fill="clear" color="light" (click)="closeFullscreen($event)">
+                <ion-icon slot="icon-only" name="close"></ion-icon>
+            </ion-button>
+        </div>
+        <div class="fullscreen-image-container">
+            <img [src]="selectedCard?.thumbnailPath" [alt]="selectedCard?.title">
+        </div>
+        <div class="overlay-footer">
+            <h3>{{selectedCard?.title}}</h3>
+            <p *ngIf="selectedCard?.issuer">{{selectedCard?.issuer}}</p>
+        </div>
+    </div>
+</ion-content>

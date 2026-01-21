@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/dashboard"></ion-back-button>
     </ion-buttons>
-    <ion-title>Upload Document</ion-title>
+    <ion-title>Upload {{ documentType === 'card' ? 'Card' : 'Document' }}</ion-title>
     <ion-buttons slot="end">
       <ion-button>
         <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
@@ -72,10 +72,7 @@
         </label>
         <ion-select [(ngModel)]="documentData.category" placeholder="Select category" class="custom-select"
           interface="popover">
-          <ion-select-option value="Insurance">Insurance</ion-select-option>
-          <ion-select-option value="Contracts">Contracts</ion-select-option>
-          <ion-select-option value="Travel">Travel</ion-select-option>
-          <ion-select-option value="Other">Other</ion-select-option>
+          <ion-select-option *ngFor="let cat of categories" [value]="cat.value">{{cat.label}}</ion-select-option>
         </ion-select>
       </div>
 
@@ -93,7 +90,7 @@
     <ion-button expand="block" [disabled]="!selectedFile || !documentData.title" (click)="uploadDocument()"
       class="upload-btn">
       <ion-icon slot="start" name="cloud-upload"></ion-icon>
-      Upload Document
+      Upload {{ documentType === 'card' ? 'Card' : 'Document' }}
     </ion-button>
   </div>
 </ion-content>

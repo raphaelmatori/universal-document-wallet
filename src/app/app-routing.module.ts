@@ -16,6 +16,10 @@ const routes: Routes = [
     loadChildren: () => import('./features/documents/pages/document-list/document-list.module').then(m => m.DocumentListPageModule)
   },
   {
+    path: 'cards',
+    loadChildren: () => import('./features/documents/pages/cards/cards.module').then(m => m.CardsPageModule)
+  },
+  {
     path: 'document-upload',
     loadChildren: () => import('./features/documents/pages/document-upload/document-upload.module').then(m => m.DocumentUploadPageModule)
   },

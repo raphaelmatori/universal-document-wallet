@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { Router } from '@angular/router';
-import { DocumentCategory, DocumentMetadata } from '../../../../core/models';
+import { ActivatedRoute, Router } from '@angular/router';
+import { DocumentCategory, CardCategory, DocumentMetadata, DocumentType } from '../../../../core/models';
 import { DocumentService } from '../../services/document.service';
 
 @Component({
@@ -14,21 +14,50 @@ export class DocumentUploadPage implements OnInit {
 
   selectedFile: File | null = null;
   isLoading = false;
+  documentType: DocumentType = DocumentType.DOCUMENT;
+  categories: { label: string, value: string }[] = [];
 
   documentData = {
     title: '',
     issuer: '',
-    date: new Date().toISOString(), // Default to today
-    category: 'OTHER',
+    date: new Date().toISOString(),
+    category: '',
     tags: ''
   };
 
   constructor(
+    private route: ActivatedRoute,
     private router: Router,
     private documentService: DocumentService
   ) { }
 
   ngOnInit() {
+    this.route.queryParams.subscribe(params => {
+      const typeParam = params['type'];
+      if (typeParam === 'card') {
+        this.documentType = DocumentType.CARD;
+        this.setupCardCategories();
+      } else {
+        this.documentType = DocumentType.DOCUMENT;
+        this.setupDocumentCategories();
+      }
+    });
+  }
+
+  setupDocumentCategories() {
+    this.categories = Object.values(DocumentCategory).map(cat => ({
+      label: cat,
+      value: cat
+    }));
+    this.documentData.category = DocumentCategory.OTHER;
+  }
+
+  setupCardCategories() {
+    this.categories = Object.values(CardCategory).map(cat => ({
+      label: cat,
+      value: cat
+    }));
+    this.documentData.category = CardCategory.OTHER;
   }
 
   selectFile() {
@@ -68,13 +97,6 @@ export class DocumentUploadPage implements OnInit {
     try {
       this.isLoading = true;
 
-      // Map string category to Enum
-      let category = DocumentCategory.OTHER;
-      const formCategory = this.documentData.category.toUpperCase();
-      if (Object.values(DocumentCategory).includes(formCategory as DocumentCategory)) {
-        category = formCategory as DocumentCategory;
-      }
-
       // Parse tags
       const tags = this.documentData.tags
         .split(',')
@@ -85,15 +107,20 @@ export class DocumentUploadPage implements OnInit {
         title: this.documentData.title,
         issuer: this.documentData.issuer,
         date: new Date(this.documentData.date),
-        category: category,
+        type: this.documentType,
+        category: this.documentData.category as any,
         tags: tags
       };
 
       console.log('Uploading document via service:', metadata);
       await this.documentService.uploadDocument(this.selectedFile, metadata);
 
-      // Navigate back to documents list
-      this.router.navigate(['/document-list']);
+      // Navigate back to appropriate list
+      if (this.documentType === DocumentType.CARD) {
+        this.router.navigate(['/cards']);
+      } else {
+        this.router.navigate(['/document-list']);
+      }
     } catch (error) {
       console.error('Error uploading document:', error);
     } finally {
@@ -101,4 +128,3 @@ export class DocumentUploadPage implements OnInit {
     }
   }
 }
-

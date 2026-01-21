@@ -3,7 +3,8 @@ export interface Document {
   title: string;
   issuer?: string;
   date?: Date;
-  category: DocumentCategory;
+  type: DocumentType;
+  category: DocumentCategory | CardCategory;
   tags: string[];
   filePath: string;
   fileSize: number;
@@ -11,6 +12,11 @@ export interface Document {
   isFavorite: boolean;
   createdAt: Date;
   updatedAt: Date;
+}
+
+export enum DocumentType {
+  DOCUMENT = 'document',
+  CARD = 'card'
 }
 
 export enum DocumentCategory {
@@ -23,16 +29,25 @@ export enum DocumentCategory {
   OTHER = 'Other'
 }
 
+export enum CardCategory {
+  LOYALTY = 'Loyalty',
+  TICKET = 'Ticket',
+  ID = 'ID',
+  OTHER = 'Other'
+}
+
 export interface DocumentMetadata {
   title: string;
   issuer?: string;
   date?: Date;
-  category: DocumentCategory;
+  type?: DocumentType;
+  category: DocumentCategory | CardCategory;
   tags?: string[];
 }
 
 export interface DocumentFilter {
-  category?: DocumentCategory;
+  type?: DocumentType;
+  category?: DocumentCategory | CardCategory;
   tags?: string[];
   dateFrom?: Date;
   dateTo?: Date;

@@ -9,74 +9,12 @@
 
   <!-- Main Content (only show when initialized) -->
   <ng-container *ngIf="initialized">
-    <!-- Side Menu -->
-    <ion-menu contentId="main-content" type="overlay">
-      <ion-header>
-        <ion-toolbar color="primary">
-          <ion-title>
-            <div class="menu-header">
-              <ion-icon name="shield-checkmark"></ion-icon>
-              <span>Document Vault</span>
-            </div>
-          </ion-title>
-        </ion-toolbar>
-      </ion-header>
-
-      <ion-content>
-        <ion-list>
-          <ion-menu-toggle auto-hide="false">
-            <ion-item button routerLink="/dashboard" routerLinkActive="active-menu-item">
-              <ion-icon slot="start" name="home"></ion-icon>
-              <ion-label>Home</ion-label>
-            </ion-item>
-
-            <ion-item button routerLink="/document-list" routerLinkActive="active-menu-item">
-              <ion-icon slot="start" name="document-text"></ion-icon>
-              <ion-label>Documents</ion-label>
-            </ion-item>
-
-            <ion-item button routerLink="/chat" routerLinkActive="active-menu-item">
-              <ion-icon slot="start" name="chatbubbles"></ion-icon>
-              <ion-label>AI Chat</ion-label>
-            </ion-item>
-
-            <ion-item button routerLink="/settings" routerLinkActive="active-menu-item">
-              <ion-icon slot="start" name="settings"></ion-icon>
-              <ion-label>Settings</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
-          <ion-item-divider>
-            <ion-label>Quick Actions</ion-label>
-          </ion-item-divider>
-
-          <ion-menu-toggle auto-hide="false">
-            <ion-item button routerLink="/document-upload">
-              <ion-icon slot="start" name="cloud-upload" color="primary"></ion-icon>
-              <ion-label>Upload Document</ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-        </ion-list>
-      </ion-content>
-
-      <ion-footer>
-        <ion-toolbar>
-          <ion-item lines="none">
-            <ion-icon slot="start" name="information-circle-outline"></ion-icon>
-            <ion-label class="ion-text-wrap">
-              <p class="version-text">Version 1.0.0</p>
-            </ion-label>
-          </ion-item>
-        </ion-toolbar>
-      </ion-footer>
-    </ion-menu>
-
     <!-- Main Router Content -->
     <div id="main-content">
       <ion-router-outlet></ion-router-outlet>
 
       <!-- Bottom Tab Bar -->
-      <!-- Bottom Navigation Bar (Manual implementation to avoid router conflicts) -->
+      <!-- Bottom Navigation Bar (Manual implementation) -->
       <ion-footer class="manual-tab-bar">
         <ion-toolbar>
           <div class="tab-buttons">
@@ -88,6 +26,11 @@
             <div class="tab-button" routerLink="/document-list" routerLinkActive="tab-selected">
               <ion-icon name="document-text"></ion-icon>
               <ion-label>Documents</ion-label>
+            </div>
+
+            <div class="tab-button" routerLink="/cards" routerLinkActive="tab-selected">
+              <ion-icon name="journal"></ion-icon>
+              <ion-label>Cards</ion-label>
             </div>
 
             <div class="tab-button" routerLink="/chat" routerLinkActive="tab-selected">

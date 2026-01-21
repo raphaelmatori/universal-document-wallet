@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { Document } from '../../../../core/models';
+import { Document, DocumentType } from '../../../../core/models';
 import { DocumentService } from '../../../documents/services/document.service';
 import { ChatHistoryService } from '../../../chat/services/chat-history.service';
 
@@ -31,11 +31,11 @@ export class DashboardPage {
       this.loading = true;
 
       // Load statistics
-      this.documentCount = await this.documentService.getDocumentCount();
+      this.documentCount = await this.documentService.getDocumentCount(DocumentType.DOCUMENT);
       this.chatCount = await this.chatHistoryService.getSessionCount();
 
       // Load recent documents
-      this.recentDocuments = await this.documentService.getRecentDocuments(5);
+      this.recentDocuments = await this.documentService.getRecentDocuments(5, DocumentType.DOCUMENT);
 
       this.loading = false;
     } catch (error) {
@@ -53,7 +53,7 @@ export class DashboardPage {
   }
 
   navigateToUpload() {
-    this.router.navigate(['/document-upload']);
+    this.router.navigate(['/document-upload'], { queryParams: { type: DocumentType.DOCUMENT } });
   }
 
   navigateToDocument(doc: Document) {

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Document } from '../../../../core/models';
+import { Document, DocumentCategory, DocumentType } from '../../../../core/models';
 import { DocumentService } from '../../services/document.service';
 
 @Component({
@@ -19,9 +19,12 @@ export class DocumentListPage implements OnInit {
 
   categories = [
     { label: 'All', value: 'all', count: 0 },
-    { label: 'Insurance', value: 'Insurance', count: 0 },
-    { label: 'Contracts', value: 'Contracts', count: 0 },
-    { label: 'Travel', value: 'Travel', count: 0 }
+    { label: 'Insurance', value: DocumentCategory.INSURANCE, count: 0 },
+    { label: 'Contracts', value: DocumentCategory.CONTRACT, count: 0 },
+    { label: 'Travel', value: DocumentCategory.TRAVEL, count: 0 },
+    { label: 'Health', value: DocumentCategory.HEALTH, count: 0 },
+    { label: 'Finance', value: DocumentCategory.FINANCE, count: 0 },
+    { label: 'Legal', value: DocumentCategory.LEGAL, count: 0 }
   ];
 
   constructor(
@@ -46,7 +49,7 @@ export class DocumentListPage implements OnInit {
   async loadDocuments() {
     try {
       this.loading = true;
-      this.documents = await this.documentService.getDocuments();
+      this.documents = await this.documentService.getOnlyDocuments();
       this.updateCategoryCounts();
       this.filterDocuments();
       this.loading = false;
@@ -110,7 +113,7 @@ export class DocumentListPage implements OnInit {
   }
 
   navigateToUpload() {
-    this.router.navigate(['/document-upload']);
+    this.router.navigate(['/document-upload'], { queryParams: { type: DocumentType.DOCUMENT } });
   }
 
   formatFileSize(bytes: number): string {

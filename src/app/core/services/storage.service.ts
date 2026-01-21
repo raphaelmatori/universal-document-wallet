@@ -65,6 +65,7 @@ export class StorageService {
         title TEXT NOT NULL,
         issuer TEXT,
         date TEXT,
+        type TEXT NOT NULL DEFAULT 'document',
         category TEXT NOT NULL,
         tags TEXT,
         file_path TEXT NOT NULL,
@@ -132,9 +133,9 @@ export class StorageService {
 
         const query = `
       INSERT INTO documents (
-        id, title, issuer, date, category, tags, file_path, file_size,
+        id, title, issuer, date, type, category, tags, file_path, file_size,
         thumbnail_path, is_favorite, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
 
         const values = [
@@ -142,6 +143,7 @@ export class StorageService {
             doc.title,
             doc.issuer || null,
             doc.date ? doc.date.toISOString() : null,
+            doc.type,
             doc.category,
             JSON.stringify(doc.tags),
             doc.filePath,
@@ -162,6 +164,11 @@ export class StorageService {
 
         let query = 'SELECT * FROM documents WHERE 1=1';
         const values: any[] = [];
+
+        if (filter?.type) {
+            query += ' AND type = ?';
+            values.push(filter.type);
+        }
 
         if (filter?.category) {
             query += ' AND category = ?';
@@ -215,6 +222,10 @@ export class StorageService {
         if (updates.date !== undefined) {
             fields.push('date = ?');
             values.push(updates.date ? updates.date.toISOString() : null);
+        }
+        if (updates.type !== undefined) {
+            fields.push('type = ?');
+            values.push(updates.type);
         }
         if (updates.category !== undefined) {
             fields.push('category = ?');
@@ -392,6 +403,7 @@ export class StorageService {
             title: row.title,
             issuer: row.issuer,
             date: row.date ? new Date(row.date) : undefined,
+            type: row.type || 'document',
             category: row.category,
             tags: row.tags ? JSON.parse(row.tags) : [],
             filePath: row.file_path,

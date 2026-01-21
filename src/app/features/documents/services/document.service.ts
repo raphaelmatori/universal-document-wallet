@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { v4 as uuidv4 } from 'uuid';
-import { Document, DocumentCategory, DocumentFilter, DocumentMetadata } from '../../../core/models';
+import { Document, DocumentCategory, CardCategory, DocumentFilter, DocumentMetadata, DocumentType } from '../../../core/models';
 import { StorageService, FileService } from '../../../core/services';
 import { PdfService } from './pdf.service';
 
@@ -43,6 +43,7 @@ export class DocumentService {
                 title: metadata.title,
                 issuer: metadata.issuer,
                 date: metadata.date,
+                type: metadata.type || DocumentType.DOCUMENT,
                 category: metadata.category,
                 tags: metadata.tags || [],
                 filePath,
@@ -202,9 +203,9 @@ export class DocumentService {
         }
     }
 
-    async getRecentDocuments(limit: number = 5): Promise<Document[]> {
+    async getRecentDocuments(limit: number = 5, type?: DocumentType): Promise<Document[]> {
         try {
-            const allDocuments = await this.getDocuments();
+            const allDocuments = await this.getDocuments({ type });
             return allDocuments.slice(0, limit);
         } catch (error) {
             console.error('Error getting recent documents:', error);
@@ -221,14 +222,22 @@ export class DocumentService {
         }
     }
 
-    async getDocumentCount(): Promise<number> {
+    async getDocumentCount(type?: DocumentType): Promise<number> {
         try {
-            const documents = await this.getDocuments();
+            const documents = await this.getDocuments({ type });
             return documents.length;
         } catch (error) {
             console.error('Error getting document count:', error);
             return 0;
         }
+    }
+
+    async getOnlyDocuments(filter?: Partial<DocumentFilter>): Promise<Document[]> {
+        return this.getDocuments({ ...filter, type: DocumentType.DOCUMENT });
+    }
+
+    async getOnlyCards(filter?: Partial<DocumentFilter>): Promise<Document[]> {
+        return this.getDocuments({ ...filter, type: DocumentType.CARD });
     }
 
     private async loadDocuments(): Promise<void> {
