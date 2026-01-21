@@ -145,6 +145,7 @@
         </ion-button>
     </div>
     <div class="fullscreen-image-container">
-        <img *ngIf="document?.fileUrl" [src]="document?.fileUrl" [alt]="document?.title">
+        <img *ngIf="!isPdf && document?.fileUrl" [src]="document?.fileUrl" [alt]="document?.title">
+        <iframe *ngIf="isPdf && pdfUrl" [src]="pdfUrl" frameborder="0" class="pdf-viewer"></iframe>
     </div>
 </div>

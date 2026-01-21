@@ -302,7 +302,13 @@
 // Chat footer
 .chat-footer {
     --background: var(--surface-color);
-    border-top: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    box-shadow: none !important;
+
+    // Remove default ionic shadow if present
+    &::before {
+        display: none;
+    }
 
     .input-container {
         display: flex;

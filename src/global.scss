@@ -296,6 +296,30 @@ ion-toolbar {
     box-shadow: none !important;
 }
 
+/* Force absolute centering for titles */
+ion-title {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40px !important;
+    /* Prevent overlap with typical buttons */
+    pointer-events: none;
+    /* Allow clicking buttons underneath if using z-index optimization (though here padding helps) */
+    z-index: 0;
+}
+
+ion-buttons {
+    z-index: 1;
+    /* Ensure buttons are clickable */
+    position: relative;
+}
+
 ion-card {
     --background: var(--surface-color);
     border-radius: var(--radius-md);

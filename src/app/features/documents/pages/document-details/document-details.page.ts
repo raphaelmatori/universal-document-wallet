@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AlertController } from '@ionic/angular';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { Document, DocumentType } from '../../../../core/models';
 import { DocumentService } from '../../services/document.service';
+import { FileService } from '../../../../core/services';
 import { Share } from '@capacitor/share';
 
 @Component({
@@ -15,12 +17,16 @@ export class DocumentDetailsPage implements OnInit {
     document: Document | null = null;
     loading = true;
     showFullscreen = false;
+    pdfUrl: SafeResourceUrl | null = null;
+    isPdf = false;
 
     constructor(
         private route: ActivatedRoute,
         private router: Router,
         private documentService: DocumentService,
-        private alertController: AlertController
+        private fileService: FileService,
+        private alertController: AlertController,
+        private sanitizer: DomSanitizer
     ) { }
 
     async ngOnInit() {
@@ -55,22 +61,36 @@ export class DocumentDetailsPage implements OnInit {
         }
     }
 
-    viewFile() {
+    async viewFile() {
         if (!this.document) return;
+
         if (this.document.type === DocumentType.CARD) {
+            this.isPdf = false;
             this.showFullscreen = true;
         } else {
-            // For PDFs, we might want to open a viewer or download
-            console.log('View PDF:', this.document?.filePath);
+            try {
+                // Get a displayable URL (Blob URL on web, File URI on native)
+                const fileUrl = await this.fileService.getDisplayUrl(this.document.filePath);
+                if (fileUrl) {
+                    this.pdfUrl = this.sanitizer.bypassSecurityTrustResourceUrl(fileUrl);
+                    this.isPdf = true;
+                    this.showFullscreen = true;
+                } else {
+                    console.error('Could not get display URL for file:', this.document.filePath);
+                }
+            } catch (error) {
+                console.error('Error viewing file:', error);
+            }
         }
     }
 
     closeFullscreen() {
         this.showFullscreen = false;
+        this.pdfUrl = null;
+        this.isPdf = false;
     }
 
     chatAboutDocument() {
-        // TODO: Navigate to chat with document context
         this.router.navigate(['/chat'], { queryParams: { documentId: this.document?.id } });
     }
 
@@ -87,10 +107,14 @@ export class DocumentDetailsPage implements OnInit {
     async shareDocument() {
         if (!this.document) return;
         try {
+            // Get the actual file URI for sharing
+            const uri = await this.fileService.getFileUri(this.document.filePath);
+
             await Share.share({
                 title: this.document.title,
                 text: `Check out this ${this.document.type}: ${this.document.title}`,
-                url: this.document.fileUrl,
+                url: uri, // Fallback link
+                files: [uri], // Share the actual file
                 dialogTitle: 'Share Document'
             });
         } catch (error) {
