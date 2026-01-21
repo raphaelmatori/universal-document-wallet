@@ -18,6 +18,7 @@ We all have documents that are a chore to read or locate when needed. **UDW** fi
 - **Multi-Provider LLM Support**: OpenAI, Azure, Anthropic, and Google AI
 - **Secure Storage**: Local SQLite database with optional cloud sync
 - **Modern UI**: Beautiful, responsive interface with dark mode support
+- **Detailed Documentation**: Comprehensive guides for [Architecture](file:///Users/raphaelM1/Documents/raphael/universal-document-wallet/context/ARCHITECTURE.md), [UI Design](file:///Users/raphaelM1/Documents/raphael/universal-document-wallet/context/UI.md), [User Flows](file:///Users/raphaelM1/Documents/raphael/universal-document-wallet/context/FLOWS.md), and [Project Roadmap](file:///Users/raphaelM1/Documents/raphael/universal-document-wallet/context/ROADMAP.md).
 
 ## 🏗️ Architecture
 

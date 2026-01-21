@@ -14,26 +14,17 @@
     .loading-content {
         text-align: center;
 
-        .loading-logo {
-            font-size: 64px;
-            color: var(--ion-color-primary);
-            margin-bottom: var(--spacing-md);
-        }
-
-        h2 {
-            font-size: var(--font-size-2xl);
-            font-weight: var(--font-weight-bold);
-            color: var(--text-primary);
-            margin: 0 0 var(--spacing-xl) 0;
+        .loading-logo-img {
+            height: auto;
+            margin-bottom: var(--spacing-xl);
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
         }
 
         ion-spinner {
             margin-bottom: var(--spacing-md);
-        }
-
-        p {
-            color: var(--text-secondary);
-            font-size: var(--font-size-sm);
         }
     }
 }
