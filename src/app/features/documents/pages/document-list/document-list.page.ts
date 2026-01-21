@@ -1,0 +1,124 @@
+import { Component, OnInit } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { Document } from '../../../../core/models';
+import { DocumentService } from '../../services/document.service';
+
+@Component({
+  selector: 'app-document-list',
+  templateUrl: './document-list.page.html',
+  styleUrls: ['./document-list.page.scss'],
+  standalone: false
+})
+export class DocumentListPage implements OnInit {
+  documents: Document[] = [];
+  filteredDocuments: Document[] = [];
+  loading = true;
+  searchQuery = '';
+  selectedCategory = 'all';
+  viewMode: 'list' | 'grid' = 'list';
+
+  categories = [
+    { label: 'All', value: 'all', count: 0 },
+    { label: 'Insurance', value: 'Insurance', count: 0 },
+    { label: 'Contracts', value: 'Contracts', count: 0 },
+    { label: 'Travel', value: 'Travel', count: 0 }
+  ];
+
+  constructor(
+    private documentService: DocumentService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) { }
+
+  ngOnInit() {
+    // Check for search query from route params
+    this.route.queryParams.subscribe(params => {
+      if (params['search']) {
+        this.searchQuery = params['search'];
+      }
+    });
+  }
+
+  async ionViewWillEnter() {
+    await this.loadDocuments();
+  }
+
+  async loadDocuments() {
+    try {
+      this.loading = true;
+      this.documents = await this.documentService.getDocuments();
+      this.updateCategoryCounts();
+      this.filterDocuments();
+      this.loading = false;
+    } catch (error) {
+      console.error('Error loading documents:', error);
+      this.loading = false;
+    }
+  }
+
+  updateCategoryCounts() {
+    // Reset counts
+    this.categories.forEach(cat => cat.count = 0);
+
+    // Count documents per category
+    this.documents.forEach(doc => {
+      const category = this.categories.find(c => c.value === doc.category);
+      if (category) {
+        category.count++;
+      }
+    });
+
+    // Update "All" count
+    const allCategory = this.categories.find(c => c.value === 'all');
+    if (allCategory) {
+      allCategory.count = this.documents.length;
+    }
+  }
+
+  filterDocuments() {
+    let filtered = [...this.documents];
+
+    // Filter by category
+    if (this.selectedCategory !== 'all') {
+      filtered = filtered.filter(doc => doc.category === this.selectedCategory);
+    }
+
+    // Filter by search query
+    if (this.searchQuery) {
+      const query = this.searchQuery.toLowerCase();
+      filtered = filtered.filter(doc =>
+        doc.title.toLowerCase().includes(query) ||
+        doc.issuer?.toLowerCase().includes(query) ||
+        doc.tags?.some(tag => tag.toLowerCase().includes(query))
+      );
+    }
+
+    this.filteredDocuments = filtered;
+  }
+
+  onSearch() {
+    this.filterDocuments();
+  }
+
+  selectCategory(category: string) {
+    this.selectedCategory = category;
+    this.filterDocuments();
+  }
+
+  viewDocument(doc: Document) {
+    this.router.navigate(['/document-details', doc.id]);
+  }
+
+  navigateToUpload() {
+    this.router.navigate(['/document-upload']);
+  }
+
+  formatFileSize(bytes: number): string {
+    if (!bytes) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+  }
+}
+

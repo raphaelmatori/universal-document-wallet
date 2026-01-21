@@ -1,0 +1,117 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title class="ion-text-center">
+      <div class="header-title">
+        <ion-icon name="shield-checkmark" color="primary"></ion-icon>
+        <span>UWD</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="dashboard-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <h1>Welcome back, <span class="highlight">User</span>! 👋</h1>
+      <p>Your documents are safe and secure.</p>
+    </div>
+
+    <!-- Search Bar -->
+    <ion-searchbar placeholder="Search documents..." class="custom-searchbar" (ionInput)="onSearch($event)">
+    </ion-searchbar>
+
+    <!-- Statistics Cards -->
+    <ion-grid class="stats-grid">
+      <ion-row>
+        <ion-col size="6">
+          <div class="stat-card" (click)="navigateToDocuments()">
+            <div class="stat-icon-container">
+              <ion-icon name="document-text"></ion-icon>
+            </div>
+            <h2>{{documentCount}}</h2>
+            <p>Documents</p>
+          </div>
+        </ion-col>
+        <ion-col size="6">
+          <div class="stat-card" (click)="navigateToChat()">
+            <div class="stat-icon-container secondary">
+              <ion-icon name="chatbubbles"></ion-icon>
+            </div>
+            <h2>{{chatCount}}</h2>
+            <p>Chat Sessions</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <!-- Recent Documents -->
+    <div class="section-header">
+      <h3>Recent Documents</h3>
+      <ion-button fill="clear" size="small" routerLink="/document-list" class="view-all-btn">
+        View all
+        <ion-icon slot="end" name="arrow-forward"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner color="primary"></ion-spinner>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && recentDocuments.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="folder-open-outline"></ion-icon>
+      </div>
+      <h3>No documents yet</h3>
+      <p>Upload your first document to get started</p>
+      <ion-button (click)="navigateToUpload()" color="primary">
+        <ion-icon slot="start" name="cloud-upload"></ion-icon>
+        Upload Document
+      </ion-button>
+    </div>
+
+    <!-- Document Cards -->
+    <div *ngIf="!loading && recentDocuments.length > 0" class="documents-list">
+      <div *ngFor="let doc of recentDocuments" class="document-card" (click)="navigateToDocument(doc)">
+        <div class="doc-icon-container">
+          <ion-icon name="document-text"></ion-icon>
+        </div>
+        <div class="doc-content">
+          <div class="doc-header">
+            <h4>{{doc.title}}</h4>
+            <ion-icon *ngIf="doc.isFavorite" name="star" color="warning"></ion-icon>
+          </div>
+          <p class="doc-issuer" *ngIf="doc.issuer">{{doc.issuer}}</p>
+          <p class="doc-meta">
+            {{doc.createdAt | date:'MMM d, y'}} • {{formatFileSize(doc.fileSize)}}
+          </p>
+          <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
+            <span class="tag" *ngFor="let tag of doc.tags.slice(0, 3)">{{tag}}</span>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions FAB -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="navigateToUpload()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,182 @@
+// Loading screen
+.app-loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+
+    .loading-content {
+        text-align: center;
+
+        .loading-logo {
+            font-size: 64px;
+            color: var(--ion-color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        h2 {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--text-primary);
+            margin: 0 0 var(--spacing-xl) 0;
+        }
+
+        ion-spinner {
+            margin-bottom: var(--spacing-md);
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+    }
+}
+
+// Main Content Area
+#main-content {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--background-color);
+
+    ion-router-outlet {
+        flex: 1;
+        position: relative;
+        contain: size style layout;
+    }
+}
+
+// Side menu styling
+ion-menu {
+    --width: 280px;
+
+    .menu-header {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+
+        ion-icon {
+            font-size: 24px;
+        }
+    }
+
+    ion-list {
+        padding: var(--spacing-md) 0;
+    }
+
+    ion-item {
+        --padding-start: var(--spacing-md);
+        --inner-padding-end: var(--spacing-md);
+
+        &.active-menu-item {
+            --background: rgba(99, 102, 241, 0.1);
+            --color: var(--ion-color-primary);
+
+            ion-icon {
+                color: var(--ion-color-primary);
+            }
+        }
+
+        ion-icon {
+            margin-right: var(--spacing-md);
+        }
+    }
+
+    ion-item-divider {
+        --background: transparent;
+        --padding-start: var(--spacing-md);
+        margin-top: var(--spacing-md);
+
+        ion-label {
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+    }
+
+    ion-footer {
+        ion-toolbar {
+            --background: var(--border-color-light);
+        }
+
+        .version-text {
+            font-size: var(--font-size-xs);
+            color: var(--text-tertiary);
+            margin: 0;
+        }
+    }
+}
+
+// Bottom tab bar styling
+.manual-tab-bar {
+    --background: var(--surface-color);
+    --border-color: transparent; // Remove border
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: none; // Remove top border line
+    box-shadow: none !important; // Force remove shadow
+
+    ion-toolbar {
+        --background: transparent;
+        --border-width: 0;
+        padding: 0;
+        box-shadow: none !important; // Force remove shadow
+    }
+
+    .tab-buttons {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        width: 100%;
+        height: 56px;
+
+        .tab-button {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            height: 100%;
+            cursor: pointer;
+            color: #8E8E93; // Gray for unselected tabs
+            transition: color 0.2s ease;
+
+            ion-icon {
+                font-size: 24px;
+                margin-bottom: 4px;
+                color: #8E8E93; // Gray for unselected tabs
+            }
+
+            ion-label {
+                font-size: 10px;
+                font-weight: var(--font-weight-medium);
+                color: #8E8E93; // Gray for unselected tabs
+            }
+
+            &.tab-selected {
+                color: var(--ion-color-primary);
+                background: rgba(99, 102, 241, 0.1); // Soft purple background
+                border-top: 3px solid var(--ion-color-primary); // Dark purple border
+                padding-top: 1px; // Adjust for border to keep icon centered
+
+                ion-icon,
+                ion-label {
+                    color: var(--ion-color-primary);
+                }
+            }
+
+            &:active {
+                opacity: 0.7;
+            }
+        }
+    }
+}

@@ -1,0 +1,136 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/document-list"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Document</ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="toggleFavorite()">
+                <ion-icon slot="icon-only" [name]="document?.isFavorite ? 'star' : 'star-outline'"
+                    [color]="document?.isFavorite ? 'warning' : ''">
+                </ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+        <ion-spinner color="primary"></ion-spinner>
+    </div>
+
+    <!-- Document Details -->
+    <div *ngIf="!loading && document" class="details-container">
+        <!-- Category Badge -->
+        <div class="category-badge">
+            {{document.category}}
+        </div>
+
+        <!-- Document Icon -->
+        <div class="document-icon">
+            <ion-icon name="document-text"></ion-icon>
+        </div>
+
+        <!-- Title & Size -->
+        <h1>{{document.title}}</h1>
+        <p class="file-size">{{formatFileSize(document.fileSize)}}</p>
+
+        <!-- View PDF Button -->
+        <ion-button expand="block" fill="outline" class="view-pdf-btn" (click)="viewPDF()">
+            <ion-icon slot="start" name="download-outline"></ion-icon>
+            View Full PDF
+        </ion-button>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <ion-button class="action-btn-primary" (click)="chatAboutDocument()">
+                <ion-icon slot="start" name="chatbubbles"></ion-icon>
+                Chat
+            </ion-button>
+
+            <ion-button fill="clear" class="action-btn-secondary" (click)="editDocument()">
+                <ion-icon slot="start" name="create-outline"></ion-icon>
+                Edit
+            </ion-button>
+
+            <ion-button fill="clear" class="action-btn-secondary" (click)="shareDocument()">
+                <ion-icon slot="start" name="share-outline"></ion-icon>
+                Share
+            </ion-button>
+
+            <ion-button fill="clear" class="action-btn-danger" (click)="deleteDocument()">
+                <ion-icon slot="start" name="trash-outline"></ion-icon>
+                Delete
+            </ion-button>
+        </div>
+
+        <!-- Document Details Section -->
+        <div class="details-section">
+            <div class="section-header">
+                <span>Document Details</span>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <ion-icon name="document-text-outline"></ion-icon>
+                    <span>Title</span>
+                </div>
+                <div class="detail-value">{{document.title}}</div>
+            </div>
+
+            <div class="detail-item" *ngIf="document.issuer">
+                <div class="detail-label">
+                    <ion-icon name="business-outline"></ion-icon>
+                    <span>Issuer</span>
+                </div>
+                <div class="detail-value">{{document.issuer}}</div>
+            </div>
+
+            <div class="detail-item" *ngIf="document.date">
+                <div class="detail-label">
+                    <ion-icon name="calendar-outline"></ion-icon>
+                    <span>Document Date</span>
+                </div>
+                <div class="detail-value">{{document.date | date:'MMMM d, y'}}</div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <ion-icon name="folder-outline"></ion-icon>
+                    <span>File Size</span>
+                </div>
+                <div class="detail-value">{{formatFileSize(document.fileSize)}}</div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">
+                    <ion-icon name="calendar-outline"></ion-icon>
+                    <span>Added</span>
+                </div>
+                <div class="detail-value">{{document.createdAt | date:'MMM d, y'}}</div>
+            </div>
+
+            <div class="detail-item" *ngIf="document.tags && document.tags.length > 0">
+                <div class="detail-label">
+                    <ion-icon name="pricetags-outline"></ion-icon>
+                    <span>Tags</span>
+                </div>
+                <div class="detail-tags">
+                    <span class="tag" *ngFor="let tag of document.tags">{{tag}}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ask AI Section -->
+        <div class="ask-ai-section" (click)="chatAboutDocument()">
+            <div class="ai-icon">
+                <ion-icon name="sparkles"></ion-icon>
+            </div>
+            <div class="ai-text">
+                <h3>Ask AI about this document</h3>
+                <p>Get instant answers from your document</p>
+            </div>
+        </div>
+    </div>
+</ion-content>

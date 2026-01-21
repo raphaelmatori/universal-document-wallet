@@ -1,0 +1,295 @@
+// Header styles
+ion-header {
+  box-shadow: none !important;
+  border: none !important;
+
+  &::after {
+    display: none !important;
+  }
+}
+
+ion-toolbar {
+  --background: var(--surface-color); // Keep background
+  --border-width: 0 !important;
+  --box-shadow: none !important;
+  box-shadow: none !important;
+}
+
+.header-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: var(--font-weight-semibold);
+
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+// Dashboard container
+.dashboard-container {
+  padding: var(--spacing-md);
+  padding-bottom: 80px; // Space for FAB
+}
+
+// Welcome section
+.welcome-section {
+  margin-bottom: var(--spacing-lg);
+
+  h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    margin: 0 0 var(--spacing-sm) 0;
+    color: var(--text-primary);
+    line-height: 1.2;
+
+    .highlight {
+      color: var(--ion-color-primary);
+    }
+  }
+
+  p {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+}
+
+// Custom searchbar
+.custom-searchbar {
+  margin-bottom: var(--spacing-lg);
+  padding: 0;
+
+  --background: white;
+  --border-radius: var(--radius-md);
+  --box-shadow: var(--shadow-sm);
+  --placeholder-color: var(--text-tertiary);
+  --icon-color: var(--text-secondary);
+}
+
+// Statistics grid
+.stats-grid {
+  margin-bottom: var(--spacing-lg);
+  padding: 0;
+}
+
+// Stat card
+.stat-card {
+  background: var(--surface-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-lg);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .stat-icon-container {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-full);
+    background: var(--ion-color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+
+    &.secondary {
+      background: var(--ion-color-secondary);
+    }
+
+    ion-icon {
+      font-size: 32px;
+      color: white;
+    }
+  }
+
+  h2 {
+    font-size: 32px;
+    font-weight: var(--font-weight-bold);
+    margin: 0 0 var(--spacing-xs) 0;
+    color: var(--text-primary);
+  }
+
+  p {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    margin: 0;
+  }
+}
+
+// Section header
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: var(--spacing-lg) 0 var(--spacing-md) 0;
+
+  h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  .view-all-btn {
+    --color: var(--ion-color-primary);
+    font-size: var(--font-size-sm);
+    text-transform: none;
+    margin: 0;
+  }
+}
+
+// Loading container
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl) 0;
+}
+
+// Empty state
+.empty-state {
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-md);
+
+  .empty-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    background: var(--border-color-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-md);
+
+    ion-icon {
+      font-size: 40px;
+      color: var(--text-tertiary);
+    }
+  }
+
+  h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    margin: 0 0 var(--spacing-sm) 0;
+    color: var(--text-primary);
+  }
+
+  p {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    margin: 0 0 var(--spacing-lg) 0;
+  }
+}
+
+// Documents list
+.documents-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+// Document card
+.document-card {
+  background: var(--surface-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .doc-icon-container {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: var(--radius-full);
+    background: var(--ion-color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+      font-size: 24px;
+      color: white;
+    }
+  }
+
+  .doc-content {
+    flex: 1;
+    min-width: 0; // Allow text truncation
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-xs);
+
+      h4 {
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-semibold);
+        margin: 0;
+        color: var(--text-primary);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+      }
+
+      ion-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+    }
+
+    .doc-issuer {
+      font-size: var(--font-size-base);
+      color: var(--text-secondary);
+      margin: 0 0 var(--spacing-xs) 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .doc-meta {
+      font-size: var(--font-size-sm);
+      color: var(--text-tertiary);
+      margin: 0 0 var(--spacing-sm) 0;
+    }
+
+    .doc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-xs);
+
+      .tag {
+        display: inline-block;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        background: var(--border-color-light);
+        color: var(--text-secondary);
+        border-radius: var(--radius-sm);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+      }
+    }
+  }
+
+  .chevron {
+    font-size: 20px;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+    align-self: center;
+  }
+}

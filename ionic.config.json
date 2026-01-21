@@ -1,0 +1,7 @@
+{
+  "name": "document-vault",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

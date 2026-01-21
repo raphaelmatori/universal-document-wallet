@@ -1,0 +1,256 @@
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-xl) 0;
+    min-height: 300px;
+}
+
+.details-container {
+    padding: var(--spacing-md);
+    padding-bottom: 80px;
+    text-align: center;
+}
+
+// Category badge
+.category-badge {
+    display: inline-block;
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: rgba(168, 85, 247, 0.1);
+    color: var(--ion-color-secondary);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--spacing-lg);
+}
+
+// Document icon
+.document-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: var(--radius-full);
+    background: var(--ion-color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--spacing-lg);
+
+    ion-icon {
+        font-size: 60px;
+        color: white;
+    }
+}
+
+// Title & size
+h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-sm) 0;
+}
+
+.file-size {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    margin: 0 0 var(--spacing-lg) 0;
+}
+
+// View PDF button
+.view-pdf-btn {
+    --border-color: var(--ion-color-primary);
+    --color: var(--ion-color-primary);
+    text-transform: none;
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--spacing-lg);
+}
+
+// Action buttons
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: var(--spacing-xl);
+
+    .action-btn-primary {
+        --background: var(--ion-color-primary);
+        --background-hover: var(--ion-color-primary-shade);
+        --background-activated: var(--ion-color-primary-shade);
+        --color: white;
+        --border-radius: 12px;
+        --padding-top: 0;
+        --padding-bottom: 0;
+        font-weight: 600;
+        text-transform: none;
+        height: 40px; // Reduced height
+        font-size: 14px; // Reduced font size
+
+        ion-icon {
+            font-size: 18px; // Reduced icon size
+        }
+    }
+
+    .action-btn-secondary {
+        --background: #F2F2F7;
+        --background-hover: #E5E5EA;
+        --background-activated: #E5E5EA;
+        --color: var(--text-primary);
+        --border-radius: 12px;
+        --padding-top: 0;
+        --padding-bottom: 0;
+        font-weight: 600;
+        text-transform: none;
+        height: 40px; // Reduced height
+        font-size: 14px; // Reduced font size
+
+        ion-icon {
+            font-size: 18px; // Reduced icon size
+            color: var(--text-primary);
+        }
+    }
+
+    .action-btn-danger {
+        --background: #FFE5E5;
+        --background-hover: #FFD1D1;
+        --background-activated: #FFD1D1;
+        --color: #EF4444;
+        --border-radius: 12px;
+        --padding-top: 0;
+        --padding-bottom: 0;
+        font-weight: 600;
+        text-transform: none;
+        height: 40px; // Reduced height
+        font-size: 14px; // Reduced font size
+
+        ion-icon {
+            font-size: 18px; // Reduced icon size
+            color: #EF4444;
+        }
+    }
+}
+
+// Details section
+.details-section {
+    text-align: left;
+    background: var(--surface-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-lg);
+
+        ion-icon {
+            font-size: 20px;
+            color: var(--ion-color-primary);
+        }
+
+        span {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+        }
+    }
+
+    .detail-item {
+        margin-bottom: var(--spacing-lg);
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-label {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-xs);
+
+            ion-icon {
+                font-size: 18px;
+                color: var(--text-secondary);
+            }
+
+            span {
+                font-size: var(--font-size-sm);
+                color: var(--text-secondary);
+            }
+        }
+
+        .detail-value {
+            font-size: var(--font-size-base);
+            color: var(--text-primary);
+            font-weight: 500;
+            padding-left: 26px; // Align with label text
+        }
+
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            padding-left: 26px;
+
+            .tag {
+                display: inline-block;
+                padding: var(--spacing-xs) var(--spacing-sm);
+                background: var(--border-color-light);
+                color: var(--text-secondary);
+                border-radius: var(--radius-sm);
+                font-size: var(--font-size-xs);
+                font-weight: var(--font-weight-medium);
+            }
+        }
+    }
+}
+
+// Ask AI section
+.ask-ai-section {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: left;
+
+    &:active {
+        transform: scale(0.98);
+        opacity: 0.9;
+    }
+
+    .ai-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-full);
+        background: var(--ion-color-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        ion-icon {
+            font-size: 24px;
+            color: white;
+        }
+    }
+
+    .ai-text {
+        flex: 1;
+
+        h3 {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin: 0 0 4px 0;
+        }
+
+        p {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin: 0;
+        }
+    }
+}

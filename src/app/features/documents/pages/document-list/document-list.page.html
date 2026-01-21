@@ -1,0 +1,88 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Documents</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="navigateToUpload()">
+        <ion-icon slot="icon-only" name="add-circle" color="primary"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="documents-container">
+    <!-- Search Bar -->
+    <div class="search-container">
+      <ion-searchbar [(ngModel)]="searchQuery" (ionInput)="onSearch()" placeholder="Search documents..."
+        class="custom-searchbar">
+      </ion-searchbar>
+      <ion-button fill="clear" class="filter-btn">
+        <ion-icon slot="icon-only" name="options-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Category Chips -->
+    <div class="category-chips">
+      <ion-chip *ngFor="let category of categories" [class.active]="selectedCategory === category.value"
+        (click)="selectCategory(category.value)">
+        <ion-label>{{category.label}}</ion-label>
+        <ion-badge *ngIf="category.count > 0">{{category.count}}</ion-badge>
+      </ion-chip>
+    </div>
+
+    <!-- Document Count & View Toggle -->
+    <div class="list-header">
+      <span class="doc-count">{{filteredDocuments.length}} documents</span>
+      <div class="view-toggle">
+        <ion-button fill="clear" size="small" [class.active]="viewMode === 'list'" (click)="viewMode = 'list'">
+          <ion-icon slot="icon-only" name="list"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" size="small" [class.active]="viewMode === 'grid'" (click)="viewMode = 'grid'">
+          <ion-icon slot="icon-only" name="grid"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner color="primary"></ion-spinner>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && filteredDocuments.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <ion-icon name="document-outline"></ion-icon>
+      </div>
+      <h3>No documents found</h3>
+      <p *ngIf="searchQuery || selectedCategory !== 'all'">Try adjusting your filters</p>
+      <p *ngIf="!searchQuery && selectedCategory === 'all'">Upload your first document to get started</p>
+      <ion-button (click)="navigateToUpload()" color="primary">
+        <ion-icon slot="start" name="cloud-upload"></ion-icon>
+        Upload Document
+      </ion-button>
+    </div>
+
+    <!-- Document Cards -->
+    <div *ngIf="!loading && filteredDocuments.length > 0" class="documents-list">
+      <div *ngFor="let doc of filteredDocuments" class="document-card" (click)="viewDocument(doc)">
+        <div class="doc-icon-container">
+          <ion-icon name="document-text"></ion-icon>
+        </div>
+        <div class="doc-content">
+          <div class="doc-header">
+            <h4>{{doc.title}}</h4>
+            <ion-icon *ngIf="doc.isFavorite" name="star" color="warning"></ion-icon>
+          </div>
+          <p class="doc-issuer" *ngIf="doc.issuer">{{doc.issuer}}</p>
+          <p class="doc-meta">
+            {{doc.createdAt | date:'MMM d, y'}} • {{formatFileSize(doc.fileSize)}}
+          </p>
+          <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
+            <span class="tag" *ngFor="let tag of doc.tags.slice(0, 3)">{{tag}}</span>
+          </div>
+        </div>
+        <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+      </div>
+    </div>
+  </div>
+</ion-content>

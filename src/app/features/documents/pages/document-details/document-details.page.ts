@@ -1,0 +1,118 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AlertController } from '@ionic/angular';
+import { Document } from '../../../../core/models';
+import { DocumentService } from '../../services/document.service';
+
+@Component({
+    selector: 'app-document-details',
+    templateUrl: './document-details.page.html',
+    styleUrls: ['./document-details.page.scss'],
+    standalone: false
+})
+export class DocumentDetailsPage implements OnInit {
+    document: Document | null = null;
+    loading = true;
+
+    constructor(
+        private route: ActivatedRoute,
+        private router: Router,
+        private documentService: DocumentService,
+        private alertController: AlertController
+    ) { }
+
+    async ngOnInit() {
+        const id = this.route.snapshot.paramMap.get('id');
+        if (id) {
+            await this.loadDocument(id);
+        }
+    }
+
+    async loadDocument(id: string) {
+        try {
+            this.loading = true;
+            const documents = await this.documentService.getDocuments();
+            this.document = documents.find(d => d.id === id) || null;
+            this.loading = false;
+        } catch (error) {
+            console.error('Error loading document:', error);
+            this.loading = false;
+        }
+    }
+
+    async toggleFavorite() {
+        if (this.document) {
+            this.document.isFavorite = !this.document.isFavorite;
+            try {
+                await this.documentService.updateDocument(this.document.id, { isFavorite: this.document.isFavorite });
+            } catch (error) {
+                console.error('Error updating favorite:', error);
+                // Revert on error
+                this.document.isFavorite = !this.document.isFavorite;
+            }
+        }
+    }
+
+    viewPDF() {
+        // TODO: Open PDF viewer
+        console.log('View PDF:', this.document?.filePath);
+    }
+
+    chatAboutDocument() {
+        // TODO: Navigate to chat with document context
+        this.router.navigate(['/chat'], { queryParams: { documentId: this.document?.id } });
+    }
+
+    editDocument() {
+        // TODO: Navigate to edit page
+        console.log('Edit document:', this.document?.id);
+    }
+
+    shareDocument() {
+        // TODO: Implement sharing
+        console.log('Share document:', this.document?.id);
+    }
+
+    async deleteDocument() {
+        if (!this.document) return;
+
+        const alert = await this.alertController.create({
+            header: 'Delete Document',
+            message: `Are you sure you want to delete "${this.document.title}" ? This action cannot be undone.`,
+            buttons: [
+                {
+                    text: 'Cancel',
+                    role: 'cancel'
+                },
+                {
+                    text: 'Delete',
+                    role: 'destructive',
+                    handler: async () => {
+                        try {
+                            await this.documentService.deleteDocument(this.document!.id);
+                            this.router.navigate(['/document-list']);
+                        } catch (error) {
+                            console.error('Error deleting document:', error);
+                            const errorAlert = await this.alertController.create({
+                                header: 'Error',
+                                message: 'Failed to delete document. Please try again.',
+                                buttons: ['OK']
+                            });
+                            await errorAlert.present();
+                        }
+                    }
+                }
+            ]
+        });
+
+        await alert.present();
+    }
+
+    formatFileSize(bytes: number): string {
+        if (!bytes) return '0 B';
+        const k = 1024;
+        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+    }
+}

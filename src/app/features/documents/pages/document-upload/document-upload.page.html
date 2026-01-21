@@ -1,0 +1,99 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Upload Document</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="upload-container">
+    <!-- Upload Area -->
+    <div class="upload-area" (click)="selectFile()">
+      <div class="upload-icon">
+        <ion-icon name="cloud-upload"></ion-icon>
+      </div>
+      <h3>Choose a file or drag & drop</h3>
+      <p>PDF files only, max 50MB</p>
+      <input type="file" #fileInput accept=".pdf" (change)="onFileSelected($event)" style="display: none;">
+    </div>
+
+    <!-- File Selected Info -->
+    <div *ngIf="selectedFile" class="file-info">
+      <ion-icon name="document-text" color="primary"></ion-icon>
+      <span>{{selectedFile.name}}</span>
+      <ion-button fill="clear" size="small" (click)="clearFile()">
+        <ion-icon slot="icon-only" name="close-circle"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Document Information -->
+    <div class="section-header">
+      <h3>Document Information</h3>
+    </div>
+
+    <div class="form-fields">
+      <div class="form-field">
+        <label>
+          <ion-icon name="document-text-outline"></ion-icon>
+          <span>Title *</span>
+        </label>
+        <ion-input [(ngModel)]="documentData.title" placeholder="Enter document title" class="custom-input">
+        </ion-input>
+      </div>
+
+      <div class="form-field">
+        <label>
+          <ion-icon name="business-outline"></ion-icon>
+          <span>Issuer</span>
+        </label>
+        <ion-input [(ngModel)]="documentData.issuer" placeholder="Company or organization name" class="custom-input">
+        </ion-input>
+      </div>
+
+      <div class="form-field">
+        <label>
+          <ion-icon name="calendar-outline"></ion-icon>
+          <span>Document Date</span>
+        </label>
+        <ion-input [(ngModel)]="documentData.date" type="date" placeholder="dd/mm/yyyy" class="custom-input">
+        </ion-input>
+      </div>
+
+      <div class="form-field">
+        <label>
+          <span>Category</span>
+        </label>
+        <ion-select [(ngModel)]="documentData.category" placeholder="Select category" class="custom-select"
+          interface="popover">
+          <ion-select-option value="Insurance">Insurance</ion-select-option>
+          <ion-select-option value="Contracts">Contracts</ion-select-option>
+          <ion-select-option value="Travel">Travel</ion-select-option>
+          <ion-select-option value="Other">Other</ion-select-option>
+        </ion-select>
+      </div>
+
+      <div class="form-field">
+        <label>
+          <ion-icon name="pricetags-outline"></ion-icon>
+          <span>Tags (optional)</span>
+        </label>
+        <ion-input [(ngModel)]="documentData.tags" placeholder="Enter tags separated by commas" class="custom-input">
+        </ion-input>
+      </div>
+    </div>
+
+    <!-- Upload Button -->
+    <ion-button expand="block" [disabled]="!selectedFile || !documentData.title" (click)="uploadDocument()"
+      class="upload-btn">
+      <ion-icon slot="start" name="cloud-upload"></ion-icon>
+      Upload Document
+    </ion-button>
+  </div>
+</ion-content>
