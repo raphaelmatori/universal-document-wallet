@@ -1,4 +1,6 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+
+
 import { ActivatedRoute, Router } from '@angular/router';
 import { DocumentCategory, CardCategory, DocumentMetadata, DocumentType } from '../../../../core/models';
 import { DocumentService } from '../../services/document.service';

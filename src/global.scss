@@ -42,10 +42,17 @@
 /* ===== Global Styles ===== */
 * {
     font-family: var(--font-family);
+    box-sizing: border-box;
 }
 
 body {
     font-family: var(--font-family);
+}
+
+// Ensure the app-root occupies the full screen but respects safe areas if needed
+app-root {
+    display: block;
+    height: 100vh;
 }
 
 /* ===== Utility Classes ===== */
@@ -281,6 +288,8 @@ body {
 /* ===== Ionic Component Overrides ===== */
 
 ion-header {
+    background: var(--surface-color);
+    padding-top: var(--safe-area-top) !important;
     box-shadow: none !important;
     border: none !important;
 
@@ -290,34 +299,46 @@ ion-header {
 }
 
 ion-toolbar {
-    --background: var(--surface-color);
+    --background: transparent;
     --border-width: 0 !important;
     --box-shadow: none !important;
+    --padding-top: 0 !important;
+    --padding-bottom: 0 !important;
+    --min-height: 56px !important;
     box-shadow: none !important;
 }
 
 /* Force absolute centering for titles */
 ion-title {
-    position: absolute !important;
-    top: 0;
-    left: 0;
+    position: relative !important;
     width: 100%;
-    height: 100%;
+    height: 56px;
     text-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 40px !important;
+    padding: 0 50px !important;
     /* Prevent overlap with typical buttons */
     pointer-events: none;
-    /* Allow clicking buttons underneath if using z-index optimization (though here padding helps) */
     z-index: 0;
 }
 
 ion-buttons {
     z-index: 1;
     /* Ensure buttons are clickable */
-    position: relative;
+    position: absolute;
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+
+    &[slot="start"] {
+        left: 10px;
+    }
+
+    &[slot="end"] {
+        right: 10px;
+    }
 }
 
 ion-card {

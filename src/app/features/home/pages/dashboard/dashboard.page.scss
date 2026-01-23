@@ -1,19 +1,5 @@
-// Header styles
-ion-header {
-  box-shadow: none !important;
-  border: none !important;
+// Header styles rely on global.scss for safe area handling
 
-  &::after {
-    display: none !important;
-  }
-}
-
-ion-toolbar {
-  --background: var(--surface-color); // Keep background
-  --border-width: 0 !important;
-  --box-shadow: none !important;
-  box-shadow: none !important;
-}
 
 .header-title {
   display: inline-flex;

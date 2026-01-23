@@ -112,9 +112,9 @@ ion-menu {
 .manual-tab-bar {
     --background: var(--surface-color);
     --border-color: transparent; // Remove border
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: calc(var(--safe-area-bottom) + 12px); // Increased for better clearance
     border-top: none; // Remove top border line
-    box-shadow: none !important; // Force remove shadow
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08); // Slightly stronger shadow
 
     ion-toolbar {
         --background: transparent;
