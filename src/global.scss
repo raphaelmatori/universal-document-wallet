@@ -36,17 +36,33 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
 
-/* ===== Google Fonts - Inter ===== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* ===== Google Fonts - Plus Jakarta Sans & Space Grotesk ===== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap');
 
 /* ===== Global Styles ===== */
 * {
-    font-family: var(--font-family);
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    /* Remove mobile tap highlight */
 }
 
 body {
-    font-family: var(--font-family);
+    font-family: var(--font-family-sans);
+    background-color: var(--ion-background-color);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-family-heading);
+    letter-spacing: -0.02em;
+    /* Tighten Space Grotesk slightly */
 }
 
 // Ensure the app-root occupies the full screen but respects safe areas if needed
@@ -55,9 +71,85 @@ app-root {
     height: 100vh;
 }
 
-/* ===== Utility Classes ===== */
+/* ===== Utility Classes: Typography ===== */
+.font-heading {
+    font-family: var(--font-family-heading);
+}
 
-// Spacing utilities
+.font-sans {
+    font-family: var(--font-family-sans);
+}
+
+.text-xs {
+    font-size: var(--font-size-xs);
+}
+
+.text-sm {
+    font-size: var(--font-size-sm);
+}
+
+.text-base {
+    font-size: var(--font-size-base);
+}
+
+.text-lg {
+    font-size: var(--font-size-lg);
+}
+
+.text-xl {
+    font-size: var(--font-size-xl);
+}
+
+.text-2xl {
+    font-size: var(--font-size-2xl);
+}
+
+.text-3xl {
+    font-size: var(--font-size-3xl);
+}
+
+.text-4xl {
+    font-size: var(--font-size-4xl);
+}
+
+.font-normal {
+    font-weight: var(--font-weight-normal);
+}
+
+.font-medium {
+    font-weight: var(--font-weight-medium);
+}
+
+.font-semibold {
+    font-weight: var(--font-weight-semibold);
+}
+
+.font-bold {
+    font-weight: var(--font-weight-bold);
+}
+
+.colors-primary {
+    color: var(--ion-color-primary);
+}
+
+.colors-secondary {
+    color: var(--text-secondary);
+}
+
+.colors-tertiary {
+    color: var(--text-tertiary);
+}
+
+.text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: var(--ion-color-primary);
+    /* Fallback */
+}
+
+/* ===== Utility Classes: Spacing ===== */
 .p-xs {
     padding: var(--spacing-xs);
 }
@@ -98,104 +190,23 @@ app-root {
     margin: var(--spacing-xl);
 }
 
-.mt-xs {
-    margin-top: var(--spacing-xs);
-}
-
-.mt-sm {
-    margin-top: var(--spacing-sm);
-}
-
 .mt-md {
     margin-top: var(--spacing-md);
-}
-
-.mt-lg {
-    margin-top: var(--spacing-lg);
-}
-
-.mt-xl {
-    margin-top: var(--spacing-xl);
-}
-
-.mb-xs {
-    margin-bottom: var(--spacing-xs);
-}
-
-.mb-sm {
-    margin-bottom: var(--spacing-sm);
 }
 
 .mb-md {
     margin-bottom: var(--spacing-md);
 }
 
+.mt-lg {
+    margin-top: var(--spacing-lg);
+}
+
 .mb-lg {
     margin-bottom: var(--spacing-lg);
 }
 
-.mb-xl {
-    margin-bottom: var(--spacing-xl);
-}
-
-// Text utilities
-.text-primary {
-    color: var(--text-primary);
-}
-
-.text-secondary {
-    color: var(--text-secondary);
-}
-
-.text-tertiary {
-    color: var(--text-tertiary);
-}
-
-.text-xs {
-    font-size: var(--font-size-xs);
-}
-
-.text-sm {
-    font-size: var(--font-size-sm);
-}
-
-.text-base {
-    font-size: var(--font-size-base);
-}
-
-.text-lg {
-    font-size: var(--font-size-lg);
-}
-
-.text-xl {
-    font-size: var(--font-size-xl);
-}
-
-.text-2xl {
-    font-size: var(--font-size-2xl);
-}
-
-.text-3xl {
-    font-size: var(--font-size-3xl);
-}
-
-.font-normal {
-    font-weight: var(--font-weight-normal);
-}
-
-.font-medium {
-    font-weight: var(--font-weight-medium);
-}
-
-.font-semibold {
-    font-weight: var(--font-weight-semibold);
-}
-
-.font-bold {
-    font-weight: var(--font-weight-bold);
-}
-
-// Border radius utilities
+/* ===== Utility Classes: Visuals ===== */
 .rounded-sm {
     border-radius: var(--radius-sm);
 }
@@ -216,7 +227,6 @@ app-root {
     border-radius: var(--radius-full);
 }
 
-// Shadow utilities
 .shadow-sm {
     box-shadow: var(--shadow-sm);
 }
@@ -229,66 +239,133 @@ app-root {
     box-shadow: var(--shadow-lg);
 }
 
-/* ===== Common Component Styles ===== */
+.shadow-brand {
+    box-shadow: var(--shadow-brand);
+}
 
-// Card styles
+/* Glassmorphism Card Utility */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--radius-lg);
+}
+
+.glass-card-strong {
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: var(--radius-lg);
+}
+
+/* ===== Component Styles ===== */
+
+// Modern Card
 .card {
     background: var(--surface-color);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-md);
     padding: var(--spacing-md);
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    transition: transform var(--transition-bounce), box-shadow var(--transition-smooth);
+    border: 1px solid var(--glass-border);
 
-    &:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-lg);
+    &:active {
+        transform: scale(0.98);
     }
 }
 
-// Button styles
-.btn {
-    border-radius: var(--radius-md);
-    padding: var(--spacing-sm) var(--spacing-md);
-    font-weight: var(--font-weight-medium);
-    transition: all var(--transition-fast);
+// Modern Button
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--ion-color-primary-contrast);
+    border-radius: var(--radius-full);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-weight: var(--font-weight-bold);
+    box-shadow: var(--shadow-brand);
+    transition: transform var(--transition-bounce), box-shadow var(--transition-smooth);
+    border: none;
+    font-family: var(--font-family-sans);
 
     &:active {
         transform: scale(0.95);
+        box-shadow: none;
     }
 }
 
-// Chip/Tag styles
-.chip {
-    display: inline-flex;
-    align-items: center;
-    padding: var(--spacing-xs) var(--spacing-sm);
-    border-radius: var(--radius-xl);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    background: var(--border-color-light);
-    color: var(--text-secondary);
-}
-
-// Icon container
-.icon-container {
+// Icon Container (Gradient)
+.icon-box {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 48px;
     height: 48px;
-    border-radius: var(--radius-full);
-    background: var(--ion-color-primary);
-    color: white;
+    border-radius: var(--radius-xl);
+    /* Squircle-ish */
+    background: var(--gradient-primary);
+    color: var(--ion-color-primary-contrast);
+    box-shadow: var(--shadow-brand);
 
     ion-icon {
         font-size: 24px;
     }
 }
 
-/* ===== Ionic Component Overrides ===== */
+/* ===== Ionic Overrides ===== */
 
+/* ===== Standardized Glass Header ===== */
+.header-safe-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(var(--safe-area-top) + 24px) var(--spacing-md) var(--spacing-sm);
+    position: relative;
+    z-index: 100;
+
+    .back-btn,
+    .header-btn {
+        --color: var(--text-primary);
+        margin: 0;
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
+        border-radius: var(--radius-full);
+        width: 40px;
+        height: 40px;
+        --padding-start: 0;
+        --padding-end: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.colored {
+            --color: var(--text-primary);
+        }
+    }
+
+    .header-title {
+        flex: 1;
+        text-align: center;
+        font-family: var(--font-family-heading);
+        font-weight: 700;
+        font-size: 20px;
+        color: var(--text-primary);
+        letter-spacing: -0.01em;
+    }
+
+    .header-actions {
+        display: flex;
+        gap: 8px;
+    }
+}
+
+/* ===== Ionic Overrides ===== */
 ion-header {
-    background: var(--surface-color);
+    background: transparent !important;
     padding-top: var(--safe-area-top) !important;
     box-shadow: none !important;
     border: none !important;
@@ -300,77 +377,19 @@ ion-header {
 
 ion-toolbar {
     --background: transparent;
-    --border-width: 0 !important;
-    --box-shadow: none !important;
-    --padding-top: 0 !important;
-    --padding-bottom: 0 !important;
-    --min-height: 56px !important;
-    box-shadow: none !important;
-}
-
-/* Force absolute centering for titles */
-ion-title {
-    position: relative !important;
-    width: 100%;
-    height: 56px;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0 50px !important;
-    /* Prevent overlap with typical buttons */
-    pointer-events: none;
-    z-index: 0;
-}
-
-ion-buttons {
-    z-index: 1;
-    /* Ensure buttons are clickable */
-    position: absolute;
-    top: 0;
-    height: 100%;
-    display: flex;
-    align-items: center;
-
-    &[slot="start"] {
-        left: 10px;
-    }
-
-    &[slot="end"] {
-        right: 10px;
-    }
-}
-
-ion-card {
-    --background: var(--surface-color);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
-}
-
-ion-item {
-    --background: var(--surface-color);
-    --border-color: var(--border-color);
-}
-
-ion-searchbar {
-    --background: var(--border-color-light);
-    --border-radius: var(--radius-md);
+    --border-width: 0;
     --box-shadow: none;
 }
 
-ion-chip {
-    --background: var(--border-color-light);
-    --color: var(--text-secondary);
-    border-radius: var(--radius-xl);
+ion-title {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    letter-spacing: -0.01em;
 }
 
-ion-badge {
-    border-radius: var(--radius-sm);
-}
-
-ion-fab-button {
-    --background: var(--ion-color-primary);
-    --box-shadow: var(--shadow-lg);
+// Content
+ion-content {
+    --background: var(--ion-background-color);
 }
 
 /* ===== Animations ===== */
@@ -378,29 +397,65 @@ ion-fab-button {
 @keyframes fadeInUp {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(20px) scale(0.95);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 }
 
-@keyframes slideInRight {
-    from {
-        transform: translateX(100%);
-    }
-
-    to {
-        transform: translateX(0);
-    }
+.animate-fade-up {
+    opacity: 0;
+    backface-visibility: hidden;
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.fade-in-up {
-    animation: fadeInUp var(--transition-base);
+// Staggered Animation Helper
+// Apply .stagger-list to container and .stagger-item to children
+.stagger-item {
+    opacity: 0;
+    backface-visibility: hidden;
+    animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.slide-in-right {
-    animation: slideInRight var(--transition-base);
+.stagger-item:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.stagger-item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.stagger-item:nth-child(3) {
+    animation-delay: 0.15s;
+}
+
+.stagger-item:nth-child(4) {
+    animation-delay: 0.2s;
+}
+
+.stagger-item:nth-child(5) {
+    animation-delay: 0.25s;
+}
+
+.stagger-item:nth-child(6) {
+    animation-delay: 0.3s;
+}
+
+.stagger-item:nth-child(7) {
+    animation-delay: 0.35s;
+}
+
+.stagger-item:nth-child(8) {
+    animation-delay: 0.4s;
+}
+
+.stagger-item:nth-child(9) {
+    animation-delay: 0.45s;
+}
+
+.stagger-item:nth-child(10) {
+    animation-delay: 0.5s;
 }

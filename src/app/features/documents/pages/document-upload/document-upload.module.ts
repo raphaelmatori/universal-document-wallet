@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -13,8 +14,9 @@ import { DocumentUploadPage } from './document-upload.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    DocumentUploadPageRoutingModule
+    DocumentUploadPageRoutingModule,
+    TranslateModule
   ],
   declarations: [DocumentUploadPage]
 })
-export class DocumentUploadPageModule {}
+export class DocumentUploadPageModule { }

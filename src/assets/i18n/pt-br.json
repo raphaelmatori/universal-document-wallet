@@ -1,0 +1,151 @@
+{
+    "COMMON": {
+        "DONE": "Concluir",
+        "CANCEL": "Cancelar",
+        "DELETE": "Excluir",
+        "SAVE": "Salvar",
+        "BACK": "Voltar",
+        "ADD": "Adicionar",
+        "UPLOAD": "Enviar",
+        "SEARCH": "Buscar",
+        "LOADING": "Carregando...",
+        "FAVORITE": "Favorito",
+        "DATE": "Data",
+        "SIZE": "Tamanho",
+        "TAGS": "Tags",
+        "CATEGORY": "Categoria",
+        "ALL": "Todos",
+        "OTHER": "Outros"
+    },
+    "NAV": {
+        "DASHBOARD": "Cofre",
+        "DOCUMENTS": "Documentos",
+        "CARDS": "Cartões",
+        "CHAT": "Chat",
+        "SETTINGS": "Ajustes"
+    },
+    "DASHBOARD": {
+        "WELCOME": "Olá",
+        "SEARCH_PLACEHOLDER": "Buscar no seu cofre...",
+        "DOCUMENTS": "Documentos",
+        "CHAT_SESSIONS": "Sessões de Chat",
+        "RECENT_DOCUMENTS": "Documentos Recentes",
+        "VIEW_ALL": "Ver Tudo",
+        "EMPTY_VAULT": "Cofre vazio",
+        "EMPTY_VAULT_MSG": "Suba seu primeiro documento para começar",
+        "FAVORITES": "Favoritos"
+    },
+    "DOCUMENTS": {
+        "TITLE": "Documentos",
+        "SEARCH_PLACEHOLDER": "Buscar no seu cofre...",
+        "FILES_FOUND": "Arquivos encontrados",
+        "NO_DOCUMENTS": "Nenhum documento encontrado",
+        "NO_DOCUMENTS_MSG": "Tente outro termo de busca ou categoria",
+        "CATEGORIES": {
+            "INSURANCE": "Seguro",
+            "CONTRACT": "Contrato",
+            "TRAVEL": "Viagem",
+            "HEALTH": "Saúde",
+            "FINANCE": "Financeiro",
+            "LEGAL": "Jurídico",
+            "OTHER": "Outros",
+            "ALL": "Todos"
+        }
+    },
+    "CARDS": {
+        "TITLE": "Cartões e Ingressos",
+        "SEARCH_PLACEHOLDER": "Buscar cartões...",
+        "NO_CARDS": "Nenhum cartão encontrado",
+        "NO_CARDS_MSG": "Tente outro termo de busca ou categoria",
+        "CATEGORIES": {
+            "LOYALTY": "Fidelidade",
+            "TICKET": "Ingresso",
+            "ID": "Identidade",
+            "OTHER": "Outros",
+            "ALL": "Todos"
+        }
+    },
+    "CHAT": {
+        "TITLE": "Assistente AI",
+        "WELCOME_TITLE": "Como posso ajudar hoje?",
+        "WELCOME_MSG": "Selecione documentos para dar contexto e pergunte qualquer coisa sobre eles.",
+        "SEARCH_DOCS": "Buscar documentos...",
+        "INPUT_PLACEHOLDER": "Pergunte sobre seus documentos...",
+        "HISTORY": "Histórico",
+        "NEW_CHAT": "Novo Chat",
+        "ATTACH": "Anexar",
+        "ATTACHED": "Anexado",
+        "CLEAR_CONTEXT": "Limpar Contexto",
+        "NO_HISTORY": "Sem histórico de chat",
+        "NO_HISTORY_MSG": "Comece sua primeira conversa com a AI!",
+        "SUGGESTIONS": {
+            "SUMMARY": "Resuma este documento",
+            "DATES": "Quais as datas principais?",
+            "AMOUNT": "Qual o valor total?",
+            "DETAILS": "Me conte mais sobre isso"
+        }
+    },
+    "UPLOAD": {
+        "TITLE": "Enviar",
+        "DRAG_DROP_DOC": "Solte seu PDF aqui ou clique para buscar",
+        "DRAG_DROP_CARD": "Solte sua Imagem aqui ou clique para buscar",
+        "SUPPORTED_DOC": "Formatos suportados: PDF",
+        "SUPPORTED_CARD": "Formatos suportados: JPG, PNG",
+        "DOCUMENT_INFO": "Informação do Documento",
+        "CARD_INFO": "Informação do Cartão",
+        "TITLE_LABEL": "Título",
+        "ISSUER_LABEL": "Emissor / Provedor",
+        "DATE_LABEL": "Data",
+        "SUBMIT": "Salvar no Cofre",
+        "PROCESSING": "Processando...",
+        "SUCCESS_DOC": "Documento salvo com sucesso",
+        "SUCCESS_CARD": "Cartão salvo com sucesso"
+    },
+    "SETTINGS": {
+        "TITLE": "Ajustes",
+        "APPEARANCE": {
+            "TITLE": "Aparência",
+            "THEME": "Tema do App",
+            "MODES": {
+                "LIGHT": "Modo Claro",
+                "DARK": "Modo Escuro",
+                "SYSTEM": "Seguir Sistema"
+            },
+            "LANGUAGE": "Idioma do App",
+            "LANGUAGES": {
+                "EN": "Inglês",
+                "PT_BR": "Português (Brasil)"
+            }
+        },
+        "AI_CONFIG": {
+            "TITLE": "Configuração da AI",
+            "PROVIDER": "Provedor de API",
+            "API_KEY": "Chave da API",
+            "MODEL": "Modelo",
+            "VERIFY": "Verificar Conexão",
+            "TEST_SUCCESS": "Conexão bem sucedida!",
+            "TEST_FAIL": "Falha na conexão"
+        },
+        "AUTOMATION": {
+            "TITLE": "Automação",
+            "OCR": "Processamento OCR",
+            "OCR_MSG": "Extrair texto ao subir arquivo",
+            "AUTO_TAG": "Auto-tags",
+            "AUTO_TAG_MSG": "Tagar arquivos automaticamente"
+        },
+        "PRIVACY": {
+            "TITLE": "Privacidade e Segurança",
+            "VAULT_LOCK": "Tranca do Cofre",
+            "VAULT_LOCK_MSG": "Usar desbloqueio biométrico"
+        },
+        "DATA": {
+            "TITLE": "Dados",
+            "EXPORT": "Exportar Cofre de Dados",
+            "PURGE": "Apagar Todos os Dados",
+            "PURGE_CONFIRM": "Tem certeza que deseja apagar todos os dados? Isso não pode ser desfeito."
+        },
+        "WALKTHROUGH": "Mostrar Tutorial",
+        "DISCONNECT": "Desconectar Carteira",
+        "VERSION": "v1.0.0-PRO • Criptografado"
+    }
+}

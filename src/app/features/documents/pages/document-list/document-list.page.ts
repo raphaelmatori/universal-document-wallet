@@ -18,13 +18,13 @@ export class DocumentListPage implements OnInit {
   viewMode: 'list' | 'grid' = 'list';
 
   categories = [
-    { label: 'All', value: 'all', count: 0 },
-    { label: 'Insurance', value: DocumentCategory.INSURANCE, count: 0 },
-    { label: 'Contracts', value: DocumentCategory.CONTRACT, count: 0 },
-    { label: 'Travel', value: DocumentCategory.TRAVEL, count: 0 },
-    { label: 'Health', value: DocumentCategory.HEALTH, count: 0 },
-    { label: 'Finance', value: DocumentCategory.FINANCE, count: 0 },
-    { label: 'Legal', value: DocumentCategory.LEGAL, count: 0 }
+    { label: 'All', labelKey: 'DOCUMENTS.CATEGORIES.ALL', value: 'all', count: 0 },
+    { label: 'Insurance', labelKey: 'DOCUMENTS.CATEGORIES.INSURANCE', value: DocumentCategory.INSURANCE, count: 0 },
+    { label: 'Contracts', labelKey: 'DOCUMENTS.CATEGORIES.CONTRACT', value: DocumentCategory.CONTRACT, count: 0 },
+    { label: 'Travel', labelKey: 'DOCUMENTS.CATEGORIES.TRAVEL', value: DocumentCategory.TRAVEL, count: 0 },
+    { label: 'Health', labelKey: 'DOCUMENTS.CATEGORIES.HEALTH', value: DocumentCategory.HEALTH, count: 0 },
+    { label: 'Finance', labelKey: 'DOCUMENTS.CATEGORIES.FINANCE', value: DocumentCategory.FINANCE, count: 0 },
+    { label: 'Legal', labelKey: 'DOCUMENTS.CATEGORIES.LEGAL', value: DocumentCategory.LEGAL, count: 0 }
   ];
 
   constructor(

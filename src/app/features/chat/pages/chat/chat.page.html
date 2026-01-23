@@ -1,91 +1,130 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title class="ion-text-center">{{ currentSession?.title || 'AI Assistant' }}</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="openHistory()">
-        <ion-icon slot="icon-only" name="time-outline"></ion-icon>
-      </ion-button>
-      <ion-button (click)="createNewChat()">
-        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true" class="chat-content">
-  <div class="chat-container">
-    <!-- Attached Documents -->
-    <div class="attached-docs" *ngIf="selectedDocuments.length > 0">
-      <div class="attached-chip" *ngFor="let doc of selectedDocuments">
-        <ion-icon name="document-text-outline"></ion-icon>
-        <span>{{doc.title}}</span>
-        <ion-button fill="clear" (click)="removeDocument(doc.id)">
-          <ion-icon name="close-circle"></ion-icon>
+  <!-- Background Decor -->
+  <div class="background-decor-1"></div>
+  <div class="background-decor-2"></div>
+
+  <div class="page-layout-wrapper">
+    <!-- Custom Header -->
+    <div class="header-safe-area animate-fade-up">
+      <ion-button fill="clear" color="dark" routerLink="/dashboard" class="back-btn">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+      <div class="header-title">{{ currentSession?.title || ('CHAT.TITLE' | translate) }}</div>
+      <div class="header-actions">
+        <ion-button fill="clear" (click)="openHistory()" class="header-btn">
+          <ion-icon slot="icon-only" name="time-outline"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" (click)="createNewChat()" class="header-btn colored">
+          <ion-icon slot="icon-only" name="add-outline"></ion-icon>
         </ion-button>
       </div>
     </div>
 
-    <!-- Messages -->
-    <div class="messages-list" #messagesList>
-      <!-- Empty State / Welcome Message -->
-      <div *ngIf="messages.length === 0" class="welcome-container">
-        <div class="welcome-icon">
-          <ion-icon name="sparkles"></ion-icon>
+    <div class="chat-container" [class.has-attachments]="selectedDocuments.length > 0">
+      <!-- Messages -->
+      <div class="messages-list" #messagesList>
+        <!-- Empty State / Welcome Message -->
+        <div *ngIf="messages.length === 0" class="welcome-container animate-fade-up">
+          <div class="welcome-visual glass-card-strong">
+            <div class="welcome-icon-box primary-gradient">
+              <ion-icon name="sparkles"></ion-icon>
+            </div>
+          </div>
+          <h1 class="text-gradient">{{ 'CHAT.TITLE' | translate }}</h1>
+          <p>{{ 'CHAT.WELCOME_MSG' | translate }}</p>
+
+          <div class="quick-tips">
+            <div class="tip-item glass-card">
+              <ion-icon name="search-outline"></ion-icon>
+              <span>{{ 'CHAT.SUGGESTIONS.DETAILS' | translate }}</span>
+            </div>
+            <div class="tip-item glass-card">
+              <ion-icon name="document-text-outline"></ion-icon>
+              <span>{{ 'CHAT.SUGGESTIONS.SUMMARY' | translate }}</span>
+            </div>
+          </div>
         </div>
-        <h2>AI Assistant</h2>
-        <p>Hello! I'm your AI assistant. I can help you understand and analyze your documents. Ask me anything about
-          them!</p>
+
+        <div *ngFor="let message of messages; let i = index"
+          [class]="'message-bubble ' + (message.role === 'user' ? 'user-message' : 'ai-message') + ' stagger-item'">
+
+          <div class="message-icon-wrap" *ngIf="message.role === 'assistant'">
+            <div class="message-ai-icon secondary-gradient">
+              <ion-icon name="sparkles"></ion-icon>
+            </div>
+          </div>
+
+          <div class="message-content-wrap">
+            <div class="message-content" [class.glass-card]="message.role === 'assistant'">
+              <div *ngIf="message.role === 'assistant'; else textContent" [innerHTML]="parseMarkdown(message.content)"
+                class="markdown-body"></div>
+              <ng-template #textContent>
+                <p>{{ message.content }}</p>
+              </ng-template>
+            </div>
+            <span class="message-time">{{ message.createdAt | date:'shortTime' }}</span>
+          </div>
+        </div>
+
+        <!-- Loading indicator -->
+        <div *ngIf="isLoading" class="typing-indicator animate-fade-up">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
       </div>
 
-      <div *ngFor="let message of messages"
-        [class]="'message-bubble ' + (message.role === 'user' ? 'user-message' : 'ai-message')">
-        <div class="message-icon" *ngIf="message.role === 'assistant'">
-          <ion-icon name="sparkles"></ion-icon>
+      <!-- Suggested Questions -->
+      <div class="suggested-questions animate-fade-up" *ngIf="messages.length <= 1 && suggestedQuestions.length > 0">
+        <div class="suggestions-header">
+          <ion-icon name="sparkles-outline" color="secondary"></ion-icon>
+          <span>{{ 'CHAT.WELCOME_TITLE' | translate }}</span>
         </div>
-        <div class="message-content">
-          <div *ngIf="message.role === 'assistant'; else textContent" [innerHTML]="parseMarkdown(message.content)"
-            class="markdown-body"></div>
-          <ng-template #textContent>
-            <p>{{ message.content }}</p>
-          </ng-template>
-          <span class="message-time">{{ message.createdAt | date:'shortTime' }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Suggested Questions -->
-    <div class="suggested-questions" *ngIf="messages.length <= 1 && suggestedQuestions.length > 0">
-      <div class="suggestions-header">
-        <ion-icon name="sparkles"></ion-icon>
-        <span>Suggested questions</span>
-      </div>
-      <div class="suggestions-grid">
-        <div *ngFor="let question of suggestedQuestions" class="suggestion-chip"
-          (click)="sendSuggestedQuestion(question)">
-          {{question}}
+        <div class="suggestions-row">
+          <div *ngFor="let question of suggestedQuestions" class="suggestion-pill glass-card"
+            (click)="sendSuggestedQuestion(question)">
+            {{question | translate}}
+          </div>
         </div>
       </div>
-    </div>
-
-    <!-- Loading indicator -->
-    <div *ngIf="isLoading" class="typing-indicator">
-      <div class="typing-dot"></div>
-      <div class="typing-dot"></div>
-      <div class="typing-dot"></div>
     </div>
   </div>
 </ion-content>
 
-<ion-footer class="chat-footer">
-  <div class="input-container">
+<div class="floating-footer-wrap">
+  <!-- Attached Documents -->
+  <div class="attached-docs animate-fade-up" *ngIf="selectedDocuments.length > 0">
+    <!-- Clear All Button -->
+    <div class="attached-chip clear-all-btn glass-pills" (click)="clearContext()">
+      <ion-icon name="trash-outline" color="danger"></ion-icon>
+      <span>{{ 'CHAT.CLEAR_CONTEXT' | translate }}</span>
+    </div>
+
+    <!-- Document Chips -->
+    <div class="attached-chip glass-pills" *ngFor="let doc of selectedDocuments">
+      <ion-icon name="document-text-outline"></ion-icon>
+      <span>{{doc.title}}</span>
+      <ion-button fill="clear" (click)="removeDocument(doc.id)">
+        <ion-icon name="close-circle"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+
+  <div class="glass-input-bar">
     <ion-button fill="clear" class="attach-btn" (click)="selectDocuments()">
-      <ion-icon slot="icon-only" name="attach"></ion-icon>
+      <div class="attach-icon-wrap" [class.has-attached]="selectedDocuments.length > 0">
+        <ion-icon slot="icon-only" name="attach-outline"></ion-icon>
+        <div class="attach-badge" *ngIf="selectedDocuments.length > 0">{{selectedDocuments.length}}</div>
+      </div>
     </ion-button>
-    <ion-input [(ngModel)]="messageText" placeholder="Type your message..." (keyup.enter)="sendMessage()"
-      class="message-input">
+    <ion-input [(ngModel)]="messageText" [placeholder]="'CHAT.INPUT_PLACEHOLDER' | translate"
+      (keyup.enter)="sendMessage()" class="message-input">
     </ion-input>
-    <ion-button fill="clear" class="send-btn" [disabled]="!messageText.trim()" (click)="sendMessage()">
-      <ion-icon slot="icon-only" name="send"></ion-icon>
+    <ion-button fill="clear" class="send-btn" [disabled]="!messageText.trim() && selectedDocuments.length === 0"
+      (click)="sendMessage()">
+      <div class="send-icon-wrap" [class.active]="messageText.trim().length > 0">
+        <ion-icon slot="icon-only" name="arrow-up-outline"></ion-icon>
+      </div>
     </ion-button>
   </div>
-</ion-footer>
+</div>

@@ -60,6 +60,10 @@ export class DashboardPage {
     this.router.navigate(['/document-upload'], { queryParams: { type: DocumentType.DOCUMENT } });
   }
 
+  navigateToSettings() {
+    this.router.navigate(['/settings']);
+  }
+
   navigateToDocument(doc: Document) {
     this.router.navigate(['/document-details', doc.id]);
   }

@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { StorageService } from './core/services/storage.service';
 import { SettingsService } from './core/services/settings.service';
+import { ThemeService } from './core/services/theme.service';
+import { LanguageService } from './core/services/language.service';
 
 @Component({
   selector: 'app-root',
@@ -13,11 +15,17 @@ export class AppComponent implements OnInit {
 
   constructor(
     private storageService: StorageService,
-    private settingsService: SettingsService
+    private settingsService: SettingsService,
+    private themeService: ThemeService,
+    private languageService: LanguageService
   ) { }
 
   async ngOnInit() {
     try {
+      // Initialize theme and language early
+      await this.themeService.initializeTheme();
+      await this.languageService.initializeLanguage();
+
       // Initialize database
       await this.storageService.initDatabase();
 

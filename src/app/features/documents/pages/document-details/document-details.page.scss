@@ -1,3 +1,52 @@
+// Document Details - Premium Neo-Glass
+
+.background-decor-1 {
+    position: fixed;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(99, 102, 241, 0) 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.background-decor-3 {
+    position: fixed;
+    top: 40%;
+    left: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0) 70%);
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.header-safe-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(var(--safe-area-top) + 10px) var(--spacing-md) var(--spacing-sm);
+
+    .back-btn {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(8px);
+        border-radius: var(--radius-full);
+        width: 44px;
+        height: 44px;
+        --padding-start: 0;
+        --padding-end: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+}
+
 .loading-container {
     display: flex;
     justify-content: center;
@@ -7,291 +56,172 @@
 }
 
 .details-container {
-    padding: var(--spacing-md);
-    padding-bottom: 80px;
+    padding: calc(var(--safe-area-top) + 70px) var(--spacing-md) var(--spacing-xl);
+    position: relative;
+    z-index: 1;
+}
+
+// Hero Card
+.hero-card {
+    padding: var(--spacing-xl) var(--spacing-md);
     text-align: center;
-}
-
-// Category badge
-.category-badge {
-    display: inline-block;
-    padding: var(--spacing-xs) var(--spacing-md);
-    background: rgba(168, 85, 247, 0.1);
-    color: var(--ion-color-secondary);
-    border-radius: var(--radius-sm);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    margin-bottom: var(--spacing-lg);
-}
-
-// Document icon
-.document-icon {
-    width: 120px;
-    height: 120px;
-    border-radius: var(--radius-full);
-    background: var(--ion-color-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto var(--spacing-lg);
-
-    ion-icon {
-        font-size: 60px;
-        color: white;
-    }
-}
-
-.card-preview {
-    width: 100%;
-    max-width: 320px;
-    height: 180px;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    margin: 0 auto var(--spacing-lg);
-    box-shadow: var(--shadow-md);
-    background: var(--border-color-light);
-
-    img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-}
-
-// Title & size
-h1 {
-    font-size: var(--font-size-3xl);
-    font-weight: var(--font-weight-bold);
-    color: var(--text-primary);
-    margin: 0 0 var(--spacing-sm) 0;
-}
-
-.file-size {
-    font-size: var(--font-size-base);
-    color: var(--text-secondary);
-    margin: 0 0 var(--spacing-lg) 0;
-}
-
-// View PDF button
-.view-pdf-btn {
-    --border-color: var(--ion-color-primary);
-    --color: var(--ion-color-primary);
-    text-transform: none;
-    font-weight: var(--font-weight-medium);
-    margin-bottom: var(--spacing-lg);
-}
-
-// Action buttons
-.action-buttons {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
     margin-bottom: var(--spacing-xl);
-
-    .action-btn-primary {
-        --background: var(--ion-color-primary);
-        --background-hover: var(--ion-color-primary-shade);
-        --background-activated: var(--ion-color-primary-shade);
-        --color: white;
-        --border-radius: 12px;
-        --padding-top: 0;
-        --padding-bottom: 0;
-        font-weight: 600;
-        text-transform: none;
-        height: 40px; // Reduced height
-        font-size: 14px; // Reduced font size
-
-        ion-icon {
-            font-size: 18px; // Reduced icon size
-        }
-    }
-
-    .action-btn-secondary {
-        --background: #F2F2F7;
-        --background-hover: #E5E5EA;
-        --background-activated: #E5E5EA;
-        --color: var(--text-primary);
-        --border-radius: 12px;
-        --padding-top: 0;
-        --padding-bottom: 0;
-        font-weight: 600;
-        text-transform: none;
-        height: 40px; // Reduced height
-        font-size: 14px; // Reduced font size
-
-        ion-icon {
-            font-size: 18px; // Reduced icon size
-            color: var(--text-primary);
-        }
-    }
-
-    .action-btn-danger {
-        --background: #FFE5E5;
-        --background-hover: #FFD1D1;
-        --background-activated: #FFD1D1;
-        --color: #EF4444;
-        --border-radius: 12px;
-        --padding-top: 0;
-        --padding-bottom: 0;
-        font-weight: 600;
-        text-transform: none;
-        height: 40px; // Reduced height
-        font-size: 14px; // Reduced font size
-
-        ion-icon {
-            font-size: 18px; // Reduced icon size
-            color: #EF4444;
-        }
-    }
-
-    &.card-actions {
-        grid-template-columns: repeat(3, 1fr);
-
-        .action-btn-secondary,
-        .action-btn-danger {
-            font-size: 12px; // Slightly smaller for 3-col layout
-        }
-    }
-}
-
-// Section header
-.section-header {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: var(--spacing-sm);
-    margin-bottom: var(--spacing-sm);
-    padding-left: var(--spacing-xs);
 
-    ion-icon {
-        font-size: 20px;
+    .category-pill {
+        display: inline-block;
+        padding: 6px 16px;
+        background: rgba(99, 102, 241, 0.1);
         color: var(--ion-color-primary);
-    }
-
-    span {
-        font-size: var(--font-size-lg);
-        font-weight: var(--font-weight-semibold);
-        color: var(--text-primary);
-    }
-}
-
-// Details section
-.details-section {
-    text-align: left;
-    background: var(--surface-color);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
-    margin-bottom: var(--spacing-lg);
-
-    margin-bottom: var(--spacing-lg);
-
-    .detail-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        border-radius: var(--radius-full);
+        font-size: var(--font-size-xs);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
         margin-bottom: var(--spacing-lg);
-        gap: var(--spacing-md);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+    }
 
-        &:last-child {
-            margin-bottom: 0;
+    .hero-visual {
+        position: relative;
+        margin-bottom: var(--spacing-lg);
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+        &:active {
+            transform: scale(0.95);
         }
 
-        .detail-label {
+        .document-icon-large {
+            font-size: 80px;
+            filter: drop-shadow(0 10px 20px rgba(99, 102, 241, 0.3));
+        }
+
+        .card-preview {
+            width: 280px;
+            height: 170px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.2);
+            border: 4px solid white;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        .zoom-indicator {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            background: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
-            gap: var(--spacing-sm);
-            flex-shrink: 0; // Prevent label from shrinking
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+    }
 
-            ion-icon {
-                font-size: 18px;
-                color: var(--text-secondary);
-            }
+    .doc-title {
+        font-family: var(--font-family-heading);
+        font-size: var(--font-size-2xl);
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 0 0 var(--spacing-xs);
+        line-height: 1.2;
+    }
 
-            span {
-                font-size: var(--font-size-sm);
-                color: var(--text-secondary);
-            }
+    .file-meta {
+        font-size: var(--font-size-sm);
+        color: var(--text-secondary);
+        margin: 0 0 var(--spacing-xl);
+    }
+
+    .hero-actions {
+        width: 100%;
+        max-width: 300px;
+
+        .action-main {
+            margin-bottom: var(--spacing-md);
+            --box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
         }
 
-        .detail-value {
+        .secondary-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+
+            ion-button {
+                --color: var(--text-secondary);
+            }
+        }
+    }
+}
+
+// Info Grid
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+
+    .info-card {
+        padding: var(--spacing-md);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        &.full-width {
+            grid-column: span 2;
+        }
+
+        .info-label {
+            font-size: var(--font-size-xs);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-tertiary);
+            font-weight: 600;
+        }
+
+        .info-value {
             font-size: var(--font-size-base);
             color: var(--text-primary);
-            font-weight: 500;
-            text-align: right;
-            // Removed padding-left
+            font-weight: 600;
+            font-family: var(--font-family-heading);
         }
 
-        .detail-tags {
+        .tags-container {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--spacing-xs);
-            justify-content: flex-end; // Align tags to right
+            gap: 6px;
+            margin-top: 4px;
 
-            .tag {
-                display: inline-block;
-                padding: var(--spacing-xs) var(--spacing-sm);
-                background: var(--border-color-light);
-                color: var(--text-secondary);
+            .tag-pill {
+                background: rgba(0, 0, 0, 0.03);
+                border: 1px solid rgba(0, 0, 0, 0.05);
+                padding: 4px 10px;
                 border-radius: var(--radius-sm);
                 font-size: var(--font-size-xs);
-                font-weight: var(--font-weight-medium);
+                color: var(--text-secondary);
+                font-weight: 600;
             }
         }
     }
 }
 
-// Ask AI section
-.ask-ai-section {
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
-    border-radius: var(--radius-lg);
-    padding: var(--spacing-lg);
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-    cursor: pointer;
-    transition: all var(--transition-fast);
-    text-align: left;
-
-    &:active {
-        transform: scale(0.98);
-        opacity: 0.9;
-    }
-
-    .ai-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: var(--radius-full);
-        background: var(--ion-color-primary);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-
-        ion-icon {
-            font-size: 24px;
-            color: white;
-        }
-    }
-
-    .ai-text {
-        flex: 1;
-
-        h3 {
-            font-size: var(--font-size-base);
-            font-weight: var(--font-weight-semibold);
-            color: var(--text-primary);
-            margin: 0 0 4px 0;
-        }
-
-        p {
-            font-size: var(--font-size-sm);
-            color: var(--text-secondary);
-            margin: 0;
-        }
-    }
-}
-
-// Fullscreen Overlay
+// Fullscreen styles remain...
 .fullscreen-overlay {
+    // Keep existing logic, just ensure z-index is high enough
+    z-index: 20000;
+    // ... (rest of overlay styles from before)
     position: fixed;
     top: 0;
     left: 0;

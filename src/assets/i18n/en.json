@@ -1,0 +1,151 @@
+{
+    "COMMON": {
+        "DONE": "Done",
+        "CANCEL": "Cancel",
+        "DELETE": "Delete",
+        "SAVE": "Save",
+        "BACK": "Back",
+        "ADD": "Add",
+        "UPLOAD": "Upload",
+        "SEARCH": "Search",
+        "LOADING": "Loading...",
+        "FAVORITE": "Favorite",
+        "DATE": "Date",
+        "SIZE": "Size",
+        "TAGS": "Tags",
+        "CATEGORY": "Category",
+        "ALL": "All",
+        "OTHER": "Other"
+    },
+    "NAV": {
+        "DASHBOARD": "Vault",
+        "DOCUMENTS": "Documents",
+        "CARDS": "Cards",
+        "CHAT": "Chat",
+        "SETTINGS": "Settings"
+    },
+    "DASHBOARD": {
+        "WELCOME": "Hello",
+        "SEARCH_PLACEHOLDER": "Search your vault...",
+        "DOCUMENTS": "Documents",
+        "CHAT_SESSIONS": "Chat Sessions",
+        "RECENT_DOCUMENTS": "Recent Documents",
+        "VIEW_ALL": "View All",
+        "EMPTY_VAULT": "Vault is empty",
+        "EMPTY_VAULT_MSG": "Upload your first document to get started",
+        "FAVORITES": "Favorites"
+    },
+    "DOCUMENTS": {
+        "TITLE": "Documents",
+        "SEARCH_PLACEHOLDER": "Search your vault...",
+        "FILES_FOUND": "Files found",
+        "NO_DOCUMENTS": "No documents found",
+        "NO_DOCUMENTS_MSG": "Try a different search term or category",
+        "CATEGORIES": {
+            "INSURANCE": "Insurance",
+            "CONTRACT": "Contract",
+            "TRAVEL": "Travel",
+            "HEALTH": "Health",
+            "FINANCE": "Finance",
+            "LEGAL": "Legal",
+            "OTHER": "Other",
+            "ALL": "All"
+        }
+    },
+    "CARDS": {
+        "TITLE": "Cards & Tickets",
+        "SEARCH_PLACEHOLDER": "Search cards...",
+        "NO_CARDS": "No cards found",
+        "NO_CARDS_MSG": "Try a different search term or category",
+        "CATEGORIES": {
+            "LOYALTY": "Loyalty",
+            "TICKET": "Ticket",
+            "ID": "ID",
+            "OTHER": "Other",
+            "ALL": "All"
+        }
+    },
+    "CHAT": {
+        "TITLE": "AI Assistant",
+        "WELCOME_TITLE": "How can I help you today?",
+        "WELCOME_MSG": "Select documents to provide context and ask anything about them.",
+        "SEARCH_DOCS": "Search documents...",
+        "INPUT_PLACEHOLDER": "Ask about your documents...",
+        "HISTORY": "History",
+        "NEW_CHAT": "New Chat",
+        "ATTACH": "Attach",
+        "ATTACHED": "Attached",
+        "CLEAR_CONTEXT": "Clear Context",
+        "NO_HISTORY": "No chat history yet",
+        "NO_HISTORY_MSG": "Start your first conversation with the AI!",
+        "SUGGESTIONS": {
+            "SUMMARY": "Summarize this document",
+            "DATES": "What are the key dates?",
+            "AMOUNT": "What is the total amount?",
+            "DETAILS": "Tell me more about this"
+        }
+    },
+    "UPLOAD": {
+        "TITLE": "Upload",
+        "DRAG_DROP_DOC": "Drop your PDF here or click to browse",
+        "DRAG_DROP_CARD": "Drop your Image here or click to browse",
+        "SUPPORTED_DOC": "Supported formats: PDF",
+        "SUPPORTED_CARD": "Supported formats: JPG, PNG",
+        "DOCUMENT_INFO": "Document Information",
+        "CARD_INFO": "Card Information",
+        "TITLE_LABEL": "Title",
+        "ISSUER_LABEL": "Issuer / Provider",
+        "DATE_LABEL": "Date",
+        "SUBMIT": "Save to Vault",
+        "PROCESSING": "Processing...",
+        "SUCCESS_DOC": "Document saved successfully",
+        "SUCCESS_CARD": "Card saved successfully"
+    },
+    "SETTINGS": {
+        "TITLE": "Settings",
+        "APPEARANCE": {
+            "TITLE": "Appearance",
+            "THEME": "App Theme",
+            "MODES": {
+                "LIGHT": "Light Mode",
+                "DARK": "Dark Mode",
+                "SYSTEM": "Follow System"
+            },
+            "LANGUAGE": "App Language",
+            "LANGUAGES": {
+                "EN": "English",
+                "PT_BR": "Portuguese (BR)"
+            }
+        },
+        "AI_CONFIG": {
+            "TITLE": "AI Configuration",
+            "PROVIDER": "API Provider",
+            "API_KEY": "API Key",
+            "MODEL": "Model",
+            "VERIFY": "Verify Connection",
+            "TEST_SUCCESS": "Connection successful!",
+            "TEST_FAIL": "Connection failed"
+        },
+        "AUTOMATION": {
+            "TITLE": "Automation",
+            "OCR": "OCR Processing",
+            "OCR_MSG": "Extract text on upload",
+            "AUTO_TAG": "Auto-tags",
+            "AUTO_TAG_MSG": "Automatically tag files"
+        },
+        "PRIVACY": {
+            "TITLE": "Privacy & Security",
+            "VAULT_LOCK": "Vault Lock",
+            "VAULT_LOCK_MSG": "Use Biometric Unlock"
+        },
+        "DATA": {
+            "TITLE": "Data",
+            "EXPORT": "Export Data Vault",
+            "PURGE": "Purge All Data",
+            "PURGE_CONFIRM": "Are you sure you want to delete all data? This cannot be undone."
+        },
+        "WALKTHROUGH": "Show Walkthrough",
+        "DISCONNECT": "Disconnect Wallet",
+        "VERSION": "v1.0.0-PRO • Encrypted"
+    }
+}

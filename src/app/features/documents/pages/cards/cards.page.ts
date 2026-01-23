@@ -23,11 +23,11 @@ export class CardsPage implements OnInit {
     searchQuery = '';
 
     categories = [
-        { label: 'All', value: 'all', count: 0 },
-        { label: 'Loyalty', value: CardCategory.LOYALTY, count: 0 },
-        { label: 'Tickets', value: CardCategory.TICKET, count: 0 },
-        { label: 'IDs', value: CardCategory.ID, count: 0 },
-        { label: 'Other', value: CardCategory.OTHER, count: 0 }
+        { label: 'All', labelKey: 'CARDS.CATEGORIES.ALL', value: 'all', count: 0 },
+        { label: 'Loyalty', labelKey: 'CARDS.CATEGORIES.LOYALTY', value: CardCategory.LOYALTY, count: 0 },
+        { label: 'Tickets', labelKey: 'CARDS.CATEGORIES.TICKET', value: CardCategory.TICKET, count: 0 },
+        { label: 'IDs', labelKey: 'CARDS.CATEGORIES.ID', value: CardCategory.ID, count: 0 },
+        { label: 'Other', labelKey: 'CARDS.CATEGORIES.OTHER', value: CardCategory.OTHER, count: 0 }
     ];
 
     constructor(

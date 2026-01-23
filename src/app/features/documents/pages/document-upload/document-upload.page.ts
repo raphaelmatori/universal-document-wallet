@@ -17,7 +17,7 @@ export class DocumentUploadPage implements OnInit {
   selectedFile: File | null = null;
   isLoading = false;
   documentType: DocumentType = DocumentType.DOCUMENT;
-  categories: { label: string, value: string }[] = [];
+  categories: { label: string, labelKey: string, value: string }[] = [];
 
   documentData = {
     title: '',
@@ -49,6 +49,7 @@ export class DocumentUploadPage implements OnInit {
   setupDocumentCategories() {
     this.categories = Object.values(DocumentCategory).map(cat => ({
       label: cat,
+      labelKey: `DOCUMENTS.CATEGORIES.${cat.toUpperCase()}`,
       value: cat
     }));
     this.documentData.category = DocumentCategory.OTHER;
@@ -57,6 +58,7 @@ export class DocumentUploadPage implements OnInit {
   setupCardCategories() {
     this.categories = Object.values(CardCategory).map(cat => ({
       label: cat,
+      labelKey: `CARDS.CATEGORIES.${cat.toUpperCase()}`,
       value: cat
     }));
     this.documentData.category = CardCategory.OTHER;
@@ -137,5 +139,12 @@ export class DocumentUploadPage implements OnInit {
     } finally {
       this.isLoading = false;
     }
+  }
+  formatFileSize(bytes: number): string {
+    if (!bytes) return '0 B';
+    const k = 1024;
+    const sizes = ['B', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
   }
 }

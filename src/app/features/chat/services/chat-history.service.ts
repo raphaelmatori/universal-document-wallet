@@ -29,6 +29,23 @@ export class ChatHistoryService {
         return session;
     }
 
+    async updateSession(sessionId: string, updates: Partial<ChatSession>): Promise<void> {
+        const session = await this.storageService.getChatSessionById(sessionId);
+        if (session) {
+            const updatedSession = {
+                ...session,
+                ...updates,
+                updatedAt: new Date()
+            };
+            await this.storageService.saveChatSession(updatedSession);
+
+            // Update currentSession if it's the one being updated
+            if (this.currentSessionSubject.value?.id === sessionId) {
+                this.currentSessionSubject.next(updatedSession);
+            }
+        }
+    }
+
     async createSession(title: string, documentIds: string[]): Promise<ChatSession> {
         const session: ChatSession = {
             id: uuidv4(),

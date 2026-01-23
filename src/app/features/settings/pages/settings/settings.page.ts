@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ToastController, LoadingController } from '@ionic/angular';
 import { StorageService } from '../../../../core/services/storage.service';
 import { AIService, AIProvider } from '../../../../core/services/ai.service';
+import { ThemeService, AppTheme } from '../../../../core/services/theme.service';
+import { LanguageService, AppLanguage } from '../../../../core/services/language.service';
 
 @Component({
   selector: 'app-settings',
@@ -19,10 +21,14 @@ export class SettingsPage implements OnInit {
     ocrEnabled: true,
     autoCategorize: true,
     cloudSync: false,
-    biometricLock: false
+    biometricLock: false,
+    theme: 'system' as AppTheme,
+    language: 'en' as AppLanguage
   };
 
   constructor(
+    private languageService: LanguageService,
+    private themeService: ThemeService,
     private storageService: StorageService,
     private aiService: AIService,
     private toastCtrl: ToastController,
@@ -49,7 +55,23 @@ export class SettingsPage implements OnInit {
       this.settings.autoCategorize = appSettings.autoCategorize ?? true;
       this.settings.cloudSync = appSettings.cloudSync ?? false;
       this.settings.biometricLock = appSettings.biometricLock ?? false;
+      this.settings.theme = appSettings.theme ?? 'system';
+      this.settings.language = appSettings.language ?? 'en';
+    } else {
+      // Defaults from services
+      this.settings.theme = this.themeService.getCurrentTheme();
+      this.settings.language = this.languageService.getCurrentLanguage();
     }
+  }
+
+  async onLanguageChange() {
+    await this.languageService.setLanguage(this.settings.language);
+    await this.saveSetting('app_settings');
+  }
+
+  async onThemeChange() {
+    await this.themeService.setTheme(this.settings.theme);
+    await this.saveSetting('app_settings');
   }
 
   onProviderChange() {
@@ -76,7 +98,9 @@ export class SettingsPage implements OnInit {
         ocrEnabled: this.settings.ocrEnabled,
         autoCategorize: this.settings.autoCategorize,
         cloudSync: this.settings.cloudSync,
-        biometricLock: this.settings.biometricLock
+        biometricLock: this.settings.biometricLock,
+        theme: this.settings.theme,
+        language: this.settings.language
       });
     }
   }

@@ -1,139 +1,94 @@
-<ion-header [translucent]="true">
-    <ion-toolbar>
-        <ion-buttons slot="start">
-            <ion-back-button [defaultHref]="document?.type === 'card' ? '/cards' : '/document-list'"></ion-back-button>
-        </ion-buttons>
-        <ion-title>{{ document?.type === 'card' ? 'Card' : 'Document' }}</ion-title>
-        <ion-buttons slot="end">
-            <ion-button (click)="toggleFavorite()">
-                <ion-icon slot="icon-only" [name]="document?.isFavorite ? 'star' : 'star-outline'"
-                    [color]="document?.isFavorite ? 'warning' : ''">
-                </ion-icon>
-            </ion-button>
-        </ion-buttons>
-    </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
+    <div class="background-decor-1"></div>
+    <div class="background-decor-3"></div> <!-- Variation for detail page -->
+
+    <div class="header-safe-area animate-fade-up">
+        <ion-button fill="clear" color="dark" [routerLink]="document?.type === 'card' ? '/cards' : '/dashboard'"
+            class="back-btn">
+            <ion-icon name="arrow-back"></ion-icon>
+        </ion-button>
+        <div class="header-title">{{ 'COMMON.DETAILS' | translate }}</div>
+        <div class="header-actions">
+            <ion-button fill="clear" (click)="toggleFavorite()" class="header-btn">
+                <ion-icon [name]="document?.isFavorite ? 'star' : 'star-outline'"
+                    [color]="document?.isFavorite ? 'warning' : 'dark'"></ion-icon>
+            </ion-button>
+        </div>
+    </div>
+
     <!-- Loading State -->
     <div *ngIf="loading" class="loading-container">
         <ion-spinner color="primary"></ion-spinner>
     </div>
 
     <!-- Document Details -->
-    <div *ngIf="!loading && document" class="details-container">
-        <!-- Category Badge -->
-        <div class="category-badge">
-            {{document.category}}
-        </div>
+    <div *ngIf="!loading && document" class="details-container animate-fade-up">
 
-        <!-- Document Icon / Card Preview -->
-        <div class="document-icon" *ngIf="document.type !== 'card'">
-            <ion-icon name="document-text"></ion-icon>
-        </div>
-        <div class="card-preview" *ngIf="document.type === 'card' && document.fileUrl">
-            <img [src]="document.fileUrl" [alt]="document.title">
-        </div>
+        <!-- Hero Card -->
+        <div class="hero-card glass-card-strong">
+            <div class="category-pill">{{ getCategoryLabel(document) | translate }}</div>
 
-        <!-- Title & Size -->
-        <h1>{{document.title}}</h1>
-        <p class="file-size">{{formatFileSize(document.fileSize)}}</p>
-
-        <!-- View Button -->
-        <ion-button expand="block" fill="outline" class="view-pdf-btn" (click)="viewFile()">
-            <ion-icon slot="start" [name]="document.type === 'card' ? 'image-outline' : 'download-outline'"></ion-icon>
-            {{ document.type === 'card' ? 'View Full Image' : 'View Full PDF' }}
-        </ion-button>
-
-        <!-- Action Buttons -->
-        <div class="action-buttons" [class.card-actions]="document.type === 'card'">
-            <ion-button *ngIf="document.type !== 'card'" class="action-btn-primary" (click)="chatAboutDocument()">
-                <ion-icon slot="start" name="chatbubbles"></ion-icon>
-                Chat
-            </ion-button>
-
-            <ion-button fill="clear" class="action-btn-secondary" (click)="editDocument()">
-                <ion-icon slot="start" name="create-outline"></ion-icon>
-                Edit
-            </ion-button>
-
-            <ion-button fill="clear" class="action-btn-secondary" (click)="shareDocument()">
-                <ion-icon slot="start" name="share-outline"></ion-icon>
-                Share
-            </ion-button>
-
-            <ion-button fill="clear" class="action-btn-danger" (click)="deleteDocument()">
-                <ion-icon slot="start" name="trash-outline"></ion-icon>
-                Delete
-            </ion-button>
-        </div>
-
-        <!-- Document Details Section -->
-        <div class="section-header">
-            <span>Document Details</span>
-        </div>
-        <div class="details-section">
-            <div class="detail-item">
-                <div class="detail-label">
-                    <ion-icon name="document-text-outline"></ion-icon>
-                    <span>Title</span>
+            <div class="hero-visual" (click)="viewFile()">
+                <div class="document-icon-large" *ngIf="document.type !== 'card'">
+                    <ion-icon name="document-text" class="text-gradient"></ion-icon>
                 </div>
-                <div class="detail-value">{{document.title}}</div>
+                <div class="card-preview" *ngIf="document.type === 'card' && document.fileUrl">
+                    <img [src]="document.fileUrl" [alt]="document.title">
+                </div>
+                <div class="zoom-indicator">
+                    <ion-icon name="resize-outline"></ion-icon>
+                </div>
             </div>
 
-            <div class="detail-item" *ngIf="document.issuer">
-                <div class="detail-label">
-                    <ion-icon name="business-outline"></ion-icon>
-                    <span>Issuer</span>
-                </div>
-                <div class="detail-value">{{document.issuer}}</div>
-            </div>
+            <h1 class="doc-title">{{document.title}}</h1>
+            <p class="file-meta">{{formatFileSize(document.fileSize)}} • {{document.createdAt | date:'MMM d, y'}}</p>
 
-            <div class="detail-item" *ngIf="document.date">
-                <div class="detail-label">
-                    <ion-icon name="calendar-outline"></ion-icon>
-                    <span>Document Date</span>
-                </div>
-                <div class="detail-value">{{document.date | date:'MMMM d, y'}}</div>
-            </div>
+            <div class="hero-actions">
+                <ion-button expand="block" class="btn-primary action-main" (click)="chatAboutDocument()"
+                    *ngIf="document.type !== 'card'">
+                    <ion-icon slot="start" name="sparkles"></ion-icon>
+                    {{ 'CHAT.TITLE' | translate }}
+                </ion-button>
+                <ion-button expand="block" class="btn-primary action-main" (click)="viewFile()"
+                    *ngIf="document.type === 'card'">
+                    <ion-icon slot="start" name="eye"></ion-icon>
+                    {{ 'CARDS.VIEW_FULL' | translate }}
+                </ion-button>
 
-            <div class="detail-item">
-                <div class="detail-label">
-                    <ion-icon name="folder-outline"></ion-icon>
-                    <span>File Size</span>
-                </div>
-                <div class="detail-value">{{formatFileSize(document.fileSize)}}</div>
-            </div>
-
-            <div class="detail-item">
-                <div class="detail-label">
-                    <ion-icon name="calendar-outline"></ion-icon>
-                    <span>Added</span>
-                </div>
-                <div class="detail-value">{{document.createdAt | date:'MMM d, y'}}</div>
-            </div>
-
-            <div class="detail-item" *ngIf="document.tags && document.tags.length > 0">
-                <div class="detail-label">
-                    <ion-icon name="pricetags-outline"></ion-icon>
-                    <span>Tags</span>
-                </div>
-                <div class="detail-tags">
-                    <span class="tag" *ngFor="let tag of document.tags">{{tag}}</span>
+                <div class="secondary-actions">
+                    <ion-button fill="clear" size="small" (click)="shareDocument()">
+                        <ion-icon slot="icon-only" name="share-social-outline"></ion-icon>
+                    </ion-button>
+                    <ion-button fill="clear" size="small" (click)="editDocument()">
+                        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+                    </ion-button>
+                    <ion-button fill="clear" size="small" color="danger" (click)="deleteDocument()">
+                        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                    </ion-button>
                 </div>
             </div>
         </div>
 
-        <!-- Ask AI Section -->
-        <div *ngIf="document.type !== 'card'" class="ask-ai-section" (click)="chatAboutDocument()">
-            <div class="ai-icon">
-                <ion-icon name="sparkles"></ion-icon>
+        <!-- Info Grid -->
+        <div class="info-grid stagger-list">
+            <div class="info-card glass-card stagger-item">
+                <div class="info-label">{{ 'UPLOAD.ISSUER_LABEL' | translate }}</div>
+                <div class="info-value">{{document.issuer || 'N/A'}}</div>
             </div>
-            <div class="ai-text">
-                <h3>Ask AI about this document</h3>
-                <p>Get instant answers from your document</p>
+
+            <div class="info-card glass-card stagger-item">
+                <div class="info-label">{{ 'UPLOAD.DATE_LABEL' | translate }}</div>
+                <div class="info-value">{{document.date ? (document.date | date:'mediumDate') : 'N/A'}}</div>
+            </div>
+
+            <div class="info-card glass-card stagger-item full-width" *ngIf="document.tags && document.tags.length > 0">
+                <div class="info-label">{{ 'COMMON.TAGS' | translate }}</div>
+                <div class="tags-container">
+                    <span class="tag-pill" *ngFor="let tag of document.tags">#{{tag}}</span>
+                </div>
             </div>
         </div>
+
     </div>
 </ion-content>
 

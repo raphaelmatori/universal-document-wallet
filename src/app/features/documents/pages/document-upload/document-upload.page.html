@@ -1,97 +1,103 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
-    </ion-buttons>
-    <ion-title>Upload {{ documentType === 'card' ? 'Card' : 'Document' }}</ion-title>
-    <ion-buttons slot="end">
-      <ion-button>
-        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <div class="upload-container">
+  <div class="background-decor-1"></div>
+  <div class="background-decor-2"></div>
+
+  <div class="header-safe-area animate-fade-up">
+    <ion-button fill="clear" color="dark" routerLink="/dashboard" class="back-btn">
+      <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+    <div class="header-title">{{ 'UPLOAD.TITLE' | translate }} {{ documentType === 'card' ? ('NAV.CARDS' | translate) :
+      ('NAV.DOCUMENTS' | translate) }}</div>
+    <div class="header-actions"></div>
+  </div>
+
+  <div class="upload-page-container animate-fade-up" style="animation-delay: 0.1s;">
     <!-- Upload Area -->
-    <div class="upload-area" (click)="selectFile()">
-      <div class="upload-icon">
-        <ion-icon name="cloud-upload"></ion-icon>
+    <div class="upload-dropzone glass-card-strong" [class.has-file]="!!selectedFile" (click)="selectFile()">
+      <div class="dropzone-content">
+        <div class="visual-indicator primary-gradient">
+          <ion-icon [name]="selectedFile ? 'checkmark-circle' : 'cloud-upload-outline'"></ion-icon>
+        </div>
+        <div class="text-info">
+          <h3 *ngIf="!selectedFile">{{ (documentType === 'card' ? 'UPLOAD.DRAG_DROP_CARD' : 'UPLOAD.DRAG_DROP_DOC') |
+            translate }}</h3>
+          <h3 *ngIf="selectedFile">{{ selectedFile.name }}</h3>
+          <p>{{ selectedFile ? formatFileSize(selectedFile.size) : ((documentType === 'card' ? 'UPLOAD.SUPPORTED_CARD' :
+            'UPLOAD.SUPPORTED_DOC') | translate) }}</p>
+        </div>
       </div>
-      <h3>Choose a file or drag & drop</h3>
-      <p>{{ documentType === 'card' ? 'Images (PNG, JPG) only' : 'PDF files only' }}, max 50MB</p>
       <input type="file" #fileInput [accept]="documentType === 'card' ? 'image/png, image/jpeg' : '.pdf'"
         (change)="onFileSelected($event)" style="display: none;">
     </div>
 
-    <!-- File Selected Info -->
-    <div *ngIf="selectedFile" class="file-info">
-      <ion-icon [name]="selectedFile.type.startsWith('image/') ? 'image' : 'document-text'" color="primary"></ion-icon>
-      <span>{{selectedFile.name}}</span>
-      <ion-button fill="clear" size="small" (click)="clearFile()">
-        <ion-icon slot="icon-only" name="close-circle"></ion-icon>
-      </ion-button>
-    </div>
-
     <!-- Document Information -->
-    <div class="section-header">
-      <h3>Document Information</h3>
-    </div>
+    <div class="form-section stagger-list">
+      <div class="section-label stagger-item">{{ (documentType === 'card' ? 'UPLOAD.CARD_INFO' : 'UPLOAD.DOCUMENT_INFO')
+        | translate }}</div>
 
-    <div class="form-fields">
-      <div class="form-field">
-        <label>
+      <div class="field-wrap glass-card stagger-item">
+        <div class="field-icon primary-gradient-soft">
           <ion-icon name="document-text-outline"></ion-icon>
-          <span>Title *</span>
-        </label>
-        <ion-input [(ngModel)]="documentData.title" placeholder="Enter document title" class="custom-input">
-        </ion-input>
+        </div>
+        <div class="field-input">
+          <label>{{ 'UPLOAD.TITLE_LABEL' | translate }} *</label>
+          <ion-input [(ngModel)]="documentData.title" [placeholder]="'UPLOAD.TITLE_LABEL' | translate"
+            [debounce]="100"></ion-input>
+        </div>
       </div>
 
-      <div class="form-field">
-        <label>
+      <div class="field-wrap glass-card stagger-item">
+        <div class="field-icon">
           <ion-icon name="business-outline"></ion-icon>
-          <span>Issuer</span>
-        </label>
-        <ion-input [(ngModel)]="documentData.issuer" placeholder="Company or organization name" class="custom-input">
-        </ion-input>
+        </div>
+        <div class="field-input">
+          <label>{{ 'UPLOAD.ISSUER_LABEL' | translate }}</label>
+          <ion-input [(ngModel)]="documentData.issuer" [placeholder]="'UPLOAD.ISSUER_LABEL' | translate"></ion-input>
+        </div>
       </div>
 
-      <div class="form-field">
-        <label>
+      <div class="field-wrap glass-card stagger-item">
+        <div class="field-icon">
           <ion-icon name="calendar-outline"></ion-icon>
-          <span>Document Date</span>
-        </label>
-        <ion-input [(ngModel)]="documentData.date" type="date" placeholder="dd/mm/yyyy" class="custom-input">
-        </ion-input>
+        </div>
+        <div class="field-input">
+          <label>{{ 'UPLOAD.DATE_LABEL' | translate }}</label>
+          <ion-input [(ngModel)]="documentData.date" type="date"></ion-input>
+        </div>
       </div>
 
-      <div class="form-field">
-        <label>
-          <span>Category</span>
-        </label>
-        <ion-select [(ngModel)]="documentData.category" placeholder="Select category" class="custom-select"
-          interface="popover">
-          <ion-select-option *ngFor="let cat of categories" [value]="cat.value">{{cat.label}}</ion-select-option>
-        </ion-select>
+      <div class="field-wrap glass-card stagger-item">
+        <div class="field-icon">
+          <ion-icon name="layers-outline"></ion-icon>
+        </div>
+        <div class="field-input">
+          <label>{{ 'COMMON.CATEGORY' | translate }}</label>
+          <ion-select [(ngModel)]="documentData.category" [placeholder]="'COMMON.CATEGORY' | translate"
+            interface="popover">
+            <ion-select-option *ngFor="let cat of categories" [value]="cat.value">{{cat.labelKey |
+              translate}}</ion-select-option>
+          </ion-select>
+        </div>
       </div>
 
-      <div class="form-field">
-        <label>
+      <div class="field-wrap glass-card stagger-item">
+        <div class="field-icon">
           <ion-icon name="pricetags-outline"></ion-icon>
-          <span>Tags (optional)</span>
-        </label>
-        <ion-input [(ngModel)]="documentData.tags" placeholder="Enter tags separated by commas" class="custom-input">
-        </ion-input>
+        </div>
+        <div class="field-input">
+          <label>{{ 'COMMON.TAGS' | translate }}</label>
+          <ion-input [(ngModel)]="documentData.tags" [placeholder]="'COMMON.TAGS' | translate"></ion-input>
+        </div>
       </div>
     </div>
 
     <!-- Upload Button -->
-    <ion-button expand="block" [disabled]="!selectedFile || !documentData.title" (click)="uploadDocument()"
-      class="upload-btn">
-      <ion-icon slot="start" name="cloud-upload"></ion-icon>
-      Upload {{ documentType === 'card' ? 'Card' : 'Document' }}
-    </ion-button>
+    <div class="action-footer animate-fade-up" style="animation-delay: 0.5s;">
+      <ion-button expand="block" [disabled]="!selectedFile || !documentData.title" (click)="uploadDocument()"
+        class="upload-submit-btn primary-gradient">
+        <ion-icon slot="start" name="cloud-done-outline"></ion-icon>
+        {{ 'UPLOAD.SUBMIT' | translate }}
+      </ion-button>
+    </div>
   </div>
 </ion-content>

@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { IonContent, AlertController, ModalController } from '@ionic/angular';
 import { Router, ActivatedRoute } from '@angular/router';
-import { AlertController, ModalController } from '@ionic/angular';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { marked } from 'marked';
@@ -19,7 +20,7 @@ import { Document, ChatMessage, ChatSession } from '../../../../core/models';
   standalone: false
 })
 export class ChatPage implements OnInit, OnDestroy {
-  @ViewChild('messagesList') messagesList!: ElementRef;
+  @ViewChild(IonContent, { static: false }) content!: IonContent;
 
   messages: ChatMessage[] = [];
   messageText = '';
@@ -33,10 +34,10 @@ export class ChatPage implements OnInit, OnDestroy {
   private allSessionsSub?: Subscription;
 
   suggestedQuestions = [
-    'What are the key terms?',
-    'Summarize this document',
-    "What's the expiry date?",
-    'Explain the coverage'
+    'CHAT.SUGGESTIONS.DETAILS',
+    'CHAT.SUGGESTIONS.SUMMARY',
+    'CHAT.SUGGESTIONS.DATES',
+    'CHAT.SUGGESTIONS.AMOUNT'
   ];
 
   constructor(
@@ -48,7 +49,8 @@ export class ChatPage implements OnInit, OnDestroy {
     private chatHistoryService: ChatHistoryService,
     private alertController: AlertController,
     private modalController: ModalController,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private translate: TranslateService
   ) { }
 
   async ngOnInit() {
@@ -97,22 +99,34 @@ export class ChatPage implements OnInit, OnDestroy {
 
   async createNewChat(initialDocs: Document[] = []) {
     const title = initialDocs.length > 0
-      ? `Chat about ${initialDocs[0].title}`
-      : 'New Chat';
+      ? `${await this.translate.get('CHAT.TITLE').toPromise()} - ${initialDocs[0].title}`
+      : await this.translate.get('CHAT.NEW_CHAT').toPromise();
 
     this.selectedDocuments = initialDocs;
     const session = await this.chatHistoryService.createSession(title, initialDocs.map(d => d.id));
 
     // Add initial AI message to the new session
-    const initialText = "Hello! I'm your AI assistant. I can help you understand and analyze your documents. Ask me anything about them!";
+    const initialText = await this.translate.get('CHAT.WELCOME_MSG').toPromise();
     await this.chatHistoryService.addMessage(session.id, 'assistant', initialText);
   }
 
   private async loadSelectedDocuments(docIds: string[]) {
-    this.selectedDocuments = [];
-    for (const id of docIds) {
-      const doc = await this.documentService.getDocumentById(id);
-      if (doc) this.selectedDocuments.push(doc);
+    if (!docIds || docIds.length === 0) {
+      this.selectedDocuments = [];
+      return;
+    }
+
+    try {
+      // Fetch all docs in parallel for better performance
+      const docs = await Promise.all(
+        docIds.map(id => this.documentService.getDocumentById(id))
+      );
+
+      // Filter out any nulls if a document was deleted
+      this.selectedDocuments = docs.filter((d): d is Document => d !== null);
+    } catch (error) {
+      console.error('Error loading documents for context:', error);
+      this.selectedDocuments = [];
     }
   }
 
@@ -142,6 +156,7 @@ export class ChatPage implements OnInit, OnDestroy {
     );
 
     this.messageText = '';
+    this.scrollToBottom();
     this.isLoading = true;
 
     try {
@@ -195,6 +210,8 @@ export class ChatPage implements OnInit, OnDestroy {
       await this.chatHistoryService.addMessage(sessionId, 'assistant', errorText);
     } finally {
       this.isLoading = false;
+      // Auto-clear context after sending so documents aren't sent repeatedly
+      await this.clearContext();
     }
   }
 
@@ -206,18 +223,19 @@ export class ChatPage implements OnInit, OnDestroy {
     });
   }
 
-  sendSuggestedQuestion(question: string) {
-    this.messageText = question;
+  async sendSuggestedQuestion(questionKey: string) {
+    this.messageText = await this.translate.get(questionKey).toPromise();
     this.sendMessage();
   }
 
   async selectDocuments() {
     try {
-      const allDocs = await this.documentService.getDocuments();
+      // Use getOnlyDocuments to exclude cards per user request
+      const allDocs = await this.documentService.getOnlyDocuments();
       if (allDocs.length === 0) {
         const alert = await this.alertController.create({
           header: 'No Documents',
-          message: 'You haven\'t uploaded any documents yet.',
+          message: 'You haven\'t uploaded any PDF documents yet.',
           buttons: ['OK']
         });
         await alert.present();
@@ -230,21 +248,30 @@ export class ChatPage implements OnInit, OnDestroy {
         component: DocumentSelectorModalComponent,
         componentProps: {
           documents: allDocs,
-          selectedDocumentIds: this.selectedDocuments.map(d => d.id)
+          selectedDocumentIds: this.selectedDocuments.map(d => d.id),
+          currentSessionId: this.currentSession?.id
         },
         breakpoints: [0, 0.5, 0.9],
-        initialBreakpoint: allDocs.length <= 2 ? 0.5 : 0.9, // Dynamic based on content
+        initialBreakpoint: allDocs.length <= 4 ? 0.5 : 0.9,
         cssClass: 'document-selector-modal',
-        handle: false
+        handle: true
       });
 
       await modal.present();
 
       const { data } = await modal.onWillDismiss();
       if (data) {
-        this.selectedDocuments = data;
-        if (this.currentSession) {
-          this.currentSession.contextDocumentIds = data.map((d: Document) => d.id);
+        // Immediate UI update
+        this.selectedDocuments = [...data];
+
+        // Persist to session
+        if (!this.currentSession) {
+          await this.createNewChat(this.selectedDocuments);
+        } else {
+          const docIds = this.selectedDocuments.map(d => d.id);
+          await this.chatHistoryService.updateSession(this.currentSession.id, {
+            contextDocumentIds: docIds
+          });
         }
       }
     } catch (error) {
@@ -252,8 +279,22 @@ export class ChatPage implements OnInit, OnDestroy {
     }
   }
 
-  removeDocument(docId: string) {
+  async clearContext() {
+    this.selectedDocuments = [];
+    if (this.currentSession) {
+      await this.chatHistoryService.updateSession(this.currentSession.id, {
+        contextDocumentIds: []
+      });
+    }
+  }
+
+  async removeDocument(docId: string) {
     this.selectedDocuments = this.selectedDocuments.filter(d => d.id !== docId);
+    if (this.currentSession) {
+      await this.chatHistoryService.updateSession(this.currentSession.id, {
+        contextDocumentIds: this.selectedDocuments.map(d => d.id)
+      });
+    }
   }
 
   async openHistory() {
@@ -272,9 +313,8 @@ export class ChatPage implements OnInit, OnDestroy {
 
   scrollToBottom() {
     setTimeout(() => {
-      if (this.messagesList) {
-        const element = this.messagesList.nativeElement;
-        element.scrollTop = element.scrollHeight;
+      if (this.content) {
+        this.content.scrollToBottom(300);
       }
     }, 100);
   }

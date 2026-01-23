@@ -1,4 +1,5 @@
 import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -14,7 +15,8 @@ import { LongPressDirective } from '../../../../core/directives/long-press.direc
         CommonModule,
         FormsModule,
         IonicModule,
-        CardsPageRoutingModule
+        CardsPageRoutingModule,
+        TranslateModule
     ],
     declarations: [CardsPage, LongPressDirective],
     schemas: [CUSTOM_ELEMENTS_SCHEMA]

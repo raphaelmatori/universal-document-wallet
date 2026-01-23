@@ -1,53 +1,72 @@
-<ion-header class="ion-no-border">
-  <ion-toolbar>
-    <ion-title class="ion-text-center">
-      <div class="header-title">
-        <ion-icon name="shield-checkmark" color="primary"></ion-icon>
-        <span>UDW</span>
-      </div>
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
+  <div class="background-decor-1"></div>
+  <div class="background-decor-2"></div>
+
   <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
     <ion-refresher-content></ion-refresher-content>
   </ion-refresher>
 
   <div class="dashboard-container">
+    <!-- Header Section -->
+    <div class="header-safe-area animate-fade-up">
+      <div class="header-title">
+        <div class="branding">
+          <ion-icon name="shield-checkmark" class="brand-icon"></ion-icon>
+          <span class="brand-name">Vault</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <ion-button fill="clear" class="header-btn" (click)="navigateToSettings()">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+
+    <h1 class="welcome-text">
+      <span class="greeting">{{ 'DASHBOARD.WELCOME' | translate }},&nbsp;</span>
+      <span class="name">Raphael</span>
+    </h1>
+
     <!-- Search Bar -->
-    <ion-searchbar placeholder="Search documents..." class="custom-searchbar" (ionInput)="onSearch($event)">
-    </ion-searchbar>
+    <div class="search-container animate-fade-up" style="animation-delay: 0.1s;">
+      <ion-searchbar [placeholder]="'DASHBOARD.SEARCH_PLACEHOLDER' | translate" class="glass-searchbar"
+        (ionInput)="onSearch($event)">
+      </ion-searchbar>
+    </div>
 
     <!-- Statistics Cards -->
-    <ion-grid class="stats-grid">
+    <ion-grid class="stats-grid animate-fade-up" style="animation-delay: 0.2s;">
       <ion-row>
         <ion-col size="6">
-          <div class="stat-card" (click)="navigateToDocuments()">
-            <div class="stat-icon-container">
+          <div class="stat-card glass-card" (click)="navigateToDocuments()">
+            <div class="stat-icon-box primary-gradient">
               <ion-icon name="document-text"></ion-icon>
             </div>
-            <h2>{{documentCount}}</h2>
-            <p>Documents</p>
+            <div class="stat-content">
+              <h2>{{documentCount}}</h2>
+              <p>{{ 'DASHBOARD.DOCUMENTS' | translate }}</p>
+            </div>
           </div>
         </ion-col>
         <ion-col size="6">
-          <div class="stat-card" (click)="navigateToChat()">
-            <div class="stat-icon-container secondary">
+          <div class="stat-card glass-card" (click)="navigateToChat()">
+            <div class="stat-icon-box secondary-gradient">
               <ion-icon name="chatbubbles"></ion-icon>
             </div>
-            <h2>{{chatCount}}</h2>
-            <p>Chat Sessions</p>
+            <div class="stat-content">
+              <h2>{{chatCount}}</h2>
+              <p>{{ 'DASHBOARD.CHAT_SESSIONS' | translate }}</p>
+            </div>
           </div>
         </ion-col>
       </ion-row>
     </ion-grid>
 
     <!-- Recent Documents -->
-    <div class="section-header">
-      <h3>Recent Documents</h3>
+    <div class="section-header animate-fade-up" style="animation-delay: 0.3s;">
+      <h3>{{ 'DASHBOARD.RECENT_DOCUMENTS' | translate }}</h3>
       <ion-button fill="clear" size="small" routerLink="/document-list" class="view-all-btn">
-        View all
+        {{ 'DASHBOARD.VIEW_ALL' | translate }}
         <ion-icon slot="end" name="arrow-forward"></ion-icon>
       </ion-button>
     </div>
@@ -58,64 +77,82 @@
     </div>
 
     <!-- Empty State for Recent -->
-    <div *ngIf="!loading && recentDocuments.length === 0" class="empty-state">
-      <div class="empty-icon">
+    <div *ngIf="!loading && recentDocuments.length === 0" class="empty-state animate-fade-up"
+      style="animation-delay: 0.4s;">
+      <div class="empty-icon glass-card">
         <ion-icon name="folder-open-outline"></ion-icon>
       </div>
-      <h3>No recent documents</h3>
+      <h3>{{ 'DASHBOARD.EMPTY_VAULT' | translate }}</h3>
+      <p>{{ 'DASHBOARD.EMPTY_VAULT_MSG' | translate }}</p>
     </div>
 
     <!-- Document Cards for Recent -->
     <div *ngIf="!loading && recentDocuments.length > 0" class="documents-list">
-      <div *ngFor="let doc of recentDocuments" class="document-card" (click)="navigateToDocument(doc)">
-        <div class="doc-icon-container">
-          <ion-icon name="document-text"></ion-icon>
+      <div *ngFor="let doc of recentDocuments; let i = index" class="document-card glass-card stagger-item"
+        [style.animation-delay]="(0.4 + (i * 0.1)) + 's'" (click)="navigateToDocument(doc)">
+        <div class="doc-icon-box">
+          <ion-icon name="document-text-outline"></ion-icon>
         </div>
         <div class="doc-content">
           <div class="doc-header">
             <h4>{{doc.title}}</h4>
-            <ion-icon *ngIf="doc.isFavorite" name="star" color="warning"></ion-icon>
+            <ion-icon *ngIf="doc.isFavorite" name="star" class="star-icon"></ion-icon>
           </div>
           <p class="doc-issuer" *ngIf="doc.issuer">{{doc.issuer}}</p>
-          <p class="doc-meta">
-            {{doc.createdAt | date:'MMM d, y'}} • {{formatFileSize(doc.fileSize)}}
-          </p>
-          <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
-            <span class="tag" *ngFor="let tag of doc.tags.slice(0, 3)">{{tag}}</span>
+          <div class="doc-footer">
+            <span class="doc-date">{{doc.createdAt | date:'MMM d'}}</span>
+            <span class="doc-dot">•</span>
+            <span class="doc-size">{{formatFileSize(doc.fileSize)}}</span>
+            <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
+              <span class="tag" *ngFor="let tag of doc.tags.slice(0, 2)">{{tag}}</span>
+            </div>
           </div>
         </div>
-        <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+        <div class="doc-action">
+          <ion-icon name="chevron-forward"></ion-icon>
+        </div>
       </div>
     </div>
 
     <!-- Favorites Section -->
-    <div class="section-header extra-margin" *ngIf="!loading && favoriteDocuments.length > 0">
-      <h3><ion-icon name="star" color="warning"></ion-icon>&nbsp;Favorites</h3>
-    </div>
+    <div *ngIf="!loading && favoriteDocuments.length > 0" class="section-wrapper animate-fade-up"
+      style="animation-delay: 0.6s;">
+      <div class="section-header">
+        <h3>{{ 'DASHBOARD.FAVORITES' | translate }}</h3>
+      </div>
 
-    <!-- Favorite Documents -->
-    <div *ngIf="!loading && favoriteDocuments.length > 0" class="documents-list">
-      <div *ngFor="let doc of favoriteDocuments" class="document-card favorite-card" (click)="navigateToDocument(doc)">
-        <div class="doc-icon-container favorite">
-          <ion-icon name="document-text"></ion-icon>
-        </div>
-        <div class="doc-content">
-          <div class="doc-header">
-            <h4>{{doc.title}}</h4>
+      <div class="documents-list">
+        <div *ngFor="let doc of favoriteDocuments; let i = index" class="document-card glass-card stagger-item"
+          [style.animation-delay]="(0.7 + (i * 0.1)) + 's'" (click)="navigateToDocument(doc)">
+          <div class="doc-icon-box">
+            <ion-icon name="document-text-outline"></ion-icon>
           </div>
-          <p class="doc-issuer" *ngIf="doc.issuer">{{doc.issuer}}</p>
-          <p class="doc-meta">
-            {{doc.category}} • {{formatFileSize(doc.fileSize)}}
-          </p>
+          <div class="doc-content">
+            <div class="doc-header">
+              <h4>{{doc.title}}</h4>
+              <ion-icon name="star" class="star-icon"></ion-icon>
+            </div>
+            <p class="doc-issuer" *ngIf="doc.issuer">{{doc.issuer}}</p>
+            <div class="doc-footer">
+              <span class="doc-date">{{doc.createdAt | date:'MMM d'}}</span>
+              <span class="doc-dot">•</span>
+              <span class="doc-size">{{formatFileSize(doc.fileSize)}}</span>
+              <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
+                <span class="tag" *ngFor="let tag of doc.tags.slice(0, 2)">{{tag}}</span>
+              </div>
+            </div>
+          </div>
+          <div class="doc-action">
+            <ion-icon name="chevron-forward"></ion-icon>
+          </div>
         </div>
-        <ion-icon name="chevron-forward" class="chevron"></ion-icon>
       </div>
     </div>
   </div>
 
   <!-- Quick Actions FAB -->
-  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
-    <ion-fab-button (click)="navigateToUpload()">
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" class="custom-fab">
+    <ion-fab-button (click)="navigateToUpload()" class="fab-btn-primary">
       <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>

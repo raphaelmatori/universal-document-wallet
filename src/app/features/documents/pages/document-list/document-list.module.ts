@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -13,8 +14,9 @@ import { DocumentListPage } from './document-list.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    DocumentListPageRoutingModule
+    DocumentListPageRoutingModule,
+    TranslateModule
   ],
   declarations: [DocumentListPage]
 })
-export class DocumentListPageModule {}
+export class DocumentListPageModule { }

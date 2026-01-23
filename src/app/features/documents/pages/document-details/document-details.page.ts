@@ -165,4 +165,10 @@ export class DocumentDetailsPage implements OnInit {
         const i = Math.floor(Math.log(bytes) / Math.log(k));
         return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
     }
+
+    getCategoryLabel(doc: Document | null): string {
+        if (!doc) return '';
+        const prefix = doc.type === DocumentType.CARD ? 'CARDS' : 'DOCUMENTS';
+        return `${prefix}.CATEGORIES.${doc.category.toUpperCase()}`;
+    }
 }

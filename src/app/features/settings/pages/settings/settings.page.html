@@ -1,178 +1,188 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title class="ion-text-center">Settings</ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <div class="settings-container">
-    <!-- AI Configuration -->
-    <div class="section-header">
-      <ion-icon name="sparkles"></ion-icon>
-      <span>AI Configuration</span>
+  <div class="background-decor-1"></div>
+  <div class="background-decor-2"></div>
+
+  <div class="settings-page-container">
+    <!-- Custom Header -->
+    <div class="header-safe-area animate-fade-up">
+      <ion-button fill="clear" color="dark" routerLink="/dashboard" class="back-btn">
+        <ion-icon name="arrow-back"></ion-icon>
+      </ion-button>
+      <div class="header-title">{{ 'SETTINGS.TITLE' | translate }}</div>
+      <div class="header-actions" style="visibility: hidden;">
+        <!-- Placeholder for symmetry to keep title centered -->
+        <ion-button fill="clear" class="header-btn"><ion-icon name="arrow-back"></ion-icon></ion-button>
+      </div>
     </div>
 
-    <ion-list class="settings-list">
-      <ion-item button detail>
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="settings-outline"></ion-icon>
+    <div class="settings-scroll-area">
+      <!-- Appearance -->
+      <div class="settings-group animate-fade-up" style="animation-delay: 0.1s;">
+        <div class="group-header">
+          <ion-icon name="color-palette-outline"></ion-icon>
+          <span>{{ 'SETTINGS.APPEARANCE.TITLE' | translate }}</span>
         </div>
-        <div class="item-content">
-          <ion-label>API Provider</ion-label>
-          <ion-select aria-label="API Provider" interface="action-sheet" [(ngModel)]="settings.apiProvider"
-            (ionChange)="onProviderChange()">
-            <ion-select-option value="OpenAI">OpenAI</ion-select-option>
-            <ion-select-option value="Gemini">Gemini (Google)</ion-select-option>
-          </ion-select>
-        </div>
-      </ion-item>
-
-      <ion-item lines="none" class="api-key-item">
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="key-outline"></ion-icon>
-        </div>
-        <div style="width: 100%">
-          <ion-label position="stacked">
-            <h3>API Key</h3>
-          </ion-label>
-          <div class="input-wrapper">
-            <ion-input [(ngModel)]="settings.apiKey" [type]="showApiKey ? 'text' : 'password'"
-              placeholder="••••••••••••••••">
-            </ion-input>
-            <ion-button slot="end" fill="clear" (click)="showApiKey = !showApiKey" class="eye-btn">
-              <ion-icon slot="icon-only" [name]="showApiKey ? 'eye-off' : 'eye'"></ion-icon>
-            </ion-button>
+        <div class="group-cards glass-card-strong">
+          <div class="settings-item">
+            <div class="item-visual primary-gradient">
+              <ion-icon name="moon-outline"></ion-icon>
+            </div>
+            <div class="item-body">
+              <label>{{ 'SETTINGS.APPEARANCE.THEME' | translate }}</label>
+              <ion-select interface="popover" [(ngModel)]="settings.theme" (ionChange)="onThemeChange()">
+                <ion-select-option value="light">{{ 'SETTINGS.APPEARANCE.MODES.LIGHT' | translate }}</ion-select-option>
+                <ion-select-option value="dark">{{ 'SETTINGS.APPEARANCE.MODES.DARK' | translate }}</ion-select-option>
+                <ion-select-option value="system">{{ 'SETTINGS.APPEARANCE.MODES.SYSTEM' | translate
+                  }}</ion-select-option>
+              </ion-select>
+            </div>
           </div>
-          <ion-button expand="block" fill="outline" class="test-btn" (click)="testConnection()">
-            Test Connection
-          </ion-button>
-        </div>
-      </ion-item>
 
-      <ion-item button detail>
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="cube-outline"></ion-icon>
-        </div>
-        <ion-label>Model</ion-label>
-        <ion-note slot="end">{{settings.model || 'Select Model'}}</ion-note>
-      </ion-item>
-    </ion-list>
+          <div class="settings-item-divider"></div>
 
-    <!-- Document Settings -->
-    <div class="section-header">
-      <ion-icon name="document-text"></ion-icon>
-      <span>Document Settings</span>
+          <div class="settings-item">
+            <div class="item-visual primary-gradient">
+              <ion-icon name="language-outline"></ion-icon>
+            </div>
+            <div class="item-body">
+              <label>{{ 'SETTINGS.APPEARANCE.LANGUAGE' | translate }}</label>
+              <ion-select interface="popover" [(ngModel)]="settings.language" (ionChange)="onLanguageChange()">
+                <ion-select-option value="en">{{ 'SETTINGS.APPEARANCE.LANGUAGES.EN' | translate }}</ion-select-option>
+                <ion-select-option value="pt-br">{{ 'SETTINGS.APPEARANCE.LANGUAGES.PT_BR' | translate
+                  }}</ion-select-option>
+              </ion-select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Configuration -->
+      <div class="settings-group animate-fade-up" style="animation-delay: 0.2s;">
+        <div class="group-header">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          <span>{{ 'SETTINGS.AI_CONFIG.TITLE' | translate }}</span>
+        </div>
+        <div class="group-cards glass-card-strong">
+          <div class="settings-item">
+            <div class="item-visual secondary-gradient">
+              <ion-icon name="settings-outline"></ion-icon>
+            </div>
+            <div class="item-body">
+              <label>{{ 'SETTINGS.AI_CONFIG.PROVIDER' | translate }}</label>
+              <ion-select interface="popover" [(ngModel)]="settings.apiProvider" (ionChange)="onProviderChange()">
+                <ion-select-option value="OpenAI">OpenAI</ion-select-option>
+                <ion-select-option value="Gemini">Gemini (Google)</ion-select-option>
+              </ion-select>
+            </div>
+          </div>
+
+          <div class="settings-item-divider"></div>
+
+          <div class="settings-item multi-line">
+            <div class="item-visual">
+              <ion-icon name="key-outline"></ion-icon>
+            </div>
+            <div class="item-body">
+              <label>{{ 'SETTINGS.AI_CONFIG.API_KEY' | translate }}</label>
+              <div class="key-input-row">
+                <ion-input [(ngModel)]="settings.apiKey" [type]="showApiKey ? 'text' : 'password'"
+                  placeholder="••••••••••••"></ion-input>
+                <ion-button fill="clear" (click)="showApiKey = !showApiKey">
+                  <ion-icon slot="icon-only" [name]="showApiKey ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                </ion-button>
+              </div>
+              <ion-button size="small" fill="clear" class="test-action" (click)="testConnection()">
+                {{ 'SETTINGS.AI_CONFIG.VERIFY' | translate }}
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automation -->
+      <div class="settings-group animate-fade-up" style="animation-delay: 0.3s;">
+        <div class="group-header">
+          <ion-icon name="flash-outline"></ion-icon>
+          <span>{{ 'SETTINGS.AUTOMATION.TITLE' | translate }}</span>
+        </div>
+        <div class="group-cards glass-card-strong">
+          <div class="settings-item">
+            <div class="item-visual">
+              <ion-icon name="scan-outline"></ion-icon>
+            </div>
+            <div class="item-body">
+              <label>{{ 'SETTINGS.AUTOMATION.OCR' | translate }}</label>
+              <p>{{ 'SETTINGS.AUTOMATION.OCR_MSG' | translate }}</p>
+            </div>
+            <ion-toggle slot="end" [(ngModel)]="settings.ocrEnabled"></ion-toggle>
+          </div>
+          <div class="settings-item-divider"></div>
+          <div class="settings-item">
+            <div class="item-visual">
+              <ion-icon name="pricetags-outline"></ion-icon>
+            </div>
+            <div class="item-body">
+              <label>{{ 'SETTINGS.AUTOMATION.AUTO_TAG' | translate }}</label>
+              <p>{{ 'SETTINGS.AUTOMATION.AUTO_TAG_MSG' | translate }}</p>
+            </div>
+            <ion-toggle slot="end" [(ngModel)]="settings.autoCategorize"></ion-toggle>
+          </div>
+        </div>
+      </div>
+
+      <!-- Privacy -->
+      <div class="settings-group animate-fade-up" style="animation-delay: 0.4s;">
+        <div class="group-header">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          <span>{{ 'SETTINGS.PRIVACY.TITLE' | translate }}</span>
+        </div>
+        <div class="group-cards glass-card-strong">
+          <div class="settings-item">
+            <div class="item-visual">
+              <ion-icon name="finger-print-outline"></ion-icon>
+            </div>
+            <div class="item-body">
+              <label>{{ 'SETTINGS.PRIVACY.VAULT_LOCK' | translate }}</label>
+              <p>{{ 'SETTINGS.PRIVACY.VAULT_LOCK_MSG' | translate }}</p>
+            </div>
+            <ion-toggle slot="end" [(ngModel)]="settings.biometricLock"></ion-toggle>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data -->
+      <div class="settings-group animate-fade-up" style="animation-delay: 0.5s;">
+        <div class="group-header">
+          <ion-icon name="server-outline"></ion-icon>
+          <span>{{ 'SETTINGS.DATA.TITLE' | translate }}</span>
+        </div>
+        <div class="group-cards glass-card-strong">
+          <div class="settings-item action-item" (click)="exportData()">
+            <div class="item-visual">
+              <ion-icon name="download-outline"></ion-icon>
+            </div>
+            <div class="item-body">{{ 'SETTINGS.DATA.EXPORT' | translate }}</div>
+            <ion-icon name="chevron-forward-outline" class="tail-icon"></ion-icon>
+          </div>
+          <div class="settings-item-divider"></div>
+          <div class="settings-item action-item danger" (click)="deleteData()">
+            <div class="item-visual">
+              <ion-icon name="trash-outline"></ion-icon>
+            </div>
+            <div class="item-body">{{ 'SETTINGS.DATA.PURGE' | translate }}</div>
+            <ion-icon name="chevron-forward-outline" class="tail-icon"></ion-icon>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logout -->
+      <div class="action-footer animate-fade-up" style="animation-delay: 0.6s;">
+        <ion-button expand="block" fill="clear" class="logout-btn" (click)="signOut()">
+          <ion-icon slot="start" name="log-out-outline"></ion-icon>
+          {{ 'SETTINGS.DISCONNECT' | translate }}
+        </ion-button>
+        <div class="app-version">{{ 'SETTINGS.VERSION' | translate }}</div>
+      </div>
     </div>
-
-    <ion-list class="settings-list">
-      <ion-item>
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="scan-outline"></ion-icon>
-        </div>
-        <ion-label>
-          <h3>OCR on Upload</h3>
-          <p>Extract text from scanned documents</p>
-        </ion-label>
-        <ion-toggle slot="end" [(ngModel)]="settings.ocrEnabled"></ion-toggle>
-      </ion-item>
-
-      <ion-item>
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="pricetags-outline"></ion-icon>
-        </div>
-        <ion-label>
-          <h3>Auto-categorize</h3>
-          <p>Automatically categorize documents</p>
-        </ion-label>
-        <ion-toggle slot="end" [(ngModel)]="settings.autoCategorize"></ion-toggle>
-      </ion-item>
-
-      <ion-item>
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="cloud-outline"></ion-icon>
-        </div>
-        <ion-label>
-          <h3>Cloud Sync</h3>
-          <p>Backup documents to cloud</p>
-        </ion-label>
-        <ion-toggle slot="end" [(ngModel)]="settings.cloudSync"></ion-toggle>
-      </ion-item>
-    </ion-list>
-
-    <!-- Privacy & Security -->
-    <div class="section-header">
-      <ion-icon name="shield-checkmark"></ion-icon>
-      <span>Privacy & Security</span>
-    </div>
-
-    <ion-list class="settings-list">
-      <ion-item>
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="finger-print-outline"></ion-icon>
-        </div>
-        <ion-label>
-          <h3>Biometric Lock</h3>
-          <p>Use fingerprint or face ID</p>
-        </ion-label>
-        <ion-toggle slot="end" [(ngModel)]="settings.biometricLock"></ion-toggle>
-      </ion-item>
-
-      <ion-item button detail>
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="time-outline"></ion-icon>
-        </div>
-        <ion-label>
-          <h3>Auto-lock Timeout</h3>
-          <p>5 minutes</p>
-        </ion-label>
-      </ion-item>
-    </ion-list>
-
-    <!-- Data Management -->
-    <div class="section-header">
-      <ion-icon name="server-outline"></ion-icon>
-      <span>Data Management</span>
-    </div>
-
-    <ion-list class="settings-list">
-      <ion-item button detail (click)="exportData()">
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="download-outline"></ion-icon>
-        </div>
-        <ion-label>Export All Data</ion-label>
-      </ion-item>
-
-      <ion-item button detail (click)="deleteData()">
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="trash-outline" color="danger"></ion-icon>
-        </div>
-        <ion-label color="danger">Delete All Data</ion-label>
-      </ion-item>
-    </ion-list>
-
-    <!-- About -->
-    <div class="section-header">
-      <ion-icon name="information-circle-outline"></ion-icon>
-      <span>About</span>
-    </div>
-
-    <ion-list class="settings-list">
-      <ion-item button detail>
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="logo-buffer"></ion-icon>
-        </div>
-        <ion-label>
-          <h3>Document Vault</h3>
-          <p>Version 1.0.0</p>
-        </ion-label>
-      </ion-item>
-
-      <ion-item button detail (click)="signOut()">
-        <div class="icon-wrapper" slot="start">
-          <ion-icon name="log-out-outline" color="danger"></ion-icon>
-        </div>
-        <ion-label color="danger">Sign Out</ion-label>
-      </ion-item>
-    </ion-list>
   </div>
 </ion-content>

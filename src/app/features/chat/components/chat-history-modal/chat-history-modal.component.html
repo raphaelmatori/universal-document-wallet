@@ -1,40 +1,62 @@
-<ion-header>
-    <ion-toolbar>
-        <ion-title>Chat History</ion-title>
-        <ion-buttons slot="end">
-            <ion-button (click)="close()">Close</ion-button>
-        </ion-buttons>
-    </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="history-content">
+    <div class="background-decor-1"></div>
+    <div class="background-decor-2"></div>
 
-<ion-content class="ion-padding">
-    <div *ngIf="loading" class="ion-text-center ion-padding">
-        <ion-spinner name="crescent"></ion-spinner>
-    </div>
-
-    <div *ngIf="!loading && sessions.length === 0" class="empty-state ion-text-center ion-padding">
-        <ion-icon name="chatbubbles-outline"></ion-icon>
-        <p>No chat history yet.</p>
-    </div>
-
-    <ion-list *ngIf="!loading && sessions.length > 0">
-        <ion-item-sliding *ngFor="let session of sessions">
-            <ion-item (click)="selectSession(session)" button>
-                <ion-label>
-                    <h2>{{ session.title }}</h2>
-                    <p class="last-message" *ngIf="session.lastMessage">{{ session.lastMessage }}</p>
-                    <p class="date">{{ formatDate(session.updatedAt) }}</p>
-                </ion-label>
-                <ion-button slot="end" fill="clear" color="danger" (click)="deleteSession($event, session)">
-                    <ion-icon name="trash-outline"></ion-icon>
+    <div class="page-layout-wrapper">
+        <!-- Standardized Header -->
+        <div class="header-safe-area animate-fade-down">
+            <div class="header-actions" style="visibility: hidden;">
+                <ion-button fill="clear" class="header-btn"><ion-icon name="menu"></ion-icon></ion-button>
+            </div>
+            <div class="header-title">History</div>
+            <div class="header-actions">
+                <ion-button fill="clear" (click)="close()" class="header-btn">
+                    <ion-icon name="close-outline"></ion-icon>
                 </ion-button>
-            </ion-item>
+            </div>
+        </div>
 
-            <ion-item-options side="end">
-                <ion-item-option color="danger" (click)="deleteSession($event, session)">
-                    <ion-icon slot="icon-only" name="trash"></ion-icon>
-                </ion-item-option>
-            </ion-item-options>
-        </ion-item-sliding>
-    </ion-list>
+        <div class="history-container">
+            <!-- Loading State -->
+            <div *ngIf="loading" class="loading-container">
+                <ion-spinner color="primary"></ion-spinner>
+            </div>
+
+            <!-- Empty State -->
+            <div *ngIf="!loading && sessions.length === 0" class="empty-state animate-fade-up">
+                <div class="empty-icon-box glass-card">
+                    <ion-icon name="chatbubbles-outline"></ion-icon>
+                </div>
+                <h3>No history yet</h3>
+                <p>Start a new conversation to see it here.</p>
+            </div>
+
+            <!-- Sessions List -->
+            <div class="sessions-list" *ngIf="!loading && sessions.length > 0">
+                <div *ngFor="let session of sessions; let i = index" class="session-item-wrap stagger-item"
+                    [style.animation-delay]="(i * 0.05) + 's'">
+                    <div class="session-card glass-card" (click)="selectSession(session)">
+                        <div class="session-icon-box">
+                            <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+                        </div>
+                        <div class="session-info">
+                            <div class="session-header">
+                                <h4>{{ session.title || 'Untitled Chat' }}</h4>
+                                <span class="session-date">{{ formatDate(session.updatedAt) }}</span>
+                            </div>
+                            <p class="last-message" *ngIf="session.lastMessage">{{ session.lastMessage }}</p>
+                            <p class="last-message" *ngIf="!session.lastMessage">No messages yet</p>
+                        </div>
+                        <div class="session-action">
+                            <ion-button fill="clear" color="danger" class="delete-btn"
+                                (click)="deleteSession($event, session)">
+                                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                            </ion-button>
+                            <ion-icon name="chevron-forward-outline"></ion-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </ion-content>

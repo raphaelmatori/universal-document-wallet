@@ -5,14 +5,14 @@
 
 <ion-content>
     <ion-list lines="none">
-        <ion-item *ngFor="let doc of documents" (click)="toggleDocument(doc)" button detail="false"
-            class="document-item">
+        <ion-item *ngFor="let doc of documents" (click)="toggleDocument(doc)" class="document-item" detail="false"
+            button="true">
             <ion-icon slot="start" name="document-text-outline" class="doc-icon"></ion-icon>
             <ion-label>
                 <h2>{{ doc.title }}</h2>
                 <p>{{ doc.issuer || 'No issuer' }}</p>
             </ion-label>
-            <ion-checkbox slot="end" [checked]="isSelected(doc.id)"></ion-checkbox>
+            <ion-checkbox slot="end" [checked]="isSelected(doc.id)" style="pointer-events: none;"></ion-checkbox>
         </ion-item>
     </ion-list>
 </ion-content>
@@ -21,7 +21,7 @@
     <ion-toolbar>
         <div class="footer-buttons">
             <ion-button fill="clear" (click)="cancel()">CANCEL</ion-button>
-            <ion-button fill="clear" (click)="apply()">APPLY</ion-button>
+            <ion-button fill="solid" (click)="done()" class="done-btn">DONE</ion-button>
         </div>
     </ion-toolbar>
 </ion-footer>
