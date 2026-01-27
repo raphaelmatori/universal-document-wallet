@@ -2,16 +2,10 @@
   <div class="background-decor-1"></div>
   <div class="background-decor-2"></div>
 
-  <div class="header-safe-area animate-fade-up">
-    <ion-button fill="clear" color="dark" routerLink="/dashboard" class="back-btn">
-      <ion-icon name="arrow-back"></ion-icon>
-    </ion-button>
-    <div class="header-title">{{ 'UPLOAD.TITLE' | translate }} {{ documentType === 'card' ? ('NAV.CARDS' | translate) :
-      ('NAV.DOCUMENTS' | translate) }}</div>
-    <div class="header-actions"></div>
-  </div>
-
   <div class="upload-page-container animate-fade-up" style="animation-delay: 0.1s;">
+    <app-page-header [title]="'UPLOAD.TITLE' | translate" [backLink]="'/dashboard'">
+    </app-page-header>
+
     <!-- Upload Area -->
     <div class="upload-dropzone glass-card-strong" [class.has-file]="!!selectedFile" (click)="selectFile()">
       <div class="dropzone-content">

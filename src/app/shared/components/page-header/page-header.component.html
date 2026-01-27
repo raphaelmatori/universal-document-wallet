@@ -1,0 +1,17 @@
+<div class="header-safe-area" [class.animate-fade-up]="animate">
+    <ion-button *ngIf="showBack" fill="clear" color="dark" [routerLink]="backLink" class="back-btn">
+        <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+    <div *ngIf="!showBack" class="header-spacer"></div>
+
+    <div class="header-title" *ngIf="title; else customTitle">{{ title }}</div>
+    <ng-template #customTitle>
+        <div class="header-title-slot">
+            <ng-content select="[customTitle]"></ng-content>
+        </div>
+    </ng-template>
+
+    <div class="header-actions">
+        <ng-content select="[actions]"></ng-content>
+    </div>
+</div>

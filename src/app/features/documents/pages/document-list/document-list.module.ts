@@ -1,9 +1,5 @@
 import { NgModule } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-
-import { IonicModule } from '@ionic/angular';
+import { SharedModule } from '../../../../shared/shared.module';
 
 import { DocumentListPageRoutingModule } from './document-list-routing.module';
 
@@ -11,11 +7,8 @@ import { DocumentListPage } from './document-list.page';
 
 @NgModule({
   imports: [
-    CommonModule,
-    FormsModule,
-    IonicModule,
-    DocumentListPageRoutingModule,
-    TranslateModule
+    SharedModule,
+    DocumentListPageRoutingModule
   ],
   declarations: [DocumentListPage]
 })

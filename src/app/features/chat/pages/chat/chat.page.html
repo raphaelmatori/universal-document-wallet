@@ -5,20 +5,14 @@
 
   <div class="page-layout-wrapper">
     <!-- Custom Header -->
-    <div class="header-safe-area animate-fade-up">
-      <ion-button fill="clear" color="dark" routerLink="/dashboard" class="back-btn">
-        <ion-icon name="arrow-back"></ion-icon>
+    <app-page-header [title]="currentSession?.title || ('CHAT.TITLE' | translate)" [backLink]="'/dashboard'">
+      <ion-button actions fill="clear" (click)="openHistory()" class="header-btn">
+        <ion-icon slot="icon-only" name="time-outline"></ion-icon>
       </ion-button>
-      <div class="header-title">{{ currentSession?.title || ('CHAT.TITLE' | translate) }}</div>
-      <div class="header-actions">
-        <ion-button fill="clear" (click)="openHistory()" class="header-btn">
-          <ion-icon slot="icon-only" name="time-outline"></ion-icon>
-        </ion-button>
-        <ion-button fill="clear" (click)="createNewChat()" class="header-btn colored">
-          <ion-icon slot="icon-only" name="add-outline"></ion-icon>
-        </ion-button>
-      </div>
-    </div>
+      <ion-button actions fill="clear" (click)="createNewChat()" class="header-btn colored">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </app-page-header>
 
     <div class="chat-container" [class.has-attachments]="selectedDocuments.length > 0">
       <!-- Messages -->

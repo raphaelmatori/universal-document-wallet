@@ -22,6 +22,7 @@
         "DOCUMENTS": "Documents",
         "CARDS": "Cards",
         "CHAT": "Chat",
+        "AGENDA": "Agenda",
         "SETTINGS": "Settings"
     },
     "DASHBOARD": {
@@ -61,6 +62,33 @@
             "LOYALTY": "Loyalty",
             "TICKET": "Ticket",
             "ID": "ID",
+            "OTHER": "Other",
+            "ALL": "All"
+        }
+    },
+    "AGENDA": {
+        "TITLE": "Agenda",
+        "SEARCH_PLACEHOLDER": "Search entries...",
+        "NO_ENTRIES": "Agenda is empty",
+        "NO_ENTRIES_MSG": "Save your contacts, accounts, and addresses here.",
+        "ADD_ENTRY": "New Information",
+        "EDIT_ENTRY": "Edit Information",
+        "FIELDS": {
+            "TITLE": "Title",
+            "NAME": "Name",
+            "PHONE": "Phone Number",
+            "EMAIL": "Email",
+            "ADDRESS": "Address",
+            "MAPS": "Maps Link",
+            "USERNAME": "Username",
+            "PASSWORD": "Password",
+            "NOTES": "Notes",
+            "OTHERS": "Others (free textarea)"
+        },
+        "TYPES": {
+            "CONTACT": "Contact",
+            "ACCOUNT": "Account",
+            "ADDRESS": "Address",
             "OTHER": "Other",
             "ALL": "All"
         }

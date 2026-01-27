@@ -4,32 +4,17 @@
 
     <div class="cards-page-container">
         <!-- Custom Header -->
-        <div class="header-safe-area animate-fade-up">
-            <ion-button fill="clear" color="dark" routerLink="/dashboard" class="back-btn">
-                <ion-icon name="arrow-back"></ion-icon>
+        <app-page-header [title]="'CARDS.TITLE' | translate" backLink="/dashboard">
+            <ion-button actions fill="clear" (click)="navigateToUpload()" class="header-btn colored">
+                <ion-icon slot="icon-only" name="add-outline"></ion-icon>
             </ion-button>
-            <div class="header-title">{{ 'CARDS.TITLE' | translate }}</div>
-            <div class="header-actions">
-                <ion-button fill="clear" (click)="navigateToUpload()" class="header-btn colored">
-                    <ion-icon slot="icon-only" name="add-outline"></ion-icon>
-                </ion-button>
-            </div>
-        </div>
+        </app-page-header>
 
         <!-- Search & Filter -->
-        <div class="search-filters-wrap animate-fade-up" style="animation-delay: 0.1s;">
-            <ion-searchbar [(ngModel)]="searchQuery" (ionInput)="onSearch()"
-                [placeholder]="'CARDS.SEARCH_PLACEHOLDER' | translate" class="glass-searchbar">
-            </ion-searchbar>
-
-            <div class="category-chips">
-                <div *ngFor="let cat of categories" class="category-pill glass-card"
-                    [class.active]="selectedCategory === cat.value" (click)="selectCategory(cat.value)">
-                    <span>{{cat.labelKey | translate}}</span>
-                    <div class="pill-badge" *ngIf="cat.count > 0">{{cat.count}}</div>
-                </div>
-            </div>
-        </div>
+        <app-search-filter [searchQuery]="searchQuery" [placeholder]="'CARDS.SEARCH_PLACEHOLDER' | translate"
+            [categories]="categories" [selectedCategory]="selectedCategory"
+            (searchChange)="searchQuery = $event; onSearch()" (categoryChange)="selectCategory($event)">
+        </app-search-filter>
 
         <!-- Loading State -->
         <div *ngIf="loading" class="loading-container">
@@ -37,37 +22,19 @@
         </div>
 
         <!-- Empty State -->
-        <div *ngIf="!loading && filteredCards.length === 0" class="empty-state animate-fade-up"
-            style="animation-delay: 0.2s;">
-            <div class="empty-visual glass-card">
-                <ion-icon name="journal-outline"></ion-icon>
-            </div>
-            <h3>{{ 'CARDS.NO_CARDS' | translate }}</h3>
-            <p>{{ 'CARDS.NO_CARDS_MSG' | translate }}</p>
+        <app-empty-state *ngIf="!loading && filteredCards.length === 0" [icon]="'journal-outline'"
+            [title]="'CARDS.NO_CARDS' | translate" [message]="'CARDS.NO_CARDS_MSG' | translate">
             <ion-button class="btn-primary" (click)="navigateToUpload()">
                 <ion-icon slot="start" name="add"></ion-icon>
                 {{ 'COMMON.ADD' | translate }}
             </ion-button>
-        </div>
+        </app-empty-state>
 
         <!-- Cards Grid -->
         <div *ngIf="!loading && filteredCards.length > 0" class="cards-grid">
-            <div *ngFor="let card of filteredCards; let i = index" class="card-item glass-card stagger-item"
-                [style.animation-delay]="(0.3 + (i * 0.05)) + 's'" (click)="viewCard(card)" appLongPress
-                [duration]="2000" (longPress)="viewCardDetails(card)">
-
-                <div class="card-visual">
-                    <img *ngIf="card.thumbnailUrl" [src]="card.thumbnailUrl" [alt]="card.title">
-                    <div *ngIf="!card.thumbnailUrl" class="placeholder-card primary-gradient-soft">
-                        <ion-icon name="image-outline" class="text-gradient"></ion-icon>
-                    </div>
-                </div>
-
-                <div class="card-info">
-                    <h4>{{card.title}}</h4>
-                    <p>{{card.issuer || 'Personal Card'}}</p>
-                </div>
-            </div>
+            <app-document-card *ngFor="let card of filteredCards; let i = index" [doc]="card" viewMode="grid"
+                [animationDelay]="(0.3 + (i * 0.05)) + 's'" (clicked)="viewCard(card)">
+            </app-document-card>
         </div>
     </div>
 </ion-content>

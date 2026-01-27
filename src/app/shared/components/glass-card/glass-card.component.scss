@@ -1,0 +1,36 @@
+:host {
+    display: block;
+}
+
+.glass-card-container {
+    padding: var(--spacing-md);
+    height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+
+    &.no-padding {
+        padding: 0;
+    }
+
+    &.no-border {
+        border: none !important;
+        box-shadow: none; // Often user wants it completely integrated
+    }
+
+    &.transparent {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    &.hover-effect {
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+        &:active,
+        &:hover {
+            transform: translateY(-4px);
+            background: var(--glass-bg-strong);
+        }
+    }
+}

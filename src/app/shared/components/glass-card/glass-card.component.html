@@ -1,0 +1,5 @@
+<div class="glass-card-container" [class.glass-card]="!strong && !transparent"
+    [class.glass-card-strong]="strong && !transparent" [class.no-padding]="noPadding" [class.hover-effect]="hover"
+    [class.no-border]="noBorder" [class.transparent]="transparent">
+    <ng-content></ng-content>
+</div>

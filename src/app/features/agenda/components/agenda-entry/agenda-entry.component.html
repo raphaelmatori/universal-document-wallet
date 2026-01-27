@@ -1,0 +1,21 @@
+<app-glass-card class="entry-card animate-fade-up" [style.animation-delay]="animationDelay" (click)="onClick()"
+    [hover]="true" [noBorder]="noBorder" [transparent]="transparent">
+    <div class="entry-content">
+        <div class="entry-icon-wrap" [ngClass]="'type-' + entry.type">
+            <ion-icon [name]="getIcon()"></ion-icon>
+        </div>
+        <div class="entry-info">
+            <h3 class="entry-title">{{ entry.title }}</h3>
+            <p class="entry-subtitle" *ngIf="entry.name">{{ entry.name }}</p>
+            <p class="entry-detail" *ngIf="entry.phoneNumber || entry.username">
+                <span *ngIf="entry.phoneNumber">{{ entry.phoneNumber }}</span>
+                <span *ngIf="entry.username">@{{ entry.username }}</span>
+            </p>
+        </div>
+        <div class="entry-actions">
+            <ion-button fill="clear" color="danger" (click)="onDelete($event)">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+        </div>
+    </div>
+</app-glass-card>

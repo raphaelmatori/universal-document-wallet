@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true">
+    <div class="background-decor-1"></div>
+    <div class="background-decor-3"></div>
+
+    <div class="agenda-page-container">
+        <!-- Custom Header -->
+        <app-page-header [title]="'AGENDA.TITLE' | translate" backLink="/dashboard" [animate]="true">
+            <ion-button actions fill="clear" (click)="addEntry()" class="header-btn colored">
+                <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+            </ion-button>
+        </app-page-header>
+
+        <!-- Search & Filter -->
+        <app-search-filter [searchQuery]="searchQuery" [placeholder]="'AGENDA.SEARCH_PLACEHOLDER' | translate"
+            [categories]="types" [selectedCategory]="selectedType" (searchChange)="onSearch($event)"
+            (categoryChange)="selectType($event)" class="animate-fade-up" style="animation-delay: 0.1s">
+        </app-search-filter>
+
+        <!-- Loading State -->
+        <div *ngIf="loading" class="loading-container">
+            <ion-spinner color="primary"></ion-spinner>
+        </div>
+
+        <!-- Empty State -->
+        <app-empty-state *ngIf="!loading && filteredEntries.length === 0" [icon]="'book-outline'"
+            [title]="'AGENDA.NO_ENTRIES' | translate" [message]="'AGENDA.NO_ENTRIES_MSG' | translate"
+            class="animate-fade-up" style="animation-delay: 0.2s">
+            <ion-button (click)="addEntry()" class="btn-primary" style="margin-top: 16px;">
+                <ion-icon slot="start" name="add"></ion-icon>
+                {{ 'COMMON.ADD' | translate }}
+            </ion-button>
+        </app-empty-state>
+
+        <!-- Entries List -->
+        <div *ngIf="!loading && filteredEntries.length > 0" class="entries-list staggered">
+            <app-agenda-entry *ngFor="let entry of filteredEntries; let i = index" [entry]="entry"
+                [animationDelay]="(0.3 + (i * 0.05)) + 's'" (clicked)="editEntry($event)" (delete)="deleteEntry($event)"
+                [noBorder]="true" [transparent]="true">
+            </app-agenda-entry>
+        </div>
+    </div>
+</ion-content>

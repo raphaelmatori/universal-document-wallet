@@ -1,0 +1,4 @@
+<div class="category-pill glass-card" [class.active]="active" (click)="clicked.emit()">
+    <span>{{label}}</span>
+    <div class="pill-badge" *ngIf="count > 0">{{count}}</div>
+</div>

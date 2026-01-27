@@ -1,0 +1,139 @@
+<div class="header-safe-area animate-fade-up">
+    <ion-button fill="clear" (click)="dismiss()" class="back-btn">
+        <ion-icon name="arrow-back"></ion-icon>
+    </ion-button>
+    <div class="header-title">{{ (isEdit ? 'AGENDA.EDIT_ENTRY' : 'AGENDA.ADD_ENTRY') | translate }}</div>
+    <div class="header-actions"></div>
+</div>
+
+<ion-content class="ion-padding">
+    <div class="modal-form-container">
+        <div class="form-section">
+            <!-- Title -->
+            <div class="field-wrap glass-card">
+                <div class="field-icon primary-gradient-soft">
+                    <ion-icon name="bookmark-outline"></ion-icon>
+                </div>
+                <div class="field-input">
+                    <label>{{ 'AGENDA.FIELDS.TITLE' | translate }} *</label>
+                    <ion-input [(ngModel)]="entryData.title"
+                        [placeholder]="'AGENDA.FIELDS.TITLE' | translate"></ion-input>
+                </div>
+            </div>
+
+            <!-- Type -->
+            <div class="field-wrap glass-card">
+                <div class="field-icon">
+                    <ion-icon name="layers-outline"></ion-icon>
+                </div>
+                <div class="field-input">
+                    <label>{{ 'COMMON.CATEGORY' | translate }}</label>
+                    <ion-select [(ngModel)]="entryData.type" interface="popover">
+                        <ion-select-option *ngFor="let type of types" [value]="type.value">
+                            {{ type.labelKey | translate }}
+                        </ion-select-option>
+                    </ion-select>
+                </div>
+            </div>
+
+            <!-- Contact Specific -->
+            <ng-container *ngIf="entryData.type === 'contact'">
+                <div class="field-wrap glass-card">
+                    <div class="field-icon">
+                        <ion-icon name="person-outline"></ion-icon>
+                    </div>
+                    <div class="field-input">
+                        <label>{{ 'AGENDA.FIELDS.NAME' | translate }}</label>
+                        <ion-input [(ngModel)]="entryData.name"
+                            [placeholder]="'AGENDA.FIELDS.NAME' | translate"></ion-input>
+                    </div>
+                </div>
+                <div class="field-wrap glass-card">
+                    <div class="field-icon">
+                        <ion-icon name="call-outline"></ion-icon>
+                    </div>
+                    <div class="field-input">
+                        <label>{{ 'AGENDA.FIELDS.PHONE' | translate }}</label>
+                        <ion-input [(ngModel)]="entryData.phoneNumber" type="tel"
+                            [placeholder]="'AGENDA.FIELDS.PHONE' | translate"></ion-input>
+                    </div>
+                </div>
+                <div class="field-wrap glass-card">
+                    <div class="field-icon">
+                        <ion-icon name="mail-outline"></ion-icon>
+                    </div>
+                    <div class="field-input">
+                        <label>{{ 'AGENDA.FIELDS.EMAIL' | translate }}</label>
+                        <ion-input [(ngModel)]="entryData.email" type="email"
+                            [placeholder]="'AGENDA.FIELDS.EMAIL' | translate"></ion-input>
+                    </div>
+                </div>
+            </ng-container>
+
+            <!-- Account Specific -->
+            <ng-container *ngIf="entryData.type === 'account'">
+                <div class="field-wrap glass-card">
+                    <div class="field-icon">
+                        <ion-icon name="at-outline"></ion-icon>
+                    </div>
+                    <div class="field-input">
+                        <label>{{ 'AGENDA.FIELDS.USERNAME' | translate }}</label>
+                        <ion-input [(ngModel)]="entryData.username"
+                            [placeholder]="'AGENDA.FIELDS.USERNAME' | translate"></ion-input>
+                    </div>
+                </div>
+                <div class="field-wrap glass-card">
+                    <div class="field-icon">
+                        <ion-icon name="lock-closed-outline"></ion-icon>
+                    </div>
+                    <div class="field-input">
+                        <label>{{ 'AGENDA.FIELDS.PASSWORD' | translate }}</label>
+                        <ion-input [(ngModel)]="entryData.password" type="password"
+                            [placeholder]="'AGENDA.FIELDS.PASSWORD' | translate"></ion-input>
+                    </div>
+                </div>
+            </ng-container>
+
+            <!-- Address Specific -->
+            <ng-container *ngIf="entryData.type === 'address'">
+                <div class="field-wrap glass-card">
+                    <div class="field-icon">
+                        <ion-icon name="location-outline"></ion-icon>
+                    </div>
+                    <div class="field-input">
+                        <label>{{ 'AGENDA.FIELDS.ADDRESS' | translate }}</label>
+                        <ion-textarea [(ngModel)]="entryData.address"
+                            [placeholder]="'AGENDA.FIELDS.ADDRESS' | translate" auto-grow="true"></ion-textarea>
+                    </div>
+                </div>
+                <div class="field-wrap glass-card">
+                    <div class="field-icon">
+                        <ion-icon name="map-outline"></ion-icon>
+                    </div>
+                    <div class="field-input">
+                        <label>{{ 'AGENDA.FIELDS.MAPS' | translate }}</label>
+                        <ion-input [(ngModel)]="entryData.mapsLocation"
+                            [placeholder]="'AGENDA.FIELDS.MAPS' | translate"></ion-input>
+                    </div>
+                </div>
+            </ng-container>
+
+            <!-- Common / Notes -->
+            <div class="field-wrap glass-card">
+                <div class="field-icon">
+                    <ion-icon name="reader-outline"></ion-icon>
+                </div>
+                <div class="field-input">
+                    <label>{{ 'AGENDA.FIELDS.OTHERS' | translate }}</label>
+                    <ion-textarea [(ngModel)]="entryData.notes" [placeholder]="'AGENDA.FIELDS.NOTES' | translate"
+                        auto-grow="true"></ion-textarea>
+                </div>
+            </div>
+        </div>
+
+        <ion-button expand="block" (click)="save()" [disabled]="!entryData.title" class="primary-gradient save-btn">
+            <ion-icon slot="start" name="save-outline"></ion-icon>
+            {{ 'COMMON.SAVE' | translate }}
+        </ion-button>
+    </div>
+</ion-content>

@@ -4,32 +4,20 @@
 
   <div class="list-page-container">
     <!-- Custom Header -->
-    <div class="header-safe-area animate-fade-up">
-      <ion-button fill="clear" color="dark" routerLink="/dashboard" class="back-btn">
-        <ion-icon name="arrow-back"></ion-icon>
+    <app-page-header [title]="'DOCUMENTS.TITLE' | translate" backLink="/dashboard">
+      <ion-button actions fill="clear" routerLink="/settings" class="header-btn">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
       </ion-button>
-      <div class="header-title">{{ 'DOCUMENTS.TITLE' | translate }}</div>
-      <div class="header-actions">
-        <ion-button fill="clear" (click)="navigateToUpload()" class="header-btn colored">
-          <ion-icon slot="icon-only" name="add-outline"></ion-icon>
-        </ion-button>
-      </div>
-    </div>
+      <ion-button actions fill="clear" (click)="navigateToUpload()" class="header-btn colored">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </app-page-header>
 
     <!-- Search & Filters -->
-    <div class="filters-section animate-fade-up" style="animation-delay: 0.1s;">
-      <ion-searchbar [(ngModel)]="searchQuery" (ionInput)="onSearch()"
-        [placeholder]="'DOCUMENTS.SEARCH_PLACEHOLDER' | translate" class="glass-searchbar">
-      </ion-searchbar>
-
-      <div class="category-chips">
-        <div *ngFor="let category of categories" class="category-pill glass-card"
-          [class.active]="selectedCategory === category.value" (click)="selectCategory(category.value)">
-          <span>{{category.labelKey | translate}}</span>
-          <div class="pill-badge" *ngIf="category.count > 0">{{category.count}}</div>
-        </div>
-      </div>
-    </div>
+    <app-search-filter [searchQuery]="searchQuery" [placeholder]="'DOCUMENTS.SEARCH_PLACEHOLDER' | translate"
+      [categories]="categories" [selectedCategory]="selectedCategory" (searchChange)="searchQuery = $event; onSearch()"
+      (categoryChange)="selectCategory($event)">
+    </app-search-filter>
 
     <!-- List Controls -->
     <div class="list-controls animate-fade-up" style="animation-delay: 0.2s;">
@@ -37,70 +25,27 @@
         <span class="count">{{filteredDocuments.length}}</span>
         <span class="label">{{ 'DOCUMENTS.FILES_FOUND' | translate }}</span>
       </div>
-      ...
     </div>
-
-    <!-- Loading State -->
-    ...
 
     <!-- Empty State -->
-    <div *ngIf="!loading && filteredDocuments.length === 0" class="empty-state animate-fade-up"
-      style="animation-delay: 0.3s;">
-      <div class="empty-visual glass-card">
-        <ion-icon name="document-text-outline"></ion-icon>
-      </div>
-      <h3>{{ 'DOCUMENTS.NO_DOCUMENTS' | translate }}</h3>
-      <p>{{ 'DOCUMENTS.NO_DOCUMENTS_MSG' | translate }}</p>
-    </div>
+    <app-empty-state *ngIf="!loading && filteredDocuments.length === 0" [title]="'DOCUMENTS.NO_DOCUMENTS' | translate"
+      [message]="'DOCUMENTS.NO_DOCUMENTS_MSG' | translate">
+    </app-empty-state>
 
     <!-- Document Content -->
     <div *ngIf="!loading && filteredDocuments.length > 0">
       <!-- List View -->
       <div *ngIf="viewMode === 'list'" class="documents-list">
-        <div *ngFor="let doc of filteredDocuments; let i = index" class="document-card glass-card stagger-item"
-          [style.animation-delay]="(0.3 + (i * 0.05)) + 's'" (click)="viewDocument(doc)">
-          <div class="doc-icon-box">
-            <ion-icon name="document-text-outline" class="text-gradient"></ion-icon>
-          </div>
-          <div class="doc-info">
-            <div class="doc-title-row">
-              <h4>{{doc.title}}</h4>
-              <ion-icon *ngIf="doc.isFavorite" name="star" color="warning"></ion-icon>
-            </div>
-            <p class="doc-issuer">{{doc.issuer || (doc.createdAt | date:'mediumDate')}}</p>
-            <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
-              <span class="tag" *ngFor="let tag of doc.tags.slice(0, 2)">{{tag}}</span>
-            </div>
-          </div>
-          <div class="doc-meta">
-            <span class="size">{{formatFileSize(doc.fileSize)}}</span>
-            <ion-icon name="chevron-forward"></ion-icon>
-          </div>
-        </div>
+        <app-document-card *ngFor="let doc of filteredDocuments; let i = index" [doc]="doc" viewMode="list"
+          [animationDelay]="(0.3 + (i * 0.05)) + 's'" (clicked)="viewDocument(doc)">
+        </app-document-card>
       </div>
 
       <!-- Grid View -->
       <div *ngIf="viewMode === 'grid'" class="documents-grid">
-        <div *ngFor="let doc of filteredDocuments; let i = index" class="grid-card-wrap stagger-item"
-          [style.animation-delay]="(0.3 + (i * 0.05)) + 's'" (click)="viewDocument(doc)">
-          <div class="grid-card glass-card">
-            <div class="grid-visual">
-              <div class="grid-thumb" *ngIf="doc.thumbnailUrl">
-                <img [src]="doc.thumbnailUrl" [alt]="doc.title">
-              </div>
-              <div class="grid-placeholder" *ngIf="!doc.thumbnailUrl">
-                <ion-icon name="document-text-outline" class="text-gradient"></ion-icon>
-              </div>
-              <div class="status-overlay" *ngIf="doc.isFavorite">
-                <ion-icon name="star" color="warning"></ion-icon>
-              </div>
-            </div>
-            <div class="grid-info">
-              <h4>{{doc.title}}</h4>
-              <p>{{doc.issuer || (doc.createdAt | date:'MMM d')}}</p>
-            </div>
-          </div>
-        </div>
+        <app-document-card *ngFor="let doc of filteredDocuments; let i = index" [doc]="doc" viewMode="grid"
+          [animationDelay]="(0.3 + (i * 0.05)) + 's'" (clicked)="viewDocument(doc)">
+        </app-document-card>
       </div>
     </div>
   </div>

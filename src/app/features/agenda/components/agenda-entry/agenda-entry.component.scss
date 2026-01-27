@@ -1,0 +1,87 @@
+.entry-card {
+    margin: 0;
+    --padding: 0;
+    display: block;
+    transition: transform var(--transition-bounce);
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    .entry-content {
+        display: flex;
+        align-items: center;
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .entry-icon-wrap {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+
+        &.type-contact {
+            background: rgba(var(--ion-color-primary-rgb), 0.15);
+            color: var(--ion-color-primary);
+        }
+
+        &.type-account {
+            background: rgba(var(--ion-color-warning-rgb), 0.15);
+            color: var(--ion-color-warning);
+        }
+
+        &.type-address {
+            background: rgba(var(--ion-color-success-rgb), 0.15);
+            color: var(--ion-color-success);
+        }
+
+        &.type-other {
+            background: rgba(var(--ion-color-secondary-rgb), 0.15);
+            color: var(--ion-color-secondary);
+        }
+    }
+
+    .entry-info {
+        flex: 1;
+        overflow: hidden;
+
+        .entry-title {
+            margin: 0 0 2px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .entry-subtitle {
+            margin: 0 0 2px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .entry-detail {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-tertiary);
+            display: flex;
+            gap: 12px;
+        }
+    }
+
+    .entry-actions {
+        ion-button {
+            --padding-start: 8px;
+            --padding-end: 8px;
+            margin: 0;
+            height: 40px;
+        }
+    }
+}

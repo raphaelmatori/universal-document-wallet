@@ -16,6 +16,7 @@ export class DashboardPage {
   recentDocuments: Document[] = [];
   favoriteDocuments: Document[] = [];
   loading = true;
+  searchQuery = '';
 
   constructor(
     private documentService: DocumentService,
@@ -68,19 +69,10 @@ export class DashboardPage {
     this.router.navigate(['/document-details', doc.id]);
   }
 
-  onSearch(event: any) {
-    const query = event.target.value?.toLowerCase();
-    if (query) {
-      this.router.navigate(['/document-list'], { queryParams: { search: query } });
+  onSearch(query: string) {
+    if (query?.trim()) {
+      this.router.navigate(['/document-list'], { queryParams: { search: query.toLowerCase() } });
     }
-  }
-
-  formatFileSize(bytes: number): string {
-    if (!bytes) return '0 B';
-    const k = 1024;
-    const sizes = ['B', 'KB', 'MB', 'GB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
   }
 
   async doRefresh(event: any) {

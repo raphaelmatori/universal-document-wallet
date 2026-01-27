@@ -1,0 +1,72 @@
+.search-filters-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+    width: 100%;
+    background: transparent !important;
+    box-shadow: none !important;
+
+    .glass-searchbar {
+        --background: var(--glass-bg);
+        --border-radius: var(--radius-full);
+        --placeholder-color: var(--text-tertiary);
+        --icon-color: var(--ion-color-primary);
+        --box-shadow: var(--shadow-sm);
+        padding: 0;
+        margin: 0;
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: none;
+        transition: all 0.3s ease;
+
+        &.searchbar-focused {
+            border-color: var(--ion-color-primary);
+            --background: var(--glass-bg-strong);
+            box-shadow: 0 0 0 4px rgba(var(--ion-color-primary-rgb), 0.1);
+        }
+    }
+
+    .category-chips-scroll {
+        width: 100%;
+        overflow-x: auto;
+        padding: 4px 2px 12px;
+        margin-bottom: -8px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: none !important;
+        outline: none !important;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .category-chips-list {
+        display: flex;
+        gap: 8px;
+        width: max-content;
+        background: transparent !important;
+
+        &::after {
+            content: '';
+            display: block;
+            width: 8px;
+            /* End padding */
+            height: 1px;
+        }
+    }
+}
+
+// Support for light mode if applicable (though app seems primarily dark themed based on glassmorphism)
+@media (prefers-color-scheme: light) {
+    .glass-searchbar {
+        --background: rgba(0, 0, 0, 0.05);
+        --color: #000;
+        --placeholder-color: rgba(0, 0, 0, 0.4);
+        --icon-color: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+}

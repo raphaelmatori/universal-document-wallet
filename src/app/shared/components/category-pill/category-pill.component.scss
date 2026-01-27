@@ -1,0 +1,35 @@
+:host {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.category-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: var(--radius-full);
+
+    &.active {
+        background: var(--gradient-primary);
+        color: var(--ion-color-primary-contrast);
+        border-color: transparent;
+
+        .pill-badge {
+            background: rgba(var(--ion-color-primary-contrast-rgb), 0.2);
+            color: var(--ion-color-primary-contrast);
+        }
+    }
+
+    .pill-badge {
+        background: var(--border-color-light);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 10px;
+        color: var(--text-secondary);
+    }
+}

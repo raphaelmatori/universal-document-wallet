@@ -39,7 +39,7 @@
     height: 100%;
     position: relative;
     z-index: 1;
-    padding-top: var(--spacing-lg); // Consistent top 'safe spot' with other pages
+    padding-top: 0;
 }
 
 .chat-container {

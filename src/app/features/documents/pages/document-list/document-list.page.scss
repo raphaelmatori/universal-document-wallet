@@ -25,7 +25,7 @@
 }
 
 .list-page-container {
-    padding: var(--spacing-lg) var(--spacing-md);
+    padding: 0 var(--spacing-md);
     position: relative;
     z-index: 1;
 }
@@ -33,64 +33,7 @@
 // Header Handled by Global Style
 
 // Filters
-.filters-section {
-    margin-bottom: var(--spacing-xl);
-
-    .glass-searchbar {
-        --background: var(--glass-bg);
-        --border-radius: var(--radius-full);
-        --placeholder-color: var(--text-tertiary);
-        --icon-color: var(--ion-color-primary);
-        --box-shadow: var(--shadow-sm);
-        padding: 0;
-        margin-bottom: var(--spacing-md);
-    }
-
-    .category-chips {
-        display: flex;
-        overflow-x: auto;
-        gap: var(--spacing-sm);
-        padding: 4px;
-        margin: 0 -16px;
-        padding-left: 16px;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
-
-        .category-pill {
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 16px;
-            font-size: var(--font-size-sm);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-
-            &.active {
-                background: var(--gradient-primary);
-                color: var(--ion-color-primary-contrast);
-                border-color: transparent;
-                box-shadow: var(--shadow-brand);
-
-                .pill-badge {
-                    background: rgba(var(--ion-color-primary-contrast-rgb), 0.2);
-                    color: var(--ion-color-primary-contrast);
-                }
-            }
-
-            .pill-badge {
-                background: var(--border-color-light);
-                padding: 1px 6px;
-                border-radius: 4px;
-                font-size: 10px;
-                color: var(--text-secondary);
-            }
-        }
-    }
-}
+// Filters are now handled by app-search-filter component
 
 // Controls
 .list-controls {
@@ -153,238 +96,16 @@
     }
 }
 
-// Loading & Empty
-.loading-container {
-    display: flex;
-    justify-content: center;
-    padding: 40px;
-}
+// Header and other global UI elements are handled by PageHeader, etc.
 
-.empty-state {
-    text-align: center;
-    padding: var(--spacing-2xl) var(--spacing-md);
-
-    .empty-visual {
-        width: 80px;
-        height: 80px;
-        margin: 0 auto var(--spacing-lg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 32px;
-        color: var(--text-tertiary);
-        border-radius: 50%;
-    }
-
-    h3 {
-        font-family: var(--font-family-heading);
-        font-weight: 700;
-        margin: 0 0 4px;
-    }
-
-    p {
-        color: var(--text-secondary);
-    }
-}
-
-// List View
 .documents-list {
     display: flex;
     flex-direction: column;
     gap: var(--spacing-md);
 }
 
-.document-card {
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-    &:active,
-    &:hover {
-        transform: scale(1.02);
-        background: var(--glass-bg-strong);
-    }
-
-    .doc-icon-box {
-        width: 40px;
-        height: 40px;
-        background: var(--surface-color);
-        border: 1px solid var(--border-color-light);
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-        flex-shrink: 0;
-    }
-
-    .doc-info {
-        flex: 1;
-        min-width: 0;
-
-        .doc-title-row {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            margin-bottom: 0px;
-
-            h4 {
-                margin: 0;
-                font-size: 14px;
-                font-weight: 600;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            ion-icon {
-                font-size: 14px;
-            }
-        }
-
-        .doc-issuer {
-            margin: 0;
-            font-size: 12px;
-            color: var(--text-tertiary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .doc-tags {
-            display: flex;
-            gap: 4px;
-            margin-top: 2px;
-
-            .tag {
-                background: var(--border-color-light);
-                padding: 1px 4px;
-                border-radius: 3px;
-                font-size: 9px;
-                font-weight: 600;
-                color: var(--text-secondary);
-            }
-        }
-    }
-
-    .doc-meta {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 2px;
-
-        .size {
-            font-size: 9px;
-            font-weight: 700;
-            color: var(--text-tertiary);
-        }
-
-        ion-icon {
-            font-size: 14px;
-            color: var(--text-tertiary);
-        }
-    }
-}
-
-// Grid View
 .documents-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--spacing-md); // Increased gap slightly for better separation
-}
-
-.grid-card-wrap {
-    perspective: 1000px;
-    min-width: 0; // Prevent content from forcing size
-    width: 100%;
-}
-
-.grid-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 0;
-    border-radius: 12px;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-    &:active,
-    &:hover {
-        transform: translateY(-4px);
-        background: var(--glass-bg-strong);
-    }
-
-    .grid-visual {
-        width: 100%;
-        padding-top: 100%; // Square Ratio - "like photos"
-        position: relative;
-        background: var(--border-color-light);
-
-        .grid-thumb {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-        }
-
-        .grid-placeholder {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-        }
-
-        .status-overlay {
-            position: absolute;
-            bottom: 8px;
-            right: 8px;
-            background: var(--glass-bg-strong);
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: var(--shadow-sm);
-
-            ion-icon {
-                font-size: 12px;
-            }
-        }
-    }
-
-    .grid-info {
-        padding: 8px 10px;
-
-        h4 {
-            margin: 0;
-            font-size: 13px;
-            font-weight: 700;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        p {
-            margin: 0;
-            font-size: 10px;
-            color: var(--text-tertiary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-    }
+    gap: var(--spacing-md);
 }

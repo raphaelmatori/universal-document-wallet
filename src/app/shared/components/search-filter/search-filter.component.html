@@ -1,0 +1,14 @@
+<div class="search-filters-wrap animate-fade-up" style="animation-delay: 0.1s;">
+    <ion-searchbar [ngModel]="searchQuery" (ionInput)="onSearch($event)" [placeholder]="placeholder"
+        class="glass-searchbar">
+    </ion-searchbar>
+
+    <div class="category-chips-scroll" *ngIf="categories && categories.length > 0">
+        <div class="category-chips-list">
+            <app-category-pill *ngFor="let cat of categories"
+                [label]="cat.labelKey ? (cat.labelKey | translate) : cat.label" [count]="cat.count"
+                [active]="selectedCategory === cat.value" (clicked)="selectCategory(cat.value)">
+            </app-category-pill>
+        </div>
+    </div>
+</div>

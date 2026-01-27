@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
 
 import { DocumentUploadPageRoutingModule } from './document-upload-routing.module';
+import { SharedModule } from '../../../../shared/shared.module';
 
 import { DocumentUploadPage } from './document-upload.page';
 
@@ -15,7 +16,9 @@ import { DocumentUploadPage } from './document-upload.page';
     FormsModule,
     IonicModule,
     DocumentUploadPageRoutingModule,
-    TranslateModule
+    DocumentUploadPageRoutingModule,
+    TranslateModule,
+    SharedModule
   ],
   declarations: [DocumentUploadPage]
 })

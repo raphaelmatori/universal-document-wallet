@@ -73,11 +73,14 @@ testem.log
 Thumbs.db
 
 # Documentation Context
-context/
-directives/
-execution/
+# context/
+# directives/
+# execution/
 
 # Agent Credentials
 .env
 credentials.json
 token.json
+
+*storybook.log
+storybook-static

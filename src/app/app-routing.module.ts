@@ -35,6 +35,10 @@ const routes: Routes = [
     path: 'settings',
     loadChildren: () => import('./features/settings/pages/settings/settings.module').then(m => m.SettingsPageModule)
   },
+  {
+    path: 'agenda',
+    loadChildren: () => import('./features/agenda/agenda.module').then(m => m.AgendaPageModule)
+  },
 ];
 
 @NgModule({

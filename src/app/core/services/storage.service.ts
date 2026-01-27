@@ -104,6 +104,25 @@ export class StorageService {
       );
     `);
 
+        // Agenda table
+        await this.db.execute(`
+      CREATE TABLE IF NOT EXISTS agenda (
+        id TEXT PRIMARY KEY,
+        type TEXT NOT NULL,
+        title TEXT NOT NULL,
+        name TEXT,
+        phone_number TEXT,
+        email TEXT,
+        address TEXT,
+        maps_location TEXT,
+        username TEXT,
+        password TEXT,
+        notes TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      );
+    `);
+
         // Create indexes for better performance
         await this.db.execute(`
       CREATE INDEX IF NOT EXISTS idx_documents_category ON documents(category);
@@ -123,6 +142,14 @@ export class StorageService {
 
         await this.db.execute(`
       CREATE INDEX IF NOT EXISTS idx_chat_sessions_updated_at ON chat_sessions(updated_at DESC);
+    `);
+
+        await this.db.execute(`
+      CREATE INDEX IF NOT EXISTS idx_agenda_type ON agenda(type);
+    `);
+
+        await this.db.execute(`
+      CREATE INDEX IF NOT EXISTS idx_agenda_created_at ON agenda(created_at DESC);
     `);
 
         // Run migrations for existing databases
@@ -387,6 +414,87 @@ export class StorageService {
         if (!this.db) throw new Error('Database not initialized');
         await this.db.run('DELETE FROM chat_messages');
         await this.db.run('DELETE FROM chat_sessions');
+        await this.persistWebData();
+    }
+
+    // Agenda operations
+    async saveAgendaEntry(entry: any): Promise<string> {
+        if (!this.db) throw new Error('Database not initialized');
+
+        const query = `
+      INSERT INTO agenda (
+        id, type, title, name, phone_number, email, address, maps_location,
+        username, password, notes, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET
+        type = excluded.type,
+        title = excluded.title,
+        name = excluded.name,
+        phone_number = excluded.phone_number,
+        email = excluded.email,
+        address = excluded.address,
+        maps_location = excluded.maps_location,
+        username = excluded.username,
+        password = excluded.password,
+        notes = excluded.notes,
+        updated_at = excluded.updated_at
+    `;
+
+        const values = [
+            entry.id,
+            entry.type,
+            entry.title,
+            entry.name || null,
+            entry.phoneNumber || null,
+            entry.email || null,
+            entry.address || null,
+            entry.mapsLocation || null,
+            entry.username || null,
+            entry.password || null,
+            entry.notes || null,
+            entry.createdAt instanceof Date ? entry.createdAt.toISOString() : new Date(entry.createdAt).toISOString(),
+            entry.updatedAt instanceof Date ? entry.updatedAt.toISOString() : new Date(entry.updatedAt).toISOString()
+        ];
+
+        await this.db.run(query, values);
+        await this.persistWebData();
+        return entry.id;
+    }
+
+    async getAgendaEntries(type?: string): Promise<any[]> {
+        if (!this.db) throw new Error('Database not initialized');
+
+        let query = 'SELECT * FROM agenda';
+        const values: any[] = [];
+
+        if (type && type !== 'all') {
+            query += ' WHERE type = ?';
+            values.push(type);
+        }
+
+        query += ' ORDER BY created_at DESC';
+
+        const result = await this.db.query(query, values);
+        return (result.values || []).map(row => ({
+            id: row.id,
+            type: row.type,
+            title: row.title,
+            name: row.name,
+            phoneNumber: row.phone_number,
+            email: row.email,
+            address: row.address,
+            mapsLocation: row.maps_location,
+            username: row.username,
+            password: row.password,
+            notes: row.notes,
+            createdAt: new Date(row.created_at),
+            updatedAt: new Date(row.updated_at)
+        }));
+    }
+
+    async deleteAgendaEntry(id: string): Promise<void> {
+        if (!this.db) throw new Error('Database not initialized');
+        await this.db.run('DELETE FROM agenda WHERE id = ?', [id]);
         await this.persistWebData();
     }
 

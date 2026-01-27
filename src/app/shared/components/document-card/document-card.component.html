@@ -1,0 +1,43 @@
+<!-- List View -->
+<div *ngIf="viewMode === 'list'" class="document-card glass-card stagger-item" [style.animation-delay]="animationDelay"
+    (click)="clicked.emit()">
+    <div class="doc-icon-box">
+        <ion-icon name="document-text-outline" class="text-gradient"></ion-icon>
+    </div>
+    <div class="doc-info">
+        <div class="doc-title-row">
+            <h4>{{doc.title}}</h4>
+            <ion-icon *ngIf="doc.isFavorite" name="star" color="warning"></ion-icon>
+        </div>
+        <p class="doc-issuer">{{doc.issuer || (doc.createdAt | date:'mediumDate')}}</p>
+        <div class="doc-tags" *ngIf="doc.tags && doc.tags.length > 0">
+            <span class="tag" *ngFor="let tag of doc.tags.slice(0, 2)">{{tag}}</span>
+        </div>
+    </div>
+    <div class="doc-meta">
+        <span class="size">{{formatFileSize(doc.fileSize)}}</span>
+        <ion-icon name="chevron-forward"></ion-icon>
+    </div>
+</div>
+
+<!-- Grid View -->
+<div *ngIf="viewMode === 'grid'" class="grid-card-wrap stagger-item" [style.animation-delay]="animationDelay"
+    (click)="clicked.emit()">
+    <div class="grid-card glass-card">
+        <div class="grid-visual">
+            <div class="grid-thumb" *ngIf="doc.thumbnailUrl">
+                <img [src]="doc.thumbnailUrl" [alt]="doc.title">
+            </div>
+            <div class="grid-placeholder" *ngIf="!doc.thumbnailUrl">
+                <ion-icon name="document-text-outline" class="text-gradient"></ion-icon>
+            </div>
+            <div class="status-overlay" *ngIf="doc.isFavorite">
+                <ion-icon name="star" color="warning"></ion-icon>
+            </div>
+        </div>
+        <div class="grid-info">
+            <h4>{{doc.title}}</h4>
+            <p>{{doc.issuer || (doc.createdAt | date:'MMM d')}}</p>
+        </div>
+    </div>
+</div>

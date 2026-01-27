@@ -1,0 +1,11 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.header-spacer {
+    width: 40px;
+}
+
+// Most of the styles are already global in .header-safe-area
+// but we ensure consistency here if needed.
